@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T19:02:10Z",
+  "updated_at": "2026-11-29T19:45:16Z",
   "polls_used": 624,
   "last_poll_date": "2026-11-26",
   "as_of": "2026-11-29",
@@ -25264,7 +25264,7 @@
       },
       "backfilled": false,
       "model_version": "mrp-v2+swing-v1",
-      "updated_at": "2026-11-29T19:02:10Z",
+      "updated_at": "2026-11-29T19:45:16Z",
       "mrp": {
         "lab": 337.6,
         "con": 145.8,
