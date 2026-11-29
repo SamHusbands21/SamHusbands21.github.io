@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UK Polling Tracker – Sam Husbands</title>
-  <meta name="description" content="UK political polling aggregator with MRP and ML seat projections. Updated weekly." />
+  <meta name="description" content="UK political polling aggregator with MRP and proportional-swing seat projections. Updated weekly." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -267,6 +267,8 @@
       margin-right: 0.35rem;
     }
     .no-marginals { color: var(--muted); font-style: italic; font-size: 0.9rem; }
+    .seat-fixed-note { color: var(--muted); font-size: 0.8rem; margin: 0.75rem 0 0; }
+    .chart-note { color: var(--muted); font-size: 0.8rem; margin: 0.5rem 0 0; }
 
     /* ── Methodology cards ── */
     .method-grid {
@@ -435,10 +437,10 @@
     #seatMap {
       height: 720px;
       border-radius: calc(var(--radius) - 4px);
-      background: #e2e8f0;
+      background: #f1f5f9;
       overflow: hidden;
     }
-    #seatMap .leaflet-container { background: #dbeafe; font: inherit; }
+    #seatMap.leaflet-container { background: #f1f5f9; font: inherit; }
     .seat-tooltip {
       background: var(--navy);
       color: var(--white);
@@ -633,7 +635,7 @@
   <div class="polling-header">
     <div class="container">
       <h1>UK Polling Tracker</h1>
-      <p>Weekly poll aggregation, MRP seat projections and ML forecasts — updated automatically.</p>
+      <p>Weekly poll aggregation with MRP and proportional-swing seat projections. A nowcast: what would happen if an election were held today.</p>
     </div>
   </div>
 
@@ -659,7 +661,7 @@
       <div class="map-toolbar">
         <div class="model-toggle" role="tablist" aria-label="Forecast model">
           <button type="button" class="model-btn active" data-model="mrp" role="tab" aria-selected="true">MRP Model</button>
-          <button type="button" class="model-btn" data-model="ml" role="tab" aria-selected="false">ML Swing</button>
+          <button type="button" class="model-btn" data-model="swing" role="tab" aria-selected="false">Proportional Swing</button>
         </div>
         <div class="map-legend" id="mapLegend" aria-label="Party colour key"></div>
       </div>
@@ -694,6 +696,7 @@
             <canvas id="historyChart"></canvas>
           </div>
         </div>
+        <p class="chart-note" id="chartNote"></p>
       </div>
 
       <!-- ── Methodology ──────────────────────────────────────────── -->
@@ -702,27 +705,27 @@
         <div class="method-card">
           <div class="method-num">1</div>
           <h3>Poll Scraper</h3>
-          <p>Scrapes all post-2024 Westminster polls from Wikipedia. Strips footnotes, normalises party names, deduplicates on pollster × date × sample size.</p>
+          <p>Every GB voting-intention poll since July 2024 is scraped from Wikipedia each week and kept in a permanent archive. Restore Britain, founded after the survey data was collected, is tracked from the polls that list it and given Reform UK's seat-by-seat pattern.</p>
         </div>
         <div class="method-card">
           <div class="method-num">2</div>
           <h3>Kalman Aggregator</h3>
-          <p>A random-walk Kalman filter smooths the raw polls into a latent support time series. Pollster house effects are estimated by EM iteration and removed before aggregation.</p>
+          <p>A random-walk Kalman smoother turns the polls into a daily estimate of each party's support. Each pollster's systematic lean (house effect) is estimated by EM and removed. Settings are tuned to minimise the error in predicting the next poll.</p>
         </div>
         <div class="method-card">
           <div class="method-num">3</div>
           <h3>MRP Model</h3>
-          <p>Mixed-effects logistic regression on BES 2024 microdata. Demographics and geography predict individual vote intent; poststratified against census cells per constituency.</p>
+          <p>Multilevel logistic regressions on ~17,500 British Election Study respondents (May 2025). Predictors are age, sex, degree, ethnicity, recalled 2024 vote and local context, with random effects for region and constituency, plus a turnout model. Results are poststratified onto Census cells for every seat, matched to the seat's 2024 result.</p>
         </div>
         <div class="method-card">
           <div class="method-num">4</div>
-          <h3>ML Swing Model</h3>
-          <p>XGBoost trained on 2017 and 2019 constituency swings (tested on 2024). Predicts how each seat diverges from the national swing based on local demographics.</p>
+          <h3>Proportional Swing</h3>
+          <p>A simple benchmark: each seat's 2024 result, moved in proportion to the national change in each party's support. Comparing it with the MRP shows where demographics and tactical patterns change the picture.</p>
         </div>
         <div class="method-card">
           <div class="method-num">5</div>
           <h3>Monte Carlo Seat Projections</h3>
-          <p>10,000 draws from the Kalman posterior (multivariate normal, preserving cross-party correlations). FPTP applied per constituency each draw — seat distributions show genuine uncertainty.</p>
+          <p>10,000 simulated elections. Each one combines uncertainty in the poll average, a shared polling-industry error, regional swings and seat-level noise, then applies first-past-the-post in every seat. Intervals are 90%.</p>
         </div>
       </div>
 
@@ -759,12 +762,11 @@
       <div class="disclaimer">
         <strong>Disclaimer:</strong> These projections are a personal research project and are not
         intended as political advice. Polling averages and seat models carry substantial uncertainty,
-        especially between elections. Scotland and Wales are modelled with dedicated regional party
-        adjustments (SNP calibrated within Scottish seats; Plaid Cymru shares derived directly from
-        BES microdata for Welsh constituencies). <strong>Northern Ireland's 18 seats are not
-        modelled</strong> — the NI party system is entirely separate from GB polling, so the 650-seat
-        total used here should be read as the 632 GB seats only. A full NI treatment is planned for
-        a future release.
+        especially between elections. The SNP is modelled only in Scottish seats and Plaid Cymru
+        only in Welsh seats. <strong>Northern Ireland's 18 seats are not modelled</strong>: NI has
+        its own party system, so they are shown as a fixed block of 18 "NI parties" seats. The
+        Speaker's seat (Chorley) is also held fixed, so the projections cover 631 contested GB seats
+        and still add up to 650.
       </div>
 
     </div>
@@ -805,15 +807,20 @@
     }
 
     const PARTY_CONFIG = {
-      lab:    { label: 'Labour',   color: '#E4003B' },
-      con:    { label: 'Con',      color: '#0087DC' },
-      reform: { label: 'Reform',   color: '#12B6CF' },
-      ld:     { label: 'Lib Dems', color: '#FAA61A' },
-      green:  { label: 'Greens',   color: '#02A95B' },
-      snp:    { label: 'SNP',      color: '#F8CE02' },
-      pc:     { label: 'Plaid',    color: '#3F8428' },
-      others: { label: 'Others',   color: '#9CA3AF' },
+      lab:     { label: 'Labour',     color: '#E4003B' },
+      con:     { label: 'Con',        color: '#0087DC' },
+      reform:  { label: 'Reform',     color: '#12B6CF' },
+      ld:      { label: 'Lib Dems',   color: '#FAA61A' },
+      green:   { label: 'Greens',     color: '#02A95B' },
+      snp:     { label: 'SNP',        color: '#F8CE02' },
+      pc:      { label: 'Plaid',      color: '#3F8428' },
+      rb:      { label: 'Restore Britain', color: '#1E3A8A' },
+      others:  { label: 'Others',     color: '#9CA3AF' },
+      speaker: { label: 'Speaker',    color: '#4B5563' },
+      ni:      { label: 'NI parties', color: '#6B7280' },
     };
+    const MODEL_LABELS = { mrp: 'MRP', swing: 'Proportional Swing' };
+    const FIXED_SEATS = ['speaker', 'ni'];
 
     const TOTAL_SEATS = 650;
     const MAJORITY_LINE = 326;
@@ -888,20 +895,24 @@
       if (!models.length) {
         grid.innerHTML = `
           <div class="seat-model-card" style="grid-column:1/-1;">
-            <p class="no-seats">Seat projections will appear here once MRP and ML models are fitted (requires BES data and 2024 results file).</p>
+            <p class="no-seats">Seat projections are not available right now.</p>
           </div>`;
         return;
       }
 
-      const modelLabels = { mrp: 'MRP Model', ml: 'ML Swing Model' };
       grid.innerHTML = models.map(([modelName, modelData]) => {
-        const label = modelLabels[modelName] || modelName.toUpperCase();
-        const ordered = Object.entries(modelData).sort((a, b) => b[1].mean - a[1].mean);
+        const label = (MODEL_LABELS[modelName] || modelName.toUpperCase()) + (modelName === 'mrp' ? ' Model' : '');
+        const ordered = Object.entries(modelData)
+          .filter(([p, d]) => !FIXED_SEATS.includes(p) && d.hi90 > 0)
+          .sort((a, b) => b[1].mean - a[1].mean);
         const bars = ordered.map(([p, d]) => buildSeatBar(p, d, TOTAL_SEATS)).join('');
+        const nNi = modelData.ni ? modelData.ni.mean : 18;
+        const nSpk = modelData.speaker ? modelData.speaker.mean : 1;
         return `
           <div class="seat-model-card">
             <div class="seat-model-title">${label}</div>
             ${bars}
+            <p class="seat-fixed-note">Plus ${nNi} Northern Ireland seats and the Speaker (${nSpk}), held fixed. Bars show the average and the 90% range.</p>
           </div>`;
       }).join('');
     }
@@ -1040,18 +1051,18 @@
       if (!seatHistory || !seatHistory.length) return [];
       const parties = ['lab', 'con', 'reform', 'ld'];
       const datasets = [];
-      for (const model of ['mrp', 'ml']) {
+      for (const model of ['mrp', 'swing']) {
         for (const p of parties) {
           const cfg = PARTY_CONFIG[p];
           const hasSome = seatHistory.some(h => h[model] && h[model][p] != null);
           if (!hasSome) continue;
           datasets.push({
-            label: `${cfg.label} (${model.toUpperCase()})`,
+            label: `${cfg.label} (${MODEL_LABELS[model]})`,
             data: seatHistory.map(h => h[model] && h[model][p] != null ? Math.round(h[model][p]) : null),
             borderColor: cfg.color,
             backgroundColor: cfg.color + '22',
             borderWidth: model === 'mrp' ? 2 : 1.5,
-            borderDash: model === 'ml' ? [5, 3] : [],
+            borderDash: model === 'swing' ? [5, 3] : [],
             pointRadius: 2,
             fill: false,
             tension: 0.3,
@@ -1078,6 +1089,16 @@
         datasets = buildSeatHistoryDatasets(chartData.seatHistory);
         yLabel = 'Seats';
         yMin = 0;
+      }
+
+      const note = document.getElementById('chartNote');
+      if (note) {
+        const backfilled = chartData.seatHistory.filter(h => h.backfilled);
+        note.textContent = mode === 'seats' && backfilled.length
+          ? `Weeks up to ${backfilled[backfilled.length - 1].week} were recomputed in November 2026 ` +
+            `with the current model, using only the polls that were public at the time. ` +
+            `Solid lines: MRP; dashed: proportional swing.`
+          : (mode === 'votes' ? 'Daily poll average after removing house effects.' : '');
       }
 
       if (!datasets.length) {
@@ -1125,7 +1146,7 @@
     });
 
     // ── Interactive seat map ──────────────────────────────────────────────
-    const PARTY_ORDER = ['lab', 'con', 'reform', 'ld', 'green', 'snp', 'pc', 'others'];
+    const PARTY_ORDER = ['lab', 'con', 'reform', 'ld', 'green', 'snp', 'pc', 'rb', 'others'];
     const NOT_MODELLED_FILL = '#d1d5db';
     const NO_DATA_FILL = '#e5e7eb';
 
@@ -1135,6 +1156,11 @@
     let selectedCode = null;
     let currentMapModel = 'mrp';
     const seatData = { probs: {}, shares: {}, meta: {} };
+
+    function isSpeakerSeat(code) {
+      const m = seatData.meta[code];
+      return !!(m && m.incumbent_2024 === 'speaker');
+    }
 
     function getWinner(code, model) {
       const entry = (seatData.probs[model] || {})[code];
@@ -1148,7 +1174,7 @@
 
     function featureStyle(feature) {
       const code = feature.properties.PCON24CD;
-      if (code && code.startsWith('N05')) {
+      if (code && (code.startsWith('N05') || isSpeakerSeat(code))) {
         return {
           fillColor: NOT_MODELLED_FILL,
           weight: 0.4,
@@ -1171,6 +1197,7 @@
 
     function tooltipText(code, name) {
       if (code.startsWith('N05')) return `${name} — not modelled`;
+      if (isSpeakerSeat(code)) return `${name} — Speaker's seat (held fixed)`;
       const winner = getWinner(code, currentMapModel);
       if (!winner || !winner.party) return name;
       const cfg = PARTY_CONFIG[winner.party];
@@ -1285,6 +1312,22 @@
       detail.classList.remove('empty');
       const closeBtn = '<button type="button" class="seat-detail-close" aria-label="Close details" title="Close">×</button>';
 
+      if (isSpeakerSeat(code)) {
+        detail.innerHTML = `
+          ${closeBtn}
+          <header>
+            <h3>${name}</h3>
+            <div class="region">${regionLabel || '—'}</div>
+          </header>
+          <div class="not-modelled">
+            This is the Speaker's seat. By convention the main parties do not stand against the
+            Speaker, so it is held fixed rather than forecast.
+          </div>
+        `;
+        detail.querySelector('.seat-detail-close').addEventListener('click', deselectSeat);
+        return;
+      }
+
       if (code.startsWith('N05')) {
         detail.innerHTML = `
           ${closeBtn}
@@ -1295,7 +1338,7 @@
           <div class="not-modelled">
             The 18 Northern Ireland seats aren't modelled — NI party politics run
             on a separate system from GB polling, so this constituency is excluded
-            from the MRP and ML forecasts.
+            from the MRP and proportional-swing forecasts.
           </div>
         `;
         detail.querySelector('.seat-detail-close').addEventListener('click', deselectSeat);
@@ -1324,14 +1367,14 @@
         const ordered = sortPartiesByProb(probsEntry.probs);
         probsBlock = `
           <div class="seat-detail-block">
-            <h4>Win probability (${currentMapModel.toUpperCase()})</h4>
+            <h4>Win probability (${MODEL_LABELS[currentMapModel] || currentMapModel})</h4>
             ${ordered.map(([p, prob]) => probBarRow(p, prob)).join('')}
           </div>
         `;
       } else {
         probsBlock = `
           <div class="seat-detail-block">
-            <h4>Win probability (${currentMapModel.toUpperCase()})</h4>
+            <h4>Win probability (${MODEL_LABELS[currentMapModel] || currentMapModel})</h4>
             <p class="no-seats">No probability data for this seat.</p>
           </div>
         `;
@@ -1365,12 +1408,7 @@
         `;
       }
 
-      detail.innerHTML = closeBtn + header + probsBlock + sharesBlock + baselineBlock + `
-        <div class="why-note">
-          Why this forecast? Per-seat SHAP contributions from the ML model and
-          cell-level MRP breakdowns will land in a follow-up update.
-        </div>
-      `;
+      detail.innerHTML = closeBtn + header + probsBlock + sharesBlock + baselineBlock;
       detail.querySelector('.seat-detail-close').addEventListener('click', deselectSeat);
     }
 
@@ -1451,29 +1489,28 @@
       seatData.shares = (sharesPayload && sharesPayload.models) || {};
       seatData.meta = (metaPayload && metaPayload.constituencies) || {};
 
-      if (!seatData.probs.mrp && seatData.probs.ml) currentMapModel = 'ml';
+      if (!seatData.probs.mrp && seatData.probs.swing) currentMapModel = 'swing';
 
       mapInstance = L.map('seatMap', {
         preferCanvas: true,
         zoomControl: true,
         attributionControl: true,
         scrollWheelZoom: false,
+        minZoom: 5,
+        maxZoom: 10,
       }).setView([54.5, -3], 6);
 
       mapInstance.on('click', () => {
         mapInstance.scrollWheelZoom.enable();
       });
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
-        maxZoom: 10,
-        minZoom: 5,
-      }).addTo(mapInstance);
-
+      // No basemap: the constituency boundaries are the map. (The previous
+      // CARTO tile layer started requiring an API key and watermarked every
+      // tile.) Credit the boundary data instead.
       geoLayer = L.geoJSON(geo, {
         style: featureStyle,
         onEachFeature: onEachSeat,
+        attribution: 'Boundaries: ONS. Contains OS data &copy; Crown copyright and database right',
       }).addTo(mapInstance);
 
       mapInstance.fitBounds(geoLayer.getBounds(), { padding: [10, 10] });

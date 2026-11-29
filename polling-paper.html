@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UK Polling Tracker – Project Paper – Sam Husbands</title>
-  <meta name="description" content="Methodology behind the UK political polling aggregator, MRP seat model and XGBoost swing benchmark." />
+  <meta name="description" content="Methodology behind the UK political polling aggregator, multilevel MRP seat model and proportional-swing benchmark." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -226,13 +226,13 @@
   <div class="paper-header">
     <div class="container">
       <h1>UK Political Polling Tracker</h1>
-      <p>Kalman-filter poll aggregator · MRP seat model · XGBoost swing benchmark · Monte Carlo projections</p>
+      <p>Kalman-filter poll aggregator · Multilevel regression &amp; poststratification · Proportional-swing benchmark · Monte Carlo projections</p>
       <div class="paper-meta-tags">
         <span class="paper-tag">650 constituencies</span>
-        <span class="paper-tag">England, Scotland &amp; Wales</span>
+        <span class="paper-tag">Nowcast</span>
         <span class="paper-tag">Weekly updates</span>
-        <span class="paper-tag">BES 2024 microdata</span>
-        <span class="paper-tag">ONS Census 2021</span>
+        <span class="paper-tag">BES Wave 30 (May 2025)</span>
+        <span class="paper-tag">Census 2021 / 2022</span>
       </div>
     </div>
   </div>
@@ -254,67 +254,73 @@
             <div class="tile-label">Last poll date</div>
           </div>
           <div class="glance-tile">
-            <div class="tile-value">650</div>
-            <div class="tile-label">Constituencies modelled</div>
+            <div class="tile-value">631 + 19</div>
+            <div class="tile-label">Contested GB seats + fixed (NI, Speaker)</div>
           </div>
-          <div class="glance-tile pending">
-            <div class="tile-value" id="mrpAccVal">Pending</div>
-            <div class="tile-label">MRP 2019 holdout accuracy</div>
+          <div class="glance-tile">
+            <div class="tile-value">82%</div>
+            <div class="tile-label">MRP blind 2024 test: winners correct</div>
           </div>
-          <div class="glance-tile pending">
-            <div class="tile-value" id="mlAccVal">Pending</div>
-            <div class="tile-label">ML 2024 holdout RMSE</div>
+          <div class="glance-tile">
+            <div class="tile-value">1.3pp</div>
+            <div class="tile-label">Aggregator next-poll error (RMSE)</div>
           </div>
           <div class="glance-tile">
             <div class="tile-value">10k</div>
             <div class="tile-label">Monte Carlo draws</div>
           </div>
         </div>
+        <div class="info-note" style="margin-top:1.25rem;">
+          <strong>Methodology revised November 2026.</strong> An audit of the original pipeline found several
+          serious errors. The poll scraper was discarding most polls; Northern Ireland seats were being counted
+          as Labour; the "MRP" had no multilevel structure; and the "XGBoost" benchmark had never trained.
+          All of these are fixed, and the weekly seat history was recomputed with the corrected model,
+          using only the polls that were public each week.
+        </div>
       </section>
 
       <!-- DATA SOURCES -->
       <section class="paper-section">
         <div class="paper-section-heading">Data Sources</div>
-        <p style="font-size:0.95rem; color:var(--text); margin-bottom:1.25rem; max-width:720px;">
-          The model draws on four primary data sources. All are publicly available except the BES microdata,
-          which requires a short registration form. No manual data entry is used — the pipeline downloads
-          and processes everything automatically.
-        </p>
         <div class="method-steps">
           <div class="method-step">
             <div class="method-step-num">1</div>
             <div class="method-step-body">
-              <h4>Wikipedia Opinion Polling Table</h4>
-              <p>All post-2024 Westminster polls scraped from the Wikipedia "Opinion polling for the next United Kingdom general election" page.
-              Footnote markers stripped by regex, multi-format fieldwork dates parsed, rows deduplicated on (pollster, fieldwork end, sample size).
-              Scottish subsample columns preserved where published.</p>
+              <h4>Wikipedia opinion polling tables</h4>
+              <p>The national voting-intention tables on the "Opinion polling for the next United Kingdom general
+              election" page, one per year. Each row's year comes from its table, and regional, Scottish and
+              battleground tables are excluded. Every poll is added to a permanent archive with the date it first
+              appeared, so earlier weeks can be re-run using only what was known at the time. Restore Britain
+              is counted in Others for the poll average and also tracked on its own from the polls that list it.</p>
             </div>
           </div>
           <div class="method-step">
             <div class="method-step-num">2</div>
             <div class="method-step-body">
-              <h4>British Election Study (BES) 2024 Microdata</h4>
-              <p>Post-election panel wave (Wave 25+). ~30,000 respondents with vote intention, recalled 2024 vote, Brexit vote, age, sex, education,
-              ethnicity and Westminster constituency code. Freely available after registration at
-              <a href="https://www.britishelectionstudy.com" target="_blank" rel="noopener">britishelectionstudy.com</a>.</p>
+              <h4>British Election Study Internet Panel, Wave 30</h4>
+              <p>Fielded 2–22 May 2025. The model uses 22,705 respondents with complete demographics and a known
+              2024 constituency, about 17,500 of whom state a party. Variables: vote intention, recalled 2024
+              vote, likelihood to vote, age, sex, education and ethnicity.</p>
             </div>
           </div>
           <div class="method-step">
             <div class="method-step-num">3</div>
             <div class="method-step-body">
-              <h4>ONS 2021 Census (via Nomis API)</h4>
-              <p>Constituency-level marginal distributions for age (TS007), sex (TS008), highest qualification (TS067) and ethnicity (TS021).
-              Downloaded programmatically from the Nomis web API using the 2024 Westminster parliamentary boundary geography type.
-              Iterative Proportional Fitting (IPF) synthesises the joint demographic distribution needed for MRP poststratification.</p>
+              <h4>Census 2021 (England &amp; Wales) and Census 2022 (Scotland)</h4>
+              <p>For England and Wales, the ONS custom-dataset API gives three-way cross-tabulations of age, sex,
+              qualification and ethnicity for each 2024 constituency, which are combined into the full four-way
+              table. For Scotland, National Records of Scotland tables for the 2024 constituencies give age × sex,
+              qualification × age and ethnicity. These are fitted onto the England and Wales joint pattern. The
+              result is 40 cells of adults (18+) per seat.</p>
             </div>
           </div>
           <div class="method-step">
             <div class="method-step-num">4</div>
             <div class="method-step-body">
-              <h4>HoC Library 2024 Constituency Results</h4>
-              <p>Party vote shares for all 650 constituencies at the 2017, 2019 and 2024 general elections. Also includes % Leave 2016,
-              % degree-educated, median income and urban/rural classification — the geographic predictors for the MRP cross-level interactions
-              and the XGBoost constituency features.</p>
+              <h4>2024 results and the 2016 referendum</h4>
+              <p>Constituency results come from the House of Commons Library. Leave share per 2024 seat is built
+              from Electoral Commission counting-area results, with council areas abolished since 2016 mapped to
+              their successors.</p>
             </div>
           </div>
         </div>
@@ -322,291 +328,181 @@
 
       <!-- POLL AGGREGATOR -->
       <section class="paper-section">
-        <div class="paper-section-heading">Poll Aggregator — Kalman Filter with House Effects</div>
-        <p style="font-size:0.95rem; color:var(--text); margin-bottom:1.25rem; max-width:720px;">
-          Raw polls are noisy: different pollsters systematically lean towards different parties (house effects),
-          sample sizes vary, and the underlying true opinion moves gradually. A Kalman filter is the natural
-          solution — it maintains a running latent state (true support) and updates it as each new observation arrives.
-        </p>
+        <div class="paper-section-heading">Poll Aggregator: Kalman Smoother with House Effects</div>
         <div class="method-steps">
           <div class="method-step">
             <div class="method-step-num">1</div>
             <div class="method-step-body">
-              <h4>State space formulation</h4>
-              <p>For each party independently: latent support <em>x_t</em> follows a random walk
-              (<em>x_t = x_{t-1} + w_t</em>, <em>w_t ~ N(0, σ²_process)</em>).
-              Each poll is an observation: <em>y = x_t + house_effect[pollster] + ε</em>,
-              <em>ε ~ N(0, σ²_obs / n)</em> scaled by effective sample count.</p>
+              <h4>State space model</h4>
+              <p>Each party's true support follows a daily random walk. Each poll measures true support plus its
+              pollster's house effect plus noise. The noise shrinks with sample size and pollster reputation
+              (weights 1.0 / 0.6 / 0.3 by tier).</p>
             </div>
           </div>
           <div class="method-step">
             <div class="method-step-num">2</div>
             <div class="method-step-body">
-              <h4>EM estimation of house effects</h4>
-              <p>House effects are unknown parameters, not latent states, so vanilla Kalman filtering can't estimate them
-              directly. An Expectation-Maximisation loop alternates between (E) running the Rauch-Tung-Striebel smoother
-              with current house-effect estimates and (M) re-estimating house effects as the mean residual between each
-              pollster's polls and the smoothed state. Iterated to convergence (&lt;0.0001pp change).</p>
+              <h4>House effects by EM</h4>
+              <p>The model alternates between two steps until they settle. First, a Rauch–Tung–Striebel smoother
+              estimates support given the current house effects. Second, house effects are re-estimated as each
+              pollster's average gap from that estimate, with a one-year half-life. Without a reference point the
+              overall level isn't identifiable, so house effects are centred on zero across pollsters, using
+              reputation weights and trimming the most extreme pollsters.</p>
             </div>
           </div>
           <div class="method-step">
             <div class="method-step-num">3</div>
             <div class="method-step-body">
-              <h4>Multi-party normalisation</h4>
-              <p>Each party is filtered independently (preserves tractability), then after each EM iteration party shares
-              are renormalised to sum to 100%. The covariance across parties is estimated from cross-poll residuals and
-              used in the Monte Carlo seat projector to preserve anti-correlations (if Lab goes up, Con tends to go down).</p>
-            </div>
-          </div>
-          <div class="method-step">
-            <div class="method-step-num">4</div>
-            <div class="method-step-body">
-              <h4>Incremental updates</h4>
-              <p>The full Kalman smoother state is serialised to <code>data/aggregator_state.pkl</code> after each run.
-              Weekly updates load the existing state and extend the filter forward from the most recent poll date,
-              avoiding a full refit from 2024 each time. A full refit is triggered monthly or on demand.</p>
+              <h4>Tuned out of sample</h4>
+              <p>The settings were chosen by how well the filter predicts each new poll before seeing it, scored
+              from March 2025 onwards. The best configuration predicts the next poll with an RMSE of 1.3pp
+              per party. Short house-effect half-lives did clearly worse, and capping how much weight a single
+              pollster can carry made predictions worse in every configuration tested.</p>
             </div>
           </div>
         </div>
-
         <div class="plot-frame" style="margin-top: 1.5rem; max-width: 900px;">
-          <img src="data/vote_share_trend.png" alt="Vote share trend"
-               onerror="this.parentElement.innerHTML='<div class=\'plot-placeholder\'><div class=\'ph-icon\'>📈</div><p>Vote share trend chart will appear here once the pipeline has run.</p></div>'" />
+          <img src="data/vote_share_trend.png" alt="Vote share trend" />
         </div>
-        <p class="plot-caption">Smoothed national vote-share estimates with 90% confidence intervals. Ribbons reflect the Kalman filter's posterior variance at each date.</p>
+        <p class="plot-caption">Daily estimates of national vote share with 90% intervals.</p>
       </section>
 
-      <!-- MRP MODEL -->
+      <!-- MRP -->
       <section class="paper-section">
         <div class="paper-section-heading">MRP Seat Model</div>
-        <p style="font-size:0.95rem; color:var(--text); margin-bottom:1.25rem; max-width:720px;">
-          Multilevel Regression and Poststratification (MRP) is the gold-standard method for small-area estimation
-          from survey data. It was developed by Gelman and Little (1997) and has been used by YouGov and others to
-          produce constituency-level forecasts from national polls. The method has two stages.
-        </p>
         <div class="method-steps">
           <div class="method-step">
             <div class="method-step-num">1</div>
             <div class="method-step-body">
-              <h4>Multilevel regression on BES microdata</h4>
-              <p>One binary logistic mixed-effects model per party. Fixed effects: age group (5 bands), sex,
-              education (degree / no degree), ethnicity (White British / other), recalled 2024 vote,
-              Brexit vote 2016, % Leave, % graduate, median income (constituency-level cross-level interactions).
-              Random effects: region intercept and constituency intercept, capturing geographic clustering after
-              demographics are controlled. Fitted with <code>statsmodels</code>.</p>
+              <h4>Multilevel regression</h4>
+              <p>One binary multilevel logistic regression per party (Labour, Conservative, Lib Dem, Reform,
+              Green, Others; SNP fitted on Scottish respondents only, Plaid Cymru on Welsh only), fitted by
+              variational Bayes (<code>statsmodels</code> BinomialBayesMixedGLM).</p>
+              <ul>
+                <li><strong>Individual predictors:</strong> age band, sex, degree, ethnicity and recalled 2024 vote.</li>
+                <li><strong>Seat-level predictors:</strong> the 2024 vote shares, Leave share and graduate share.</li>
+                <li><strong>Random intercepts:</strong> for region and for constituency.</li>
+              </ul>
+              <p>A turnout model with the same structure predicts whether someone is very likely to vote.</p>
             </div>
           </div>
           <div class="method-step">
             <div class="method-step-num">2</div>
-            <div class="method-step-body">
-              <h4>Scotland &amp; Wales treatment</h4>
-              <p>SNP models are restricted to Scottish BES respondents and calibrated to Scottish constituency seats (S-prefix codes).
-              Plaid Cymru models are restricted to Welsh respondents and Welsh seats (W-prefix codes).
-              All non-SNP models include an <em>is_scotland</em> binary fixed effect; all non-PC models include <em>is_wales</em>,
-              capturing the different party systems without treating them as outliers.</p>
-            </div>
-          </div>
-          <div class="method-step">
-            <div class="method-step-num">3</div>
             <div class="method-step-body">
               <h4>Poststratification</h4>
-              <p>For each constituency, the IPF joint distribution (40 demographic cells per seat) is used to weight
-              individual-level predictions: <em>P̂(vote | constituency) = Σ_cells n_cell × P(vote | demographics, constituency) / N_constituency</em>.
-              This produces a constituency-level vote-share estimate that correctly accounts for the local demographic mix.</p>
-            </div>
-          </div>
-          <div class="method-step">
-            <div class="method-step-num">4</div>
-            <div class="method-step-body">
-              <h4>Calibration to national polls</h4>
-              <p>Constituency shares are rescaled so their electorate-weighted national aggregate matches the Kalman
-              filter's current estimate. This propagates the poll aggregator's uncertainty into the constituency level
-              and ensures the model stays tethered to the most recent polling evidence. Scotland and Wales are
-              calibrated separately where regional subsample estimates are available.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ML MODEL -->
-      <section class="paper-section">
-        <div class="paper-section-heading">XGBoost Swing Benchmark</div>
-        <p style="font-size:0.95rem; color:var(--text); margin-bottom:1.25rem; max-width:720px;">
-          As a benchmark and robustness check, an XGBoost model is trained to predict constituency-level swing
-          (change in vote share from the prior election). This requires no individual-level survey data —
-          only constituency demographic aggregates and past results. It is trained purely on historical
-          data and evaluated on the 2024 election as a held-out test.
-        </p>
-        <div class="method-steps">
-          <div class="method-step">
-            <div class="method-step-num">1</div>
-            <div class="method-step-body">
-              <h4>Training &amp; test split</h4>
-              <p>Trained on constituency swings at the 2019 election (change from 2017); tested on the 2024 election
-              (change from 2019). This is the only valid temporal split that avoids data leakage. With ~650 seats per
-              election, the training set has approximately 1,300 constituency-election observations.</p>
-            </div>
-          </div>
-          <div class="method-step">
-            <div class="method-step-num">2</div>
-            <div class="method-step-body">
-              <h4>Features</h4>
-              <p>National swing from the poll aggregator (the key predictor — the model learns how each seat diverges
-              from the national trend); prior election shares; % Leave 2016; % degree-educated; % non-white; median income;
-              urban/rural classification; 2024 majority (seat vulnerability); region (label-encoded);
-              historical swing volatility.</p>
+              <p>Each seat's 40 Census cells are split by recalled 2024 vote. The split starts from the
+              British Election Study's joint pattern and is adjusted (iterative proportional fitting) so that it
+              matches both the seat's demographics and its actual 2024 result. The fitted models predict vote
+              shares and turnout in every cell. Turnout is adjusted so each seat matches its 2024 turnout. Seat
+              shares are the turnout-weighted average across cells.</p>
             </div>
           </div>
           <div class="method-step">
             <div class="method-step-num">3</div>
             <div class="method-step-body">
-              <h4>Prediction</h4>
-              <p>The trained model predicts the swing each seat experiences relative to the national swing from
-              the current poll aggregator. Predicted swings are added to the 2024 baseline shares. Heavy regularisation
-              (max_depth=4, λ=2.0) prevents overfitting to the small training set.</p>
+              <h4>Blind validation</h4>
+              <p>To test the model, it was refitted to predict recalled 2024 vote with every piece of 2024 result
+              information removed: no past vote, and no 2024 shares at seat level. This leaves only demographics,
+              Leave share, graduate share and the random effects. After matching the national totals, it picks the
+              correct 2024 winner in 82% of seats. Its average error per party is 2–6 points (correlation 0.76–0.92 with the actual results for the main parties).</p>
             </div>
           </div>
         </div>
-
-        <div class="info-note" style="margin-top: 1.5rem;">
-          The comparison table below will populate once both models have been evaluated on the 2024 test set.
-          MRP accuracy is assessed by comparing predicted vs actual 2024 constituency vote shares (before calibration);
-          XGBoost is assessed by constituency-level swing RMSE on the same held-out election.
-        </div>
-
-        <div style="margin-top: 1.25rem; overflow-x: auto;">
-          <table class="comparison-table">
-            <thead>
-              <tr>
-                <th>Model</th>
-                <th>Method</th>
-                <th>Data required</th>
-                <th>2024 holdout RMSE</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>MRP</strong></td>
-                <td>Multilevel logistic + poststratification</td>
-                <td>BES microdata + Census</td>
-                <td id="mrpRmse">Pending</td>
-                <td>Gold-standard; captures individual demographics</td>
-              </tr>
-              <tr>
-                <td><strong>XGBoost</strong></td>
-                <td>Constituency-level swing regression</td>
-                <td>Aggregate results only</td>
-                <td id="mlRmse">Pending</td>
-                <td>Benchmark; no survey data needed</td>
-              </tr>
-              <tr>
-                <td>UNS (baseline)</td>
-                <td>Uniform national swing applied to all seats</td>
-                <td>National polls only</td>
-                <td>—</td>
-                <td>Naive baseline for comparison</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
       </section>
 
-      <!-- SEAT PROJECTIONS -->
+      <!-- SWING -->
+      <section class="paper-section">
+        <div class="paper-section-heading">Proportional-Swing Benchmark</div>
+        <p style="font-size:0.95rem; color:var(--text); max-width:720px;">
+          Each seat's 2024 result is moved in proportion to the national change in each party's support. It uses
+          no survey data, so the gap between it and the MRP shows what the demographic model adds. The SNP and
+          Plaid Cymru exist only where they stood in 2024. (This replaces an "XGBoost" model that, it turned out,
+          had never trained.)
+        </p>
+      </section>
+
+      <!-- MONTE CARLO -->
       <section class="paper-section">
         <div class="paper-section-heading">Monte Carlo Seat Projections</div>
-        <p style="font-size:0.95rem; color:var(--text); margin-bottom:1.25rem; max-width:720px;">
-          The Kalman filter's current estimate is a point estimate with uncertainty. To translate that uncertainty
-          into seat-count distributions, a Monte Carlo simulation is used.
-        </p>
         <div class="method-steps">
           <div class="method-step">
             <div class="method-step-num">1</div>
             <div class="method-step-body">
-              <h4>Correlated national draws</h4>
-              <p>10,000 national vote-share vectors are drawn from a multivariate normal distribution parameterised
-              by the Kalman filter's current means and cross-party covariance matrix. The covariance captures
-              the anti-correlation between parties — a draw giving Labour a higher share tends to give Conservatives
-              a lower share. Each draw is renormalised to sum to 100%.</p>
+              <h4>National draws</h4>
+              <p>10,000 national vote-share vectors. Each combines the aggregator's uncertainty with a shared
+              polling-industry error: about 1.5 points for a party on 25%, scaled by the square root of its share.
+              That error follows the pattern of how pollsters tend to disagree with each other.</p>
             </div>
           </div>
           <div class="method-step">
             <div class="method-step-num">2</div>
             <div class="method-step-body">
-              <h4>Constituency scaling</h4>
-              <p>For each Monte Carlo draw, constituency-level MRP and ML shares are rescaled so their
-              electorate-weighted national aggregate matches the drawn national shares. This propagates
-              national uncertainty into the constituency level without re-running the full model for each draw.</p>
+              <h4>Regional and seat-level error</h4>
+              <p>Every draw adds a random regional swing (log-share SD 0.08) and a random seat-level swing (SD
+              0.15). Each party then gets a single nationwide adjustment so the weighted national total matches
+              that draw exactly. Parties that do not stand in a seat stay at zero. Restore Britain's share is split
+              out of Others in every draw and spread across seats in the same pattern as Reform UK's.</p>
             </div>
           </div>
           <div class="method-step">
             <div class="method-step-num">3</div>
             <div class="method-step-body">
-              <h4>FPTP and seat counting</h4>
-              <p>Each constituency is assigned to the party with the highest predicted share (first-past-the-post).
-              Seat totals are accumulated across all 650 constituencies. The resulting distribution of seat counts
-              (one per draw) gives the mean, 10th percentile and 90th percentile reported on the tracker.</p>
+              <h4>Counting seats</h4>
+              <p>First past the post in each of the 631 contested GB seats. The Speaker's seat and the 18 Northern
+              Ireland seats are held fixed, so totals add up to 650. Reported ranges are 90% (5th–95th percentile).</p>
             </div>
           </div>
         </div>
-
         <div class="plot-frame" style="margin-top: 1.5rem; max-width: 900px;">
-          <img src="data/seat_distribution.png" alt="Seat distribution"
-               onerror="this.parentElement.innerHTML='<div class=\'plot-placeholder\'><div class=\'ph-icon\'>🏛️</div><p>Seat distribution chart will appear here once seat models are fitted.</p></div>'" />
+          <img src="data/seat_distribution.png" alt="Seat projections" />
         </div>
-        <p class="plot-caption">Distribution of projected seat counts across 10,000 Monte Carlo draws. Solid bars show MRP; hatched bars show the XGBoost benchmark. The vertical line marks the 326-seat majority threshold.</p>
-
+        <p class="plot-caption">MRP and proportional-swing seat projections with 90% intervals.</p>
         <div class="plot-frame" style="margin-top: 1.25rem; max-width: 900px;">
-          <img src="data/model_comparison.png" alt="Model comparison"
-               onerror="this.parentElement.innerHTML='<div class=\'plot-placeholder\'><div class=\'ph-icon\'>📊</div><p>Model comparison chart will appear once both models are fitted.</p></div>'" />
+          <img src="data/model_comparison.png" alt="MRP seat projection by week" />
         </div>
-        <p class="plot-caption">MRP vs XGBoost mean seat projections with 10th–90th percentile bars. Labour, Conservative, Reform and Lib Dems shown.</p>
+        <p class="plot-caption">MRP seat projection by week. Weeks before November 2026 were recomputed using only polls public at the time.</p>
       </section>
 
-      <!-- LIMITATIONS & NEXT STEPS -->
+      <!-- LIMITATIONS -->
       <section class="paper-section">
-        <div class="paper-section-heading">Limitations &amp; Next Steps</div>
+        <div class="paper-section-heading">Limitations</div>
         <div class="limitations-grid">
           <div class="limitation-card">
-            <div class="limit-icon">⚠️</div>
-            <h4>Wikipedia scraping fragility</h4>
-            <p>The scraper relies on the Wikipedia polling table's HTML structure, which can change without notice.
-            The pipeline includes robust fallback parsing but may require updates after Wikipedia reformats the page.</p>
+            <div class="limit-icon">📅</div>
+            <h4>Survey vintage</h4>
+            <p>Who votes for which party is learned from May 2025 survey data. When support moves, every seat
+            follows the national change; the model cannot detect a party gaining with one group and losing with
+            another until it is refitted on a newer BES wave.</p>
           </div>
           <div class="limitation-card">
-            <div class="limit-icon">📉</div>
-            <h4>XGBoost training data size</h4>
-            <p>Only two historical elections (2017 and 2019) provide training data for the swing model — approximately
-            1,300 constituency-election rows. Heavy regularisation mitigates overfitting but the benchmark remains
-            limited by the small training set. Adding 2015 data would help.</p>
+            <div class="limit-icon">🆕</div>
+            <h4>New parties</h4>
+            <p>Restore Britain was founded after the survey data was collected, so there is no data on where its
+            voters live. It is given Reform UK's seat-by-seat pattern, which is an assumption. Other new parties
+            are counted in Others.</p>
           </div>
           <div class="limitation-card">
             <div class="limit-icon">🗺️</div>
-            <h4>Northern Ireland excluded</h4>
-            <p>Northern Ireland uses a completely different party system (Sinn Féin, DUP, Alliance, SDLP, UUP).
-            The 18 Northern Irish constituencies are excluded from the current model; seats are modelled for
-            England, Scotland and Wales only (632 seats total).</p>
+            <h4>Northern Ireland</h4>
+            <p>NI's 18 seats are not modelled. NI has its own party system and is not covered by GB polls.</p>
           </div>
           <div class="limitation-card">
-            <div class="limit-icon">🔗</div>
-            <h4>Independent party models</h4>
-            <p>Each party's MRP regression is fitted independently, so constituency vote shares do not automatically
-            sum to 1. Post-hoc row normalisation is applied before seat projection but this does not fully
-            respect the multinomial constraint. A joint Dirichlet-based model would be more principled.</p>
+            <div class="limit-icon">🎯</div>
+            <h4>Tactical voting</h4>
+            <p>Recalled 2024 vote captures how people voted tactically in 2024, but not new tactical voting.
+            Survey answers about how people intend to vote also tend to understate tactical voting.</p>
           </div>
           <div class="limitation-card">
-            <div class="limit-icon">📅</div>
-            <h4>Static demographic data</h4>
-            <p>The 2021 Census is the most recent available. Constituency demographics shift gradually between
-            censuses; areas with significant demographic change (e.g. university towns) may be mis-calibrated
-            by 2026. The next census will be in 2031.</p>
+            <div class="limit-icon">⚙️</div>
+            <h4>Error sizes are judgement calls</h4>
+            <p>The sizes of the shared polling error, regional swings and seat-level swings are documented choices,
+            not estimates from past elections.</p>
           </div>
           <div class="limitation-card">
-            <div class="limit-icon">🔮</div>
-            <h4>Next steps</h4>
-            <p>Adding a full Bayesian MRP implementation (PyMC), incorporating tactical voting signals,
-            and extending the ML training set with 2015 data would improve accuracy. Longer-term:
-            seat-level betting market integration for model calibration.</p>
+            <div class="limit-icon">⚠️</div>
+            <h4>Wikipedia structure</h4>
+            <p>If the page layout changes, the scraper stops with an error rather than publishing bad data, and
+            the tracker shows the last good run.</p>
           </div>
         </div>
       </section>
