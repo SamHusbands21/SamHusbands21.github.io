@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Shock Tracker – Sam Husbands</title>
+  <meta name="description" content="Daily difference-in-differences estimates of how six energy price spreads moved after the 2026 Iran war began." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    .energy-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      padding: 4rem 0 3rem;
+      color: var(--white);
+    }
+    .energy-header h1 { color: var(--white); margin-bottom: 0.5rem; }
+    .energy-header p  { color: #94a3b8; font-size: 1.05rem; max-width: 70ch; }
+    .energy-body { padding: 4rem 0; }
+
+    .meta-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.75rem;
+      margin-bottom: 2.5rem; padding-bottom: 1rem;
+      border-bottom: 1px solid var(--mid);
+    }
+    .meta-bar .updated { font-size: 0.85rem; color: var(--muted); }
+    .live-dot {
+      display: inline-block; width: 8px; height: 8px;
+      background: #22c55e; border-radius: 50%; margin-right: 0.4rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .meta-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .meta-pill {
+      background: var(--mid); color: var(--muted);
+      font-size: 0.78rem; font-weight: 600;
+      padding: 0.2rem 0.65rem; border-radius: 20px;
+    }
+
+    .section-heading {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--muted); margin-bottom: 1.25rem;
+    }
+    .intro { color: var(--muted); font-size: 0.92rem; max-width: 72ch; margin-bottom: 1.5rem; }
+
+    /* ── Headline cards ── */
+    .effect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .effect-card {
+      background: var(--white);
+      border: 1px solid var(--mid);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.15rem 1.25rem;
+      border-top: 4px solid var(--navy);
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .effect-card:hover { transform: translateY(-2px); }
+    .effect-card.active { border-top-color: var(--blue); outline: 2px solid var(--blue); outline-offset: -1px; }
+    .effect-name {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.35rem;
+      display: flex; justify-content: space-between; gap: 0.5rem;
+    }
+    .effect-value { font-size: 2rem; font-weight: 700; line-height: 1; color: var(--navy); }
+    .effect-unit { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-left: 0.25rem; }
+    .effect-ci { font-size: 0.78rem; color: var(--muted); margin: 0.3rem 0 0.7rem; }
+    .effect-rows { font-size: 0.8rem; color: var(--text); border-top: 1px solid var(--mid); padding-top: 0.6rem; }
+    .effect-rows div { display: flex; justify-content: space-between; gap: 0.75rem; }
+    .effect-rows span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--navy); }
+    .flag {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 0.05rem 0.45rem; border-radius: 999px; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .flag-warn  { background: #fef3c7; color: #92400e; }
+    .flag-stale { background: #fee2e2; color: #991b1b; }
+
+    /* ── Charts ── */
+    .chart-section { margin-bottom: 3rem; }
+    .chart-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;
+    }
+    .chart-title { font-weight: 700; color: var(--navy); font-size: 1.05rem; }
+    .chart-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .chart-tab {
+      background: var(--mid); border: none; color: var(--muted);
+      font-size: 0.8rem; font-weight: 600; font-family: inherit;
+      padding: 0.3rem 0.85rem; border-radius: 20px; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .chart-tab.active { background: var(--blue); color: var(--white); }
+    .chart-wrapper {
+      background: var(--white); border: 1px solid var(--mid);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem;
+    }
+    .chart-canvas-wrap { position: relative; height: 340px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.85rem; font-size: 0.78rem; color: var(--muted); }
+    .chart-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .key-line { display: inline-block; width: 22px; border-top: 2px solid var(--navy); }
+    .key-line.blue { border-top-color: var(--blue); }
+    .key-line.dash { border-top: 2px dashed #737373; }
+    .key-line.dot  { border-top: 2px dotted #737373; }
+    .key-band { display: inline-block; width: 22px; height: 10px; background: rgba(108,171,221,0.3); border-radius: 2px; }
+    .chart-note { color: var(--muted); font-size: 0.8rem; margin: 0.6rem 0 0; }
+
+    /* ── Tables ── */
+    .table-wrap { overflow-x: auto; margin-bottom: 3rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .data-table {
+      width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--white);
+    }
+    .data-table th {
+      background: var(--navy); color: var(--white);
+      padding: 0.7rem 1rem; text-align: left;
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;
+      white-space: nowrap;
+    }
+    .data-table td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--mid); white-space: nowrap; }
+    .data-table td.num { font-variant-numeric: tabular-nums; }
+    .data-table td .ci { color: var(--muted); font-size: 0.78rem; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: var(--light); }
+
+    /* ── Method cards ── */
+    .method-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem; margin-bottom: 2rem;
+    }
+    .method-card {
+      background: var(--white); border: 1px solid var(--mid);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem;
+    }
+    .method-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; background: var(--navy); color: var(--white);
+      border-radius: 50%; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.75rem;
+    }
+    .method-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .method-card p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    .cta-row { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+
+    .disclaimer {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius);
+      padding: 1rem 1.25rem; font-size: 0.82rem; color: #78350f; margin-top: 2rem;
+    }
+    .loading-msg, .error-msg { color: var(--muted); font-size: 0.9rem; padding: 1rem 0; }
+    .error-msg { color: #991b1b; }
+
+    @media (max-width: 640px) {
+      .chart-canvas-wrap { height: 280px; }
+      .effect-value { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sam Husbands</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="documents.html">Research</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="energy-header">
+    <div class="container">
+      <h1>Energy Shock Tracker</h1>
+      <p>How far have energy spreads moved since the US–Israeli strikes on Iran began on 28 February 2026? Difference-in-differences estimates, re-run every weekday.</p>
+    </div>
+  </div>
+
+  <div class="energy-body">
+    <div class="container">
+
+      <div class="meta-bar">
+        <div class="updated" id="metaUpdated"><span class="live-dot"></span>Loading…</div>
+        <div class="meta-pills" id="metaPills"></div>
+      </div>
+
+      <!-- Headline estimates -->
+      <div class="section-heading">Change since the strikes</div>
+      <p class="intro">
+        Each card shows the spread's mean since 28 February minus its mean over the six months before
+        (28 Aug 2025 – 27 Feb 2026), with a 95% Newey–West interval. Each spread is an exposed price
+        minus a benchmark, so the change is a difference in differences. Select a card to chart that spread.
+      </p>
+      <div class="effect-grid" id="effectGrid">
+        <div class="loading-msg">Loading estimates…</div>
+      </div>
+
+      <!-- Charts -->
+      <div class="chart-section">
+        <div class="chart-toolbar">
+          <div class="chart-title" id="chartTitle">—</div>
+          <div class="chart-tabs" role="tablist" aria-label="Chart view">
+            <button class="chart-tab active" data-view="level" role="tab" aria-selected="true">Spread level</button>
+            <button class="chart-tab" data-view="effect" role="tab" aria-selected="false">Weekly effect</button>
+            <button class="chart-tab" data-view="history" role="tab" aria-selected="false">Estimate over time</button>
+          </div>
+        </div>
+        <div class="chart-wrapper">
+          <div class="chart-canvas-wrap"><canvas id="mainChart" aria-label="Spread chart"></canvas></div>
+          <div class="chart-legend" id="chartLegend"></div>
+        </div>
+        <p class="chart-note" id="chartNote"></p>
+      </div>
+
+      <!-- Phases -->
+      <div class="section-heading">Effect by phase of the conflict</div>
+      <p class="intro">
+        A single post-war average mixes very different periods. This splits it into the strikes
+        (28 Feb – 6 Apr), the ceasefire (7 Apr – 6 Jul) and the period since attacks on shipping resumed
+        (7 Jul onward). Each figure is relative to the pre-war mean.
+      </p>
+      <div class="table-wrap" id="phaseTable"><div class="loading-msg">Loading…</div></div>
+
+      <!-- Robustness -->
+      <div class="section-heading">Checks</div>
+      <p class="intro">
+        <strong>Pre-trend</strong> is the spread's slope over the pre-war window, per 30 days. A slope that is
+        large next to the change means the spread was already moving. <strong>Deseasonalised</strong> removes each
+        week's 2023–2024 average before estimating, because the pre-window is autumn–winter while the post-window
+        runs through the summer.
+      </p>
+      <div class="table-wrap" id="checkTable"><div class="loading-msg">Loading…</div></div>
+
+      <!-- Method -->
+      <div class="section-heading">How it works</div>
+      <div class="method-grid">
+        <div class="method-card">
+          <div class="method-num">1</div>
+          <h3>Public data, every weekday</h3>
+          <p>EIA spot prices (Brent, WTI, Henry Hub, Gulf Coast jet) and front-month futures for TTF, JKM, NY Harbor ULSD and RBOB are pulled after US settlement. TTF is converted to $/MMBtu at each day's EUR/USD.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-num">2</div>
+          <h3>Spread difference-in-differences</h3>
+          <p>Each spread is regressed on a post-strikes dummy. The coefficient is the post-war mean minus the pre-war mean: the move in the exposed price net of the move in its benchmark. Newey–West errors allow for serial correlation.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-num">3</div>
+          <h3>Event study and phases</h3>
+          <p>One dummy per post-strike week traces how the effect has evolved. A three-phase split separates the strikes, the 7 April ceasefire and the 7 July resumption of attacks on shipping.</p>
+        </div>
+        <div class="method-card">
+          <div class="method-num">4</div>
+          <h3>Validation gate</h3>
+          <p>Nothing is published if any daily input is more than a week stale or an estimate fails a sanity check. The paper is recompiled from LaTeX on every run, so its numbers always match this page.</p>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a href="energy-paper.html" class="btn btn-outline-dark">Read the project paper →</a>
+        <a href="https://github.com/SamHusbands21/energy-shock-did" class="btn btn-outline-dark" target="_blank" rel="noopener">Code on GitHub ↗</a>
+      </div>
+
+      <div class="disclaimer">
+        <strong>Disclaimer:</strong> A personal research project, not trading or investment advice. Each estimate
+        compares one spread with its own pre-war average, with no panel of control markets, so other shocks over
+        the period (weather, outages, sanctions) are attributed to the war. The benchmark prices were also
+        affected, so these are effects on spreads, not on any single price.
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <ul class="footer-links">
+      <li><a href="https://github.com/SamHusbands21" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="documents.html">Research</a></li>
+      <li><a href="projects.html">Projects</a></li>
+    </ul>
+    <p>&copy; <span id="year"></span> Sam Husbands</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('navToggle').addEventListener('click', () =>
+      document.getElementById('navLinks').classList.toggle('open'));
+
+    if (typeof Chart !== 'undefined') {
+      Chart.defaults.devicePixelRatio = Math.max(window.devicePixelRatio || 1, 2);
+      Chart.defaults.font.family = "'Inter', sans-serif";
+      Chart.defaults.color = '#64748b';
+    }
+
+    // GitHub Pages caches data/*.json for 10 minutes; bust it so the page
+    // always reflects the latest run.
+    function fetchJson(path, opts = {}) {
+      const sep = path.includes('?') ? '&' : '?';
+      return fetch(`${path}${sep}_=${Date.now()}`, { cache: 'no-cache', ...opts });
+    }
+
+    const NAVY = '#1c2c5b', BLUE = '#6cabdd', BAND = 'rgba(108,171,221,0.28)', GREY = '#737373', GRID = '#eef2f7';
+    const PHASE_LABEL = { strikes: 'Strikes', ceasefire: 'Ceasefire', attacks_resume: 'Attacks resume' };
+
+    const state = { data: null, pair: null, view: 'level', chart: null };
+
+    const fmt = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v)) ? '—' : Number(v).toFixed(d).replace('-', '−');
+    const signed = (v, d = 2) => (v > 0 ? '+' : '') + fmt(v, d);
+    const fmtDate = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const shortName = pair => pair.replace(' vs Brent', '');
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    // Vertical event lines drawn at the first label on/after each event date.
+    const eventLinePlugin = {
+      id: 'eventLines',
+      afterDatasetsDraw(chart, _args, opts) {
+        const lines = opts.lines || [];
+        const labels = chart.data.labels || [];
+        const { ctx, chartArea, scales } = chart;
+        lines.forEach(line => {
+          const i = labels.findIndex(l => l >= line.date);
+          if (i < 0) return;
+          const x = scales.x.getPixelForValue(i);
+          ctx.save();
+          ctx.strokeStyle = line.color;
+          ctx.lineWidth = line.width || 1.5;
+          ctx.setLineDash(line.dash || []);
+          ctx.beginPath();
+          ctx.moveTo(x, chartArea.top);
+          ctx.lineTo(x, chartArea.bottom);
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+    };
+
+    function eventLines(includeStrikes = true) {
+      const e = state.data.event_dates;
+      const lines = [
+        { date: e.ceasefire, color: GREY, dash: [5, 4] },
+        { date: e.attacks_resume, color: GREY, dash: [2, 3] },
+      ];
+      if (includeStrikes) lines.unshift({ date: e.strikes, color: NAVY, width: 1.5 });
+      return lines;
+    }
+
+    function renderMeta() {
+      const d = state.data;
+      const daily = d.headline.filter(h => h.frequency === 'daily').map(h => h.sample_end).sort();
+      document.getElementById('metaUpdated').innerHTML =
+        `<span class="live-dot"></span>Updated ${fmtDate(d.last_updated)} · daily data through ${fmtDate(daily[daily.length - 1])}`;
+      const runs = new Set(d.history.map(h => h.run_date)).size;
+      document.getElementById('metaPills').innerHTML = [
+        '6 spreads', 'Newey–West 95% CI', `${runs} daily run${runs === 1 ? '' : 's'} logged`
+      ].map(t => `<span class="meta-pill">${t}</span>`).join('');
+    }
+
+    function mainPairs() {
+      return state.data.headline.filter(h => !h.pair.includes('constant pre-window FX'));
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('effectGrid');
+      grid.innerHTML = mainPairs().map(h => {
+        const trendFlag = Math.abs(h.pre_trend_per_30d * 6) > 0.5 * Math.abs(h.difference)
+          ? '<span class="flag flag-warn" title="Pre-war drift over six months is at least half the estimated change">pre-trend</span>' : '';
+        const staleFlag = h.stale ? '<span class="flag flag-stale" title="Latest data is older than expected">stale</span>' : '';
+        return `
+          <button type="button" class="effect-card${h.pair === state.pair ? ' active' : ''}" data-pair="${esc(h.pair)}" aria-pressed="${h.pair === state.pair}">
+            <div class="effect-name"><span>${esc(shortName(h.pair))}</span><span>${staleFlag}${trendFlag}</span></div>
+            <div><span class="effect-value">${signed(h.difference)}</span><span class="effect-unit">${esc(h.unit)}</span></div>
+            <div class="effect-ci">95% CI ${fmt(h.ci95_low)} to ${fmt(h.ci95_high)}</div>
+            <div class="effect-rows">
+              <div><span>Pre-war → since strikes</span><span>${fmt(h.pre_mean)} → ${fmt(h.post_mean)}</span></div>
+              <div><span>Deseasonalised change</span><span>${signed(h.deseason_difference)}</span></div>
+              <div><span>Last observation</span><span>${fmtDate(h.sample_end)}</span></div>
+            </div>
+          </button>`;
+      }).join('');
+      grid.querySelectorAll('.effect-card').forEach(btn =>
+        btn.addEventListener('click', () => { state.pair = btn.dataset.pair; renderCards(); renderChart(); }));
+    }
+
+    function baseOptions(unit) {
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#ffffff', titleColor: NAVY, bodyColor: '#334155',
+            borderColor: '#e2e8f0', borderWidth: 1, padding: 10,
+            callbacks: { title: items => 'Week ending ' + fmtDate(items[0].label) },
+          },
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: {
+              maxRotation: 0, autoSkip: true, maxTicksLimit: 8,
+              callback(value) { const l = this.getLabelForValue(value); return new Date(l + 'T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' }); },
+            },
+          },
+          y: { grid: { color: GRID }, title: { display: true, text: unit, font: { size: 11 } } },
+        },
+      };
+    }
+
+    function legend(items) {
+      document.getElementById('chartLegend').innerHTML = items.map(([cls, txt]) =>
+        `<span><i class="${cls}"></i>${txt}</span>`).join('');
+    }
+
+    function renderChart() {
+      const d = state.data, pair = state.pair;
+      const h = d.headline.find(x => x.pair === pair);
+      document.getElementById('chartTitle').textContent = pair;
+      if (state.chart) state.chart.destroy();
+      const ctx = document.getElementById('mainChart');
+      const note = document.getElementById('chartNote');
+      let config;
+
+      if (state.view === 'level') {
+        const rows = d.weekly_spreads[pair];
+        const labels = rows.map(r => r.week);
+        const pre = labels.map(l => l < d.event_dates.strikes ? h.pre_mean : null);
+        const post = labels.map(l => l >= d.event_dates.strikes ? h.post_mean : null);
+        config = {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Weekly mean', data: rows.map(r => r.value), borderColor: NAVY, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0 },
+              { label: 'Pre-war mean', data: pre, borderColor: BLUE, borderWidth: 2, pointRadius: 0, pointHoverRadius: 0, spanGaps: false },
+              { label: 'Mean since strikes', data: post, borderColor: BLUE, borderWidth: 2, pointRadius: 0, pointHoverRadius: 0, spanGaps: false },
+            ],
+          },
+          options: baseOptions(h.unit),
+          plugins: [eventLinePlugin],
+        };
+        config.options.plugins.eventLines = { lines: eventLines(true) };
+        config.options.plugins.tooltip.callbacks.label = c => c.raw === null ? null : `${c.dataset.label}: ${fmt(c.raw)} ${h.unit}`;
+        legend([['key-line', 'Weekly mean'], ['key-line blue', 'Pre-war / post-strike mean'], ['key-line', 'Strikes (navy)'], ['key-line dash', 'Ceasefire, 7 Apr'], ['key-line dot', 'Attacks resume, 7 Jul']]);
+        note.textContent = `Weekly means of the daily spread, weeks ending Friday. Pre-war mean ${fmt(h.pre_mean)}, mean since strikes ${fmt(h.post_mean)} ${h.unit}.`;
+      } else if (state.view === 'effect') {
+        const rows = d.event_study[pair];
+        const labels = rows.map(r => r.week);
+        config = {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Upper 95%', data: rows.map(r => r.hi), borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, fill: false },
+              { label: 'Lower 95%', data: rows.map(r => r.lo), borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, backgroundColor: BAND, fill: '-1' },
+              { label: 'Effect', data: rows.map(r => r.est), borderColor: NAVY, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4 },
+              { label: 'Zero', data: rows.map(() => 0), borderColor: '#cbd5e1', borderWidth: 1, pointRadius: 0, pointHoverRadius: 0 },
+            ],
+          },
+          options: baseOptions(h.unit),
+          plugins: [eventLinePlugin],
+        };
+        config.options.plugins.eventLines = { lines: eventLines(false) };
+        config.options.plugins.tooltip.filter = item => item.dataset.label === 'Effect';
+        config.options.plugins.tooltip.callbacks.label = c => {
+          const r = rows[c.dataIndex];
+          return `Effect: ${signed(r.est)} ${h.unit}  (95% CI ${fmt(r.lo)} to ${fmt(r.hi)})`;
+        };
+        legend([['key-line', 'Week mean minus pre-war mean'], ['key-band', '95% Newey–West interval'], ['key-line dash', 'Ceasefire, 7 Apr'], ['key-line dot', 'Attacks resume, 7 Jul']]);
+        note.textContent = h.frequency === 'weekly'
+          ? 'Jet is weekly, so each week has one observation; the band reflects uncertainty in the pre-war mean only.'
+          : 'Each point is that week\'s average spread minus the pre-war average. A band clear of zero means the week was distinguishably different from before the war.';
+      } else {
+        const rows = d.history.filter(r => r.pair === pair).sort((a, b) => a.run_date < b.run_date ? -1 : 1);
+        const labels = rows.map(r => r.run_date);
+        config = {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Upper 95%', data: rows.map(r => r.ci95_high), borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, fill: false },
+              { label: 'Lower 95%', data: rows.map(r => r.ci95_low), borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, backgroundColor: BAND, fill: '-1' },
+              { label: 'Headline change', data: rows.map(r => r.difference), borderColor: NAVY, borderWidth: 2, pointRadius: rows.length < 15 ? 4 : 0, pointHoverRadius: 5, pointBackgroundColor: NAVY },
+            ],
+          },
+          options: baseOptions(h.unit),
+        };
+        config.options.plugins.tooltip.filter = item => item.dataset.label === 'Headline change';
+        config.options.plugins.tooltip.callbacks.title = items => 'Run of ' + fmtDate(items[0].label);
+        config.options.plugins.tooltip.callbacks.label = c => {
+          const r = rows[c.dataIndex];
+          return `Change: ${signed(r.difference)} ${h.unit}  (95% CI ${fmt(r.ci95_low)} to ${fmt(r.ci95_high)})`;
+        };
+        legend([['key-line', 'Headline estimate on each run date'], ['key-band', '95% interval']]);
+        note.textContent = rows.length < 2
+          ? 'The tracker logs one estimate per weekday run; this chart fills in as runs accumulate.'
+          : 'How the headline estimate has moved as each new day of data enters the post-war window.';
+      }
+      state.chart = new Chart(ctx, config);
+    }
+
+    function renderPhaseTable() {
+      const d = state.data;
+      const byPair = {};
+      d.phases.forEach(p => { (byPair[p.pair] = byPair[p.pair] || {})[p.phase] = p; });
+      const phases = ['strikes', 'ceasefire', 'attacks_resume'];
+      const head = '<tr><th>Spread</th>' + phases.map(p => `<th>${PHASE_LABEL[p]}</th>`).join('') + '</tr>';
+      const body = mainPairs().map(h => {
+        const cells = phases.map(p => {
+          const r = (byPair[h.pair] || {})[p];
+          return r ? `<td class="num">${signed(r.est)} <span class="ci">[${fmt(r.lo)}, ${fmt(r.hi)}]</span></td>` : '<td>—</td>';
+        }).join('');
+        return `<tr><td>${esc(shortName(h.pair))} <span class="ci">${esc(h.unit)}</span></td>${cells}</tr>`;
+      }).join('');
+      document.getElementById('phaseTable').innerHTML = `<table class="data-table"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+    }
+
+    function renderCheckTable() {
+      const d = state.data;
+      const head = '<tr><th>Spread</th><th>Change</th><th>Pre-trend / 30d</th><th>Deseasonalised</th><th>Constant FX</th></tr>';
+      const body = mainPairs().map(h => `
+        <tr>
+          <td>${esc(shortName(h.pair))} <span class="ci">${esc(h.unit)}</span></td>
+          <td class="num">${signed(h.difference)}</td>
+          <td class="num">${fmt(h.pre_trend_per_30d)} <span class="ci">[${fmt(h.pre_trend_ci95_low)}, ${fmt(h.pre_trend_ci95_high)}]</span></td>
+          <td class="num">${signed(h.deseason_difference)} <span class="ci">[${fmt(h.deseason_ci95_low)}, ${fmt(h.deseason_ci95_high)}]</span></td>
+          <td class="num">${h.constant_fx_difference === null || h.constant_fx_difference === undefined ? '—' : signed(h.constant_fx_difference)}</td>
+        </tr>`).join('');
+      document.getElementById('checkTable').innerHTML = `<table class="data-table"><thead>${head}</thead><tbody>${body}</tbody></table>`;
+    }
+
+    document.querySelectorAll('.chart-tab').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.chart-tab').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
+      state.view = btn.dataset.view;
+      if (state.data) renderChart();
+    }));
+
+    (async function init() {
+      try {
+        const resp = await fetchJson('data/energy_did.json');
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        state.data = await resp.json();
+        state.pair = mainPairs()[1]?.pair || mainPairs()[0].pair;  // TTF − Henry Hub first
+        renderMeta();
+        renderCards();
+        renderChart();
+        renderPhaseTable();
+        renderCheckTable();
+      } catch (err) {
+        const msg = '<div class="error-msg">The tracker data could not be loaded. It is refreshed each weekday evening; please try again later.</div>';
+        ['effectGrid', 'phaseTable', 'checkTable'].forEach(id => { document.getElementById(id).innerHTML = msg; });
+        document.getElementById('metaUpdated').textContent = 'Data unavailable';
+        console.error('energy_did.json:', err);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Shock Tracker – Project Paper – Sam Husbands</title>
+  <meta name="description" content="Project paper for the energy-shock tracker: spread difference-in-differences, event study and phase estimates around the 2026 Iran war. Recompiled from LaTeX every weekday." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .paper-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      padding: 4rem 0 3rem;
+      color: var(--white);
+    }
+    .paper-header h1 { color: var(--white); margin-bottom: 0.5rem; }
+    .paper-header p  { color: #94a3b8; font-size: 1.05rem; }
+    .paper-meta-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .paper-tag {
+      background: rgba(255,255,255,0.12);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+    }
+    .paper-body { padding: 3rem 0 4rem; }
+    .paper-actions {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;
+    }
+    .paper-actions p { color: var(--muted); font-size: 0.9rem; margin: 0; max-width: 60ch; }
+    .paper-actions .btns { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .pdf-frame {
+      background: var(--white);
+      border: 1px solid var(--mid);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .pdf-frame object { display: block; width: 100%; height: 85vh; min-height: 640px; border: 0; }
+    .pdf-fallback { padding: 2.5rem 1.5rem; text-align: center; color: var(--muted); }
+    .pdf-fallback a { font-weight: 600; }
+    @media (max-width: 640px) {
+      .pdf-frame object { height: 70vh; min-height: 420px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Sam Husbands</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="documents.html">Research</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="paper-header">
+    <div class="container">
+      <h1>Energy Spreads and the 2026 Iran War</h1>
+      <p>Spread difference-in-differences · Weekly event study · Phase decomposition · Newey–West inference</p>
+      <div class="paper-meta-tags">
+        <span class="paper-tag">6 spreads</span>
+        <span class="paper-tag">Daily updates</span>
+        <span class="paper-tag">LaTeX, recompiled each run</span>
+        <span class="paper-tag">EIA · ICE · CME · NYMEX</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="paper-body">
+    <div class="container">
+      <div class="paper-actions">
+        <p>The paper is compiled from LaTeX by the same pipeline that feeds the live tracker, so every number and figure reflects the latest weekday run.</p>
+        <div class="btns">
+          <a href="docs/energy-did-paper.pdf" class="btn btn-primary" download>Download PDF</a>
+          <a href="energy.html" class="btn btn-outline-dark">Live tracker →</a>
+          <a href="https://github.com/SamHusbands21/energy-shock-did" class="btn btn-outline-dark" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="pdf-frame">
+        <object data="docs/energy-did-paper.pdf#view=FitH" type="application/pdf" aria-label="Energy shock tracker paper (PDF)">
+          <div class="pdf-fallback">
+            <p>Your browser can't display the PDF inline.</p>
+            <p><a href="docs/energy-did-paper.pdf">Open the paper (PDF)</a>. If the link doesn't work, the first automated run may not have published it yet.</p>
+          </div>
+        </object>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <ul class="footer-links">
+      <li><a href="https://github.com/SamHusbands21" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="documents.html">Research</a></li>
+      <li><a href="projects.html">Projects</a></li>
+    </ul>
+    <p>&copy; <span id="year"></span> Sam Husbands</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('navToggle').addEventListener('click', () =>
+      document.getElementById('navLinks').classList.toggle('open'));
+  </script>
+</body>
+</html>
