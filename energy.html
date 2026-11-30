@@ -102,6 +102,31 @@
       transition: all var(--transition);
     }
     .chart-tab.active { background: var(--blue); color: var(--white); }
+    .chart-tab:focus-visible, .nav-arrow:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+    /* Spread navigation: ‹ title › plus a scrollable row of six tabs */
+    .spread-nav { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+    .spread-nav-text { min-width: 0; }
+    .spread-counter { font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .nav-arrow {
+      flex: none; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--mid); background: var(--white); color: var(--navy);
+      font-size: 1.25rem; line-height: 1; cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow); transition: background var(--transition);
+    }
+    .nav-arrow:hover { background: var(--light); }
+    .spread-tabs {
+      flex-wrap: nowrap; overflow-x: auto; margin-bottom: 1rem;
+      padding-bottom: 0.25rem; scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+    }
+    .spread-tabs .chart-tab { white-space: nowrap; flex: none; }
+    .spread-tabs .chart-tab:not(.active) { background: var(--white); border: 1px solid var(--mid); }
+    .deseas-toggle {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.8rem; color: var(--muted); margin-top: 0.75rem; cursor: pointer;
+    }
+    .deseas-toggle[hidden] { display: none; }
     .chart-wrapper {
       background: var(--white); border: 1px solid var(--mid);
       border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.5rem;
@@ -111,6 +136,7 @@
     .chart-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
     .key-line { display: inline-block; width: 22px; border-top: 2px solid var(--navy); }
     .key-line.blue { border-top-color: var(--blue); }
+    .key-line.dashed-key { border-top-style: dashed; }
     .key-line.dash { border-top: 2px dashed #737373; }
     .key-line.dot  { border-top: 2px dotted #737373; }
     .key-band { display: inline-block; width: 22px; height: 10px; background: rgba(108,171,221,0.3); border-radius: 2px; }
@@ -211,15 +237,26 @@
       <!-- Charts -->
       <div class="chart-section">
         <div class="chart-toolbar">
-          <div class="chart-title" id="chartTitle">—</div>
-          <div class="chart-tabs" role="tablist" aria-label="Chart view">
+          <div class="spread-nav">
+            <button type="button" class="nav-arrow" id="prevSpread" aria-label="Previous spread">‹</button>
+            <div class="spread-nav-text">
+              <div class="chart-title" id="chartTitle">—</div>
+              <div class="spread-counter" id="spreadCounter" aria-live="polite"></div>
+            </div>
+            <button type="button" class="nav-arrow" id="nextSpread" aria-label="Next spread">›</button>
+          </div>
+          <div class="chart-tabs view-tabs" role="tablist" aria-label="Chart view">
             <button class="chart-tab active" data-view="level" role="tab" aria-selected="true">Spread level</button>
             <button class="chart-tab" data-view="effect" role="tab" aria-selected="false">Weekly effect</button>
-            <button class="chart-tab" data-view="history" role="tab" aria-selected="false">Estimate over time</button>
+            <button class="chart-tab" data-view="path" role="tab" aria-selected="false">Estimate path</button>
           </div>
         </div>
+        <div class="chart-tabs spread-tabs" id="spreadTabs" role="tablist" aria-label="Spread"></div>
         <div class="chart-wrapper">
           <div class="chart-canvas-wrap"><canvas id="mainChart" aria-label="Spread chart"></canvas></div>
+          <label class="deseas-toggle" id="deseasToggleWrap" hidden>
+            <input type="checkbox" id="deseasToggle" /> Show deseasonalised estimate
+          </label>
           <div class="chart-legend" id="chartLegend"></div>
         </div>
         <p class="chart-note" id="chartNote"></p>
@@ -315,7 +352,10 @@
     const NAVY = '#1c2c5b', BLUE = '#6cabdd', BAND = 'rgba(108,171,221,0.28)', GREY = '#737373', GRID = '#eef2f7';
     const PHASE_LABEL = { strikes: 'Strikes', ceasefire: 'Ceasefire', attacks_resume: 'Attacks resume' };
 
-    const state = { data: null, pair: null, view: 'level', chart: null };
+    const state = { data: null, pair: null, view: 'level', chart: null, deseas: false };
+    const VIEWS = ['level', 'effect', 'path'];
+    const slug = pair => pair.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const tabName = pair => pair.replace(' − Henry Hub', ' − HH').replace(' crack vs Brent', '');
 
     const fmt = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v)) ? '—' : Number(v).toFixed(d).replace('-', '−');
     const signed = (v, d = 2) => (v > 0 ? '+' : '') + fmt(v, d);
@@ -391,7 +431,58 @@
           </button>`;
       }).join('');
       grid.querySelectorAll('.effect-card').forEach(btn =>
-        btn.addEventListener('click', () => { state.pair = btn.dataset.pair; renderCards(); renderChart(); }));
+        btn.addEventListener('click', () => {
+          selectPair(btn.dataset.pair);
+          document.querySelector('.chart-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
+    }
+
+    // ── Spread navigation ────────────────────────────────────────────────
+    function renderSpreadTabs() {
+      const pairs = mainPairs();
+      const wrap = document.getElementById('spreadTabs');
+      wrap.innerHTML = pairs.map(h => {
+        const on = h.pair === state.pair;
+        return `<button type="button" class="chart-tab${on ? ' active' : ''}" role="tab" aria-selected="${on}" data-pair="${esc(h.pair)}">${esc(tabName(h.pair))}</button>`;
+      }).join('');
+      wrap.querySelectorAll('.chart-tab').forEach(btn => btn.addEventListener('click', () => selectPair(btn.dataset.pair)));
+      const active = wrap.querySelector('.chart-tab.active');
+      if (active) wrap.scrollTo({ left: active.offsetLeft - wrap.clientWidth / 2 + active.clientWidth / 2, behavior: 'smooth' });
+      const i = pairs.findIndex(h => h.pair === state.pair);
+      document.getElementById('spreadCounter').textContent = `${i + 1} / ${pairs.length}`;
+    }
+
+    function selectPair(pair) {
+      state.pair = pair;
+      renderCards();
+      renderSpreadTabs();
+      renderChart();
+      writeHash();
+    }
+
+    function stepPair(delta) {
+      const pairs = mainPairs();
+      const i = pairs.findIndex(h => h.pair === state.pair);
+      selectPair(pairs[(i + delta + pairs.length) % pairs.length].pair);
+    }
+
+    function setView(view) {
+      state.view = VIEWS.includes(view) ? view : 'level';
+      document.querySelectorAll('.view-tabs .chart-tab').forEach(b => {
+        const on = b.dataset.view === state.view;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on);
+      });
+    }
+
+    function writeHash() {
+      history.replaceState(null, '', `#pair=${slug(state.pair)}&view=${state.view}`);
+    }
+
+    function readHash() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const pair = mainPairs().find(h => slug(h.pair) === params.get('pair'));
+      return { pair: pair ? pair.pair : null, view: params.get('view') };
     }
 
     function baseOptions(unit) {
@@ -433,6 +524,8 @@
       if (state.chart) state.chart.destroy();
       const ctx = document.getElementById('mainChart');
       const note = document.getElementById('chartNote');
+      const path = d.estimate_path && d.estimate_path[pair];
+      document.getElementById('deseasToggleWrap').hidden = !(state.view === 'path' && path);
       let config;
 
       if (state.view === 'level') {
@@ -484,6 +577,36 @@
         note.textContent = h.frequency === 'weekly'
           ? 'Jet is weekly, so each week has one observation; the band reflects uncertainty in the pre-war mean only.'
           : 'Each point is that week\'s average spread minus the pre-war average. A band clear of zero means the week was distinguishably different from before the war.';
+      } else if (path) {
+        const labels = path.map(r => r.date);
+        config = {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Upper 95%', data: path.map(r => r.ci95_high), borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, fill: false },
+              { label: 'Lower 95%', data: path.map(r => r.ci95_low), borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, backgroundColor: BAND, fill: '-1' },
+              { label: 'Estimate', data: path.map(r => r.difference), borderColor: NAVY, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4 },
+              { label: 'Deseasonalised', data: path.map(r => r.deseason_difference), borderColor: BLUE, borderWidth: 2, borderDash: [6, 4], pointRadius: 0, pointHoverRadius: 3, hidden: !state.deseas },
+              { label: 'Zero', data: path.map(() => 0), borderColor: '#cbd5e1', borderWidth: 1, pointRadius: 0, pointHoverRadius: 0 },
+            ],
+          },
+          options: baseOptions(h.unit),
+          plugins: [eventLinePlugin],
+        };
+        config.options.plugins.eventLines = { lines: eventLines(false) };
+        config.options.plugins.tooltip.filter = item => item.dataset.label === 'Estimate' || (item.dataset.label === 'Deseasonalised' && state.deseas);
+        config.options.plugins.tooltip.callbacks.title = items => 'Estimate as of ' + fmtDate(items[0].label);
+        config.options.plugins.tooltip.callbacks.label = c => {
+          const r = path[c.dataIndex];
+          if (c.dataset.label === 'Deseasonalised') return `Deseasonalised: ${signed(r.deseason_difference)} ${h.unit}`;
+          const unitN = h.frequency === 'weekly' ? 'weeks' : 'days';
+          return `Change: ${signed(r.difference)} ${h.unit}  (95% CI ${fmt(r.ci95_low)} to ${fmt(r.ci95_high)}) · ${r.n_post} post-war ${unitN}`;
+        };
+        const items = [['key-line', 'Headline estimate using data up to that date'], ['key-band', '95% Newey–West interval']];
+        if (state.deseas) items.push(['key-line blue dashed-key', 'Deseasonalised estimate']);
+        legend(items.concat([['key-line dash', 'Ceasefire, 7 Apr'], ['key-line dot', 'Attacks resume, 7 Jul']]));
+        note.textContent = 'Each point is the headline estimate using only data available up to that day, so the line shows how the average post-war effect built up. Today\'s point matches the card above. Computed on current data, so occasional revisions to past EIA prices can shift earlier points slightly.';
       } else {
         const rows = d.history.filter(r => r.pair === pair).sort((a, b) => a.run_date < b.run_date ? -1 : 1);
         const labels = rows.map(r => r.run_date);
@@ -543,20 +666,41 @@
       document.getElementById('checkTable').innerHTML = `<table class="data-table"><thead>${head}</thead><tbody>${body}</tbody></table>`;
     }
 
-    document.querySelectorAll('.chart-tab').forEach(btn => btn.addEventListener('click', () => {
-      document.querySelectorAll('.chart-tab').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
-      state.view = btn.dataset.view;
-      if (state.data) renderChart();
+    document.querySelectorAll('.view-tabs .chart-tab').forEach(btn => btn.addEventListener('click', () => {
+      setView(btn.dataset.view);
+      if (state.data) { renderChart(); writeHash(); }
     }));
+    document.getElementById('prevSpread').addEventListener('click', () => state.data && stepPair(-1));
+    document.getElementById('nextSpread').addEventListener('click', () => state.data && stepPair(1));
+    document.getElementById('deseasToggle').addEventListener('change', e => {
+      state.deseas = e.target.checked;
+      if (state.data) renderChart();
+    });
+    window.addEventListener('hashchange', () => {
+      if (!state.data) return;
+      const { pair, view } = readHash();
+      if (view) setView(view);
+      if (pair) selectPair(pair); else renderChart();
+    });
+    document.addEventListener('keydown', e => {
+      if (!state.data || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepPair(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepPair(1); }
+    });
 
     (async function init() {
       try {
         const resp = await fetchJson('data/energy_did.json');
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         state.data = await resp.json();
-        state.pair = mainPairs()[1]?.pair || mainPairs()[0].pair;  // TTF − Henry Hub first
+        const fromHash = readHash();
+        state.pair = fromHash.pair || mainPairs()[1]?.pair || mainPairs()[0].pair;  // TTF − Henry Hub first
+        setView(fromHash.view);
         renderMeta();
         renderCards();
+        renderSpreadTabs();
         renderChart();
         renderPhaseTable();
         renderCheckTable();
