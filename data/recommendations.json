@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-01T09:01:09.881628+00:00",
+  "updated_at": "2026-12-01T14:33:41.440847+00:00",
   "betting_enabled": true,
   "data_health": {
     "xg_coverage": 1.0,
@@ -25,9 +25,9 @@
         "away": 0.2199
       },
       "betfair_odds": {
-        "home": 2.5,
-        "draw": 3.65,
-        "away": 3.0
+        "home": 2.56,
+        "draw": 3.6,
+        "away": 2.98
       },
       "value_bets": [],
       "data_quality": {
@@ -1031,9 +1031,9 @@
       "away": "Sunderland",
       "date": "2026-12-02T19:30:00+00:00",
       "model_probs": {
-        "home": 0.6362,
-        "draw": 0.2213,
-        "away": 0.1426
+        "home": 0.6321,
+        "draw": 0.222,
+        "away": 0.1459
       },
       "betfair_odds": {
         "home": 1.33,
@@ -1043,10 +1043,10 @@
       "value_bets": [
         {
           "outcome": "away",
-          "p_model": 0.1426,
+          "p_model": 0.1459,
           "odds": 11.5,
-          "ev": 1.6399,
-          "kelly_fraction": 0.0566,
+          "ev": 1.6779,
+          "kelly_fraction": 0.0603,
           "edge": "high",
           "week_rank": 2
         }
@@ -1249,13 +1249,13 @@
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": 120.6095,
-            "shap": 0.2124
+            "shap": 0.2121
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
             "value": 195.6757,
-            "shap": 0.1201
+            "shap": 0.1171
           },
           {
             "feature": "elo_home",
@@ -1285,7 +1285,7 @@
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
             "value": 1611.7772,
-            "shap": 0.0439
+            "shap": 0.0427
           },
           {
             "feature": "elo_away",
@@ -1397,7 +1397,7 @@
       },
       "betfair_odds": {
         "home": 4.1,
-        "draw": 3.7,
+        "draw": 3.65,
         "away": 2.04
       },
       "value_bets": [],
@@ -1733,9 +1733,9 @@
       "away": "Brighton",
       "date": "2026-12-02T20:15:00+00:00",
       "model_probs": {
-        "home": 0.5618,
-        "draw": 0.2342,
-        "away": 0.204
+        "home": 0.5606,
+        "draw": 0.2335,
+        "away": 0.2059
       },
       "betfair_odds": {
         "home": 2.24,
@@ -1941,13 +1941,13 @@
             "feature": "home_xgf_5",
             "human_name": "Home xG for (last 5)",
             "value": 2.1978,
-            "shap": 0.1135
+            "shap": 0.1146
           },
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": 5.2316,
-            "shap": 0.0795
+            "shap": 0.0793
           },
           {
             "feature": "elo_home",
@@ -1959,7 +1959,7 @@
             "feature": "home_xgf_10",
             "human_name": "Home xG for (last 10)",
             "value": 2.2183,
-            "shap": 0.0622
+            "shap": 0.0612
           },
           {
             "feature": "xg_elo_home",
@@ -1974,16 +1974,16 @@
             "shap": -0.0384
           },
           {
-            "feature": "elo_diff",
-            "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 26.1562,
-            "shap": -0.0312
-          },
-          {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
             "value": 1589.6678,
             "shap": -0.0277
+          },
+          {
+            "feature": "away_inj_count",
+            "human_name": "Away first-team injuries",
+            "value": 2.0,
+            "shap": -0.0226
           },
           {
             "feature": "away_xga_5",
@@ -2041,7 +2041,7 @@
             "Ferdi Kad\u0131o\u011flu",
             "Jaouen Hadjam",
             "Michael Svoboda",
-            "Olivier Boscagli",
+            "Pascal Struijk",
             "Chema Andr\u00e9s",
             "Pascal Gro\u00df",
             "Diego G\u00f3mez",
@@ -2409,14 +2409,14 @@
       "away": "Arsenal",
       "date": "2026-12-02T20:15:00+00:00",
       "model_probs": {
-        "home": 0.3051,
-        "draw": 0.2527,
-        "away": 0.4422
+        "home": 0.3052,
+        "draw": 0.2516,
+        "away": 0.4431
       },
       "betfair_odds": {
-        "home": 4.1,
-        "draw": 3.75,
-        "away": 2.02
+        "home": 4.2,
+        "draw": 3.8,
+        "away": 1.99
       },
       "value_bets": [],
       "data_quality": {
@@ -2617,19 +2617,19 @@
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
             "value": -189.8968,
-            "shap": 0.2697
+            "shap": 0.2692
           },
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": -114.1755,
-            "shap": 0.1976
+            "shap": 0.1971
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
             "value": 1553.0168,
-            "shap": -0.1301
+            "shap": -0.1292
           },
           {
             "feature": "xg_elo_away",
@@ -2647,13 +2647,13 @@
             "feature": "home_days_rest",
             "human_name": "Home days since last match",
             "value": 4.0,
-            "shap": 0.0272
+            "shap": 0.0271
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
             "value": 1.5932,
-            "shap": 0.0269
+            "shap": 0.027
           },
           {
             "feature": "away_xgf_10",
@@ -2760,9 +2760,9 @@
         "away": 0.2661
       },
       "betfair_odds": {
-        "home": 2.38,
+        "home": 2.36,
         "draw": 4.0,
-        "away": 2.96
+        "away": 2.98
       },
       "value_bets": [],
       "data_quality": {
@@ -3058,7 +3058,7 @@
             "Senne Lammens",
             "Diogo Dalot",
             "Leny Yoro",
-            "Harry Maguire",
+            "Matthijs de Ligt",
             "Lisandro Mart\u00ednez",
             "Youri Tielemans",
             "Kobbie Mainoo",
@@ -3100,7 +3100,7 @@
       "betfair_odds": {
         "home": 1.77,
         "draw": 4.0,
-        "away": 5.2
+        "away": 5.1
       },
       "value_bets": [],
       "data_quality": {
@@ -3443,14 +3443,14 @@
       "away": "Liverpool",
       "date": "2026-12-05T12:30:00+00:00",
       "model_probs": {
-        "home": 0.2677,
-        "draw": 0.2353,
-        "away": 0.497
+        "home": 0.2712,
+        "draw": 0.2349,
+        "away": 0.4939
       },
       "betfair_odds": {
         "home": 3.15,
-        "draw": 3.95,
-        "away": 2.18
+        "draw": 4.0,
+        "away": 2.2
       },
       "value_bets": [],
       "data_quality": {
@@ -3692,7 +3692,7 @@
           {
             "feature": "away_inj_count",
             "human_name": "Away first-team injuries",
-            "value": 2.0,
+            "value": 3.0,
             "shap": 0.0227
           },
           {
@@ -3798,17 +3798,17 @@
         "away": 0.2439
       },
       "betfair_odds": {
-        "home": 1.52,
+        "home": 1.51,
         "draw": 5.0,
-        "away": 6.0
+        "away": 6.6
       },
       "value_bets": [
         {
           "outcome": "away",
           "p_model": 0.2439,
-          "odds": 6.0,
-          "ev": 1.4634,
-          "kelly_fraction": 0.0847,
+          "odds": 6.6,
+          "ev": 1.6097,
+          "kelly_fraction": 0.1018,
           "edge": "high",
           "week_rank": 3
         }
@@ -4508,8 +4508,8 @@
         "away": 0.1057
       },
       "betfair_odds": {
-        "home": 1.53,
-        "draw": 4.4,
+        "home": 1.54,
+        "draw": 4.5,
         "away": 6.6
       },
       "value_bets": [],
@@ -4822,7 +4822,7 @@
       },
       "betfair_odds": {
         "home": 1.66,
-        "draw": 4.3,
+        "draw": 4.4,
         "away": 5.1
       },
       "value_bets": [],
@@ -5154,12 +5154,12 @@
       "away": "Brighton",
       "date": "2026-12-05T17:30:00+00:00",
       "model_probs": {
-        "home": 0.377,
-        "draw": 0.2495,
-        "away": 0.3735
+        "home": 0.3714,
+        "draw": 0.2475,
+        "away": 0.3811
       },
       "betfair_odds": {
-        "home": 2.86,
+        "home": 2.88,
         "draw": 3.5,
         "away": 2.54
       },
@@ -5355,68 +5355,68 @@
       },
       "explanation": {
         "method": "shap_xgb",
-        "predicted_outcome": "home",
-        "base_value": 0.7992,
+        "predicted_outcome": "away",
+        "base_value": 0.4459,
         "contributions": [
+          {
+            "feature": "elo_diff",
+            "human_name": "Elo difference (Home \u2212 Away)",
+            "value": -73.0184,
+            "shap": 0.2124
+          },
+          {
+            "feature": "home_xgf_10",
+            "human_name": "Home xG for (last 10)",
+            "value": 1.7579,
+            "shap": -0.0694
+          },
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": -53.4916,
-            "shap": -0.162
+            "shap": -0.0543
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
             "value": 1.7899,
-            "shap": -0.0419
+            "shap": 0.0444
+          },
+          {
+            "feature": "home_days_rest",
+            "human_name": "Home days since last match",
+            "value": 8.0,
+            "shap": 0.0298
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
             "value": 1.9941,
-            "shap": -0.0395
+            "shap": 0.0291
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
             "value": 1536.1762,
-            "shap": 0.0393
-          },
-          {
-            "feature": "elo_diff",
-            "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -73.0184,
-            "shap": -0.0384
-          },
-          {
-            "feature": "elo_home",
-            "human_name": "Home Elo rating",
-            "value": 1545.8768,
-            "shap": -0.0369
-          },
-          {
-            "feature": "away_xga_5",
-            "human_name": "Away xG against (last 5)",
-            "value": 1.4718,
-            "shap": 0.0227
+            "shap": 0.0256
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
             "value": 1589.6678,
-            "shap": -0.0117
+            "shap": 0.0247
           },
           {
-            "feature": "home_xgf_5",
-            "human_name": "Home xG for (last 5)",
-            "value": 1.6247,
-            "shap": -0.0108
+            "feature": "away_inj_count",
+            "human_name": "Away first-team injuries",
+            "value": 2.0,
+            "shap": 0.0228
           },
           {
-            "feature": "home_xga_5",
-            "human_name": "Home xG against (last 5)",
-            "value": 1.5058,
-            "shap": -0.0087
+            "feature": "elo_away",
+            "human_name": "Away Elo rating",
+            "value": 1618.8953,
+            "shap": -0.0194
           }
         ]
       },
@@ -5500,13 +5500,13 @@
       "away": "Man City",
       "date": "2026-12-05T20:00:00+00:00",
       "model_probs": {
-        "home": 0.3163,
+        "home": 0.3159,
         "draw": 0.233,
-        "away": 0.4507
+        "away": 0.4512
       },
       "betfair_odds": {
         "home": 3.5,
-        "draw": 4.0,
+        "draw": 4.1,
         "away": 1.99
       },
       "value_bets": [],
@@ -5708,19 +5708,19 @@
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
             "value": -139.7132,
-            "shap": 0.2055
+            "shap": 0.2049
           },
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": -92.6897,
-            "shap": 0.1736
+            "shap": 0.1731
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
             "value": 1553.0168,
-            "shap": -0.1462
+            "shap": -0.1452
           },
           {
             "feature": "xg_elo_away",
@@ -5732,13 +5732,13 @@
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
             "value": 1.9225,
-            "shap": 0.0291
+            "shap": 0.0292
           },
           {
             "feature": "home_days_rest",
             "human_name": "Home days since last match",
             "value": 7.0,
-            "shap": 0.0291
+            "shap": 0.0289
           },
           {
             "feature": "away_xgf_10",
@@ -5762,7 +5762,7 @@
             "feature": "home_xgf_10",
             "human_name": "Home xG for (last 10)",
             "value": 1.5129,
-            "shap": 0.0199
+            "shap": 0.0198
           }
         ]
       },
@@ -5843,7 +5843,7 @@
         "away": 0.2952
       },
       "betfair_odds": {
-        "home": 1.88,
+        "home": 1.87,
         "draw": 3.95,
         "away": 4.3
       },
@@ -6161,9 +6161,9 @@
         "away": 0.3334
       },
       "betfair_odds": {
-        "home": 2.42,
+        "home": 2.46,
         "draw": 3.4,
-        "away": 3.0
+        "away": 3.05
       },
       "value_bets": [],
       "data_quality": {
@@ -6463,9 +6463,9 @@
         "away": 0.4228
       },
       "betfair_odds": {
-        "home": 3.85,
-        "draw": 3.6,
-        "away": 2.08
+        "home": 3.8,
+        "draw": 3.55,
+        "away": 2.1
       },
       "value_bets": [],
       "data_quality": {
