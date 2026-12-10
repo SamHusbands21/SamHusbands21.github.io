@@ -1,6 +1,6 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-08T09:02:56.715040+00:00",
+  "updated_at": "2026-12-10T09:01:53.733777+00:00",
   "betting_enabled": true,
   "data_health": {
     "xg_coverage": 1.0,
@@ -25,9 +25,9 @@
         "away": 0.5534
       },
       "betfair_odds": {
-        "home": 3.7,
-        "draw": 3.8,
-        "away": 2.12
+        "home": 3.8,
+        "draw": 3.7,
+        "away": 2.14
       },
       "value_bets": [],
       "data_quality": {
@@ -317,7 +317,7 @@
           "lineup_status": "expected",
           "lineup": [
             "Luk\u00e1s Horn\u00edcek",
-            "Valentino Livramento",
+            "Amar Dedi\u0107",
             "Malick Thiaw",
             "Daniel Burn",
             "Lewis Hall",
@@ -346,14 +346,14 @@
       "away": "Leeds",
       "date": "2026-12-12T15:00:00+00:00",
       "model_probs": {
-        "home": 0.4892,
-        "draw": 0.2897,
-        "away": 0.2211
+        "home": 0.4865,
+        "draw": 0.2996,
+        "away": 0.2139
       },
       "betfair_odds": {
         "home": 1.88,
         "draw": 4.0,
-        "away": 4.3
+        "away": 4.4
       },
       "value_bets": [],
       "data_quality": {
@@ -528,7 +528,7 @@
       },
       "match_context": {
         "rest_days": {
-          "home": 7,
+          "home": 3,
           "away": 7
         },
         "h2h_home_winrate": 0.6,
@@ -537,7 +537,7 @@
           "away": 0
         },
         "euro_hangover": {
-          "home": 0,
+          "home": 1,
           "away": 0
         },
         "key_out": {
@@ -554,31 +554,31 @@
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": 50.033,
-            "shap": 0.1398
+            "shap": 0.1406
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
             "value": 108.4541,
-            "shap": 0.1104
+            "shap": 0.1133
           },
           {
             "feature": "away_xga_5",
             "human_name": "Away xG against (last 5)",
             "value": 0.682,
-            "shap": -0.0742
+            "shap": -0.0759
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
             "value": 1679.9519,
-            "shap": 0.0641
+            "shap": 0.0621
           },
           {
             "feature": "home_xgf_5",
             "human_name": "Home xG for (last 5)",
             "value": 2.384,
-            "shap": 0.0578
+            "shap": 0.0494
           },
           {
             "feature": "away_xgf_5",
@@ -590,7 +590,7 @@
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
             "value": 1556.5357,
-            "shap": -0.0291
+            "shap": -0.0301
           },
           {
             "feature": "away_inj_count",
@@ -599,16 +599,16 @@
             "shap": 0.023
           },
           {
+            "feature": "xg_elo_home",
+            "human_name": "Home xG-Elo rating",
+            "value": 1606.5686,
+            "shap": 0.0215
+          },
+          {
             "feature": "away_promoted",
             "human_name": "Away promoted this season",
             "value": 0.0,
             "shap": -0.0215
-          },
-          {
-            "feature": "xg_elo_home",
-            "human_name": "Home xG-Elo rating",
-            "value": 1606.5686,
-            "shap": 0.0211
           }
         ]
       },
@@ -621,11 +621,11 @@
             "J\u00e9r\u00e9my Jacquet",
             "Virgil van Dijk",
             "Milo\u0161 Kerkez",
-            "Alexis Mac Allister",
+            "Trey Nyoni",
             "Dominik Szoboszlai",
             "V\u00edctor Mu\u00f1oz",
             "Florian Wirtz",
-            "Bradley Barcola",
+            "Federico Chiesa",
             "Alexander Isak"
           ],
           "injuries": [
@@ -667,7 +667,7 @@
             "Ao Tanaka",
             "Gabriel Gudmundsson",
             "Sean Longstaff",
-            "Noah Okafor",
+            "Harry Wilson",
             "Dominic Calvert-Lewin"
           ],
           "injuries": [
@@ -693,7 +693,7 @@
         "away": 0.3337
       },
       "betfair_odds": {
-        "home": 3.2,
+        "home": 3.25,
         "draw": 3.6,
         "away": 2.38
       },
@@ -701,9 +701,9 @@
         {
           "outcome": "home",
           "p_model": 0.4117,
-          "odds": 3.2,
-          "ev": 1.3174,
-          "kelly_fraction": 0.1302,
+          "odds": 3.25,
+          "ev": 1.338,
+          "kelly_fraction": 0.1365,
           "edge": "medium",
           "week_rank": 2
         }
@@ -971,12 +971,12 @@
             "Bernd Leno",
             "Timothy Castagne",
             "David Affengruber",
-            "Calvin Bassey",
+            "Kenny Tete",
             "Antonee Robinson",
             "Sander Berge",
             "Shea Charles",
-            "Ryan Sessegnon",
-            "Hugo Larsson",
+            "Jorge Cuenca",
+            "Tom Cairney",
             "C\u00e9sar Palacios",
             "Rodrigo Muniz"
           ],
@@ -1044,14 +1044,14 @@
       "away": "Chelsea",
       "date": "2026-12-12T17:30:00+00:00",
       "model_probs": {
-        "home": 0.6583,
-        "draw": 0.1902,
-        "away": 0.1515
+        "home": 0.6518,
+        "draw": 0.1946,
+        "away": 0.1537
       },
       "betfair_odds": {
-        "home": 1.6,
-        "draw": 4.9,
-        "away": 5.4
+        "home": 1.66,
+        "draw": 4.7,
+        "away": 5.3
       },
       "value_bets": [],
       "data_quality": {
@@ -1226,7 +1226,7 @@
       },
       "match_context": {
         "rest_days": {
-          "home": 7,
+          "home": 4,
           "away": 7
         },
         "h2h_home_winrate": 0.8,
@@ -1235,7 +1235,7 @@
           "away": 0
         },
         "euro_hangover": {
-          "home": 0,
+          "home": 1,
           "away": 0
         },
         "key_out": {
@@ -1252,7 +1252,7 @@
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": 90.2224,
-            "shap": 0.2273
+            "shap": 0.228
           },
           {
             "feature": "elo_diff",
@@ -1264,7 +1264,7 @@
             "feature": "elo_home",
             "human_name": "Home Elo rating",
             "value": 1750.9694,
-            "shap": 0.0792
+            "shap": 0.0772
           },
           {
             "feature": "home_xgf_10",
@@ -1288,7 +1288,7 @@
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
             "value": 1554.309,
-            "shap": -0.0228
+            "shap": -0.0239
           },
           {
             "feature": "away_xgf_5",
@@ -1297,16 +1297,16 @@
             "shap": -0.0217
           },
           {
-            "feature": "home_xga_10",
-            "human_name": "Home xG against (last 10)",
-            "value": 1.3919,
-            "shap": -0.021
-          },
-          {
             "feature": "away_xga_5",
             "human_name": "Away xG against (last 5)",
             "value": 1.668,
             "shap": 0.0208
+          },
+          {
+            "feature": "home_xga_10",
+            "human_name": "Home xG against (last 10)",
+            "value": 1.3919,
+            "shap": -0.0205
           }
         ]
       },
@@ -1320,7 +1320,7 @@
             "Marc Gu\u00e9hi",
             "Nico O'Reilly",
             "Elliot Anderson",
-            "Mateo Kova\u010di\u0107",
+            "Ayyoub Bouaddi",
             "Iliman Ndiaye",
             "Enzo Fern\u00e1ndez",
             "Antoine Semenyo",
@@ -1379,7 +1379,7 @@
       },
       "betfair_odds": {
         "home": 3.35,
-        "draw": 3.25,
+        "draw": 3.2,
         "away": 2.5
       },
       "value_bets": [],
@@ -1641,8 +1641,20 @@
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Robin Roefs",
+            "Nordi Mukiele",
+            "Kevin Danso",
+            "Luke O'Nien",
+            "Reinildo",
+            "Jules Ahoka",
+            "Noah Sadiki",
+            "Trai Hume",
+            "Chris Rigg",
+            "Chemsdine Talbi",
+            "Wilson Isidor"
+          ],
           "injuries": [
             {
               "name": "Brian Brobbey",
@@ -1679,8 +1691,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Matz Sels",
+            "Jair Cunha",
+            "Ousmane Diomande",
+            "Murillo",
+            "Daniel Mu\u00f1oz",
+            "Xaver Schlager",
+            "Ryan Yates",
+            "Neco Williams",
+            "Dan Ndoye",
+            "Morgan Gibbs-White",
+            "Igor Jesus"
+          ],
           "injuries": [
             {
               "name": "Nicol\u00f2 Savona",
@@ -1707,22 +1731,22 @@
       "away": "Bournemouth",
       "date": "2026-12-13T14:00:00+00:00",
       "model_probs": {
-        "home": 0.5107,
-        "draw": 0.2321,
-        "away": 0.2572
+        "home": 0.5066,
+        "draw": 0.2359,
+        "away": 0.2575
       },
       "betfair_odds": {
-        "home": 1.64,
-        "draw": 4.2,
-        "away": 6.2
+        "home": 1.66,
+        "draw": 4.1,
+        "away": 5.9
       },
       "value_bets": [
         {
           "outcome": "away",
-          "p_model": 0.2572,
-          "odds": 6.2,
-          "ev": 1.5946,
-          "kelly_fraction": 0.1068,
+          "p_model": 0.2575,
+          "odds": 5.9,
+          "ev": 1.5193,
+          "kelly_fraction": 0.098,
           "edge": "high",
           "week_rank": 1
         }
@@ -1899,7 +1923,7 @@
       },
       "match_context": {
         "rest_days": {
-          "home": 7,
+          "home": 4,
           "away": 8
         },
         "h2h_home_winrate": 0.4,
@@ -1908,7 +1932,7 @@
           "away": 0
         },
         "euro_hangover": {
-          "home": 0,
+          "home": 1,
           "away": 0
         },
         "key_out": {
@@ -1931,13 +1955,13 @@
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": 75.1512,
-            "shap": 0.1486
+            "shap": 0.1492
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
             "value": 1790.9738,
-            "shap": 0.1059
+            "shap": 0.1039
           },
           {
             "feature": "xg_elo_home",
@@ -1961,7 +1985,7 @@
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
             "value": 1590.4861,
-            "shap": -0.0241
+            "shap": -0.0252
           },
           {
             "feature": "away_inj_count",
@@ -1979,14 +2003,26 @@
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
             "value": 1.186,
-            "shap": -0.0178
+            "shap": -0.0174
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "David Raya",
+            "Jurri\u00ebn Timber",
+            "Ezri Konsa",
+            "Gabriel",
+            "Piero Hincapi\u00e9",
+            "Declan Rice",
+            "Myles Lewis-Skelly",
+            "Noni Madueke",
+            "Martin \u00d8degaard",
+            "Christos Tzolis",
+            "Viktor Gy\u00f6keres"
+          ],
           "injuries": [
             {
               "name": "Mart\u00edn Zubimendi",
@@ -1999,8 +2035,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Djordje Petrovi\u0107",
+            "Adam Smith",
+            "James Hill",
+            "Ant\u00f3nio Silva",
+            "Adrien Truffert",
+            "Tyler Adams",
+            "Alex Scott",
+            "Rayan",
+            "Justin Kluivert",
+            "Marcus Tavernier",
+            "Evanilson"
+          ],
           "injuries": [
             {
               "name": "Juli\u00e1n Araujo",
@@ -2029,7 +2077,7 @@
       },
       "betfair_odds": {
         "home": 1.73,
-        "draw": 4.2,
+        "draw": 4.1,
         "away": 5.2
       },
       "value_bets": [],
@@ -2291,8 +2339,20 @@
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Bart Verbruggen",
+            "Costinha",
+            "Luka Vu\u0161kovi\u0107",
+            "Pascal Struijk",
+            "Ferdi Kad\u0131o\u011flu",
+            "Pascal Gro\u00df",
+            "Chema Andr\u00e9s",
+            "Diego G\u00f3mez",
+            "Yasin Ayari",
+            "Maxim De Cuyper",
+            "Georginio Rutter"
+          ],
           "injuries": [
             {
               "name": "Lewis Dunk",
@@ -2325,8 +2385,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Jordan Pickford",
+            "Merlin R\u00f6hl",
+            "Michael Keane",
+            "Jarrad Branthwaite",
+            "Vitaliy Mykolenko",
+            "Hayden Hackney",
+            "James Garner",
+            "Tyler Dibling",
+            "Kiernan Dewsbury-Hall",
+            "Jack Grealish",
+            "Thierno Barry"
+          ],
           "injuries": [
             {
               "name": "James Tarkowski",
@@ -2345,14 +2417,14 @@
       "away": "Aston Villa",
       "date": "2026-12-13T16:30:00+00:00",
       "model_probs": {
-        "home": 0.3091,
-        "draw": 0.2504,
-        "away": 0.4405
+        "home": 0.3114,
+        "draw": 0.2516,
+        "away": 0.437
       },
       "betfair_odds": {
-        "home": 3.8,
-        "draw": 4.0,
-        "away": 2.0
+        "home": 3.9,
+        "draw": 3.7,
+        "away": 2.08
       },
       "value_bets": [],
       "data_quality": {
@@ -2528,7 +2600,7 @@
       "match_context": {
         "rest_days": {
           "home": 8,
-          "away": 8
+          "away": 5
         },
         "h2h_home_winrate": 0.5,
         "promoted": {
@@ -2553,7 +2625,7 @@
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
             "value": -147.7617,
-            "shap": 0.2305
+            "shap": 0.2191
           },
           {
             "feature": "xg_elo_home",
@@ -2565,31 +2637,25 @@
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": -50.9595,
-            "shap": -0.0467
+            "shap": -0.047
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
             "value": 1.8261,
-            "shap": 0.0413
+            "shap": 0.0419
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
             "value": 1.948,
-            "shap": 0.037
+            "shap": 0.0367
           },
           {
             "feature": "home_days_rest",
             "human_name": "Home days since last match",
             "value": 8.0,
-            "shap": 0.0277
-          },
-          {
-            "feature": "away_days_rest",
-            "human_name": "Away days since last match",
-            "value": 8.0,
-            "shap": 0.0245
+            "shap": 0.0276
           },
           {
             "feature": "home_xgf_10",
@@ -2608,13 +2674,31 @@
             "human_name": "Away xG-Elo rating",
             "value": 1543.7922,
             "shap": 0.0203
+          },
+          {
+            "feature": "home_promoted",
+            "human_name": "Home promoted this season",
+            "value": 1.0,
+            "shap": 0.02
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Carl Rushworth",
+            "Milan van Ewijk",
+            "Bobby Thomas",
+            "Ethan Pinnock",
+            "Stephen Mfuni",
+            "Victor Torp",
+            "Matt Grimes",
+            "Tatsuhiro Sakamoto",
+            "Jack Rudoni",
+            "Yann Gboho",
+            "Brandon Thomas-Asante"
+          ],
           "injuries": [
             {
               "name": "Caleb Yirenkyi",
@@ -2643,8 +2727,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Zion Suzuki",
+            "Taylor Harwood-Bellis",
+            "Victor Nilsson Lindel\u00f6f",
+            "Pau Torres",
+            "Ian Maatsen",
+            "Boubacar Kamara",
+            "Leon Goretzka",
+            "Ibrahim Mbaye",
+            "John McGinn",
+            "Johan Manzambi",
+            "Nicolas Jackson"
+          ],
           "injuries": [
             {
               "name": "Matteo Ruggeri",
@@ -2663,22 +2759,22 @@
       "away": "Man United",
       "date": "2026-12-13T19:00:00+00:00",
       "model_probs": {
-        "home": 0.3735,
-        "draw": 0.2442,
-        "away": 0.3823
+        "home": 0.3767,
+        "draw": 0.2452,
+        "away": 0.3782
       },
       "betfair_odds": {
         "home": 3.45,
-        "draw": 4.0,
-        "away": 2.12
+        "draw": 3.95,
+        "away": 2.18
       },
       "value_bets": [
         {
           "outcome": "home",
-          "p_model": 0.3735,
+          "p_model": 0.3767,
           "odds": 3.45,
-          "ev": 1.2886,
-          "kelly_fraction": 0.1043,
+          "ev": 1.2996,
+          "kelly_fraction": 0.1089,
           "edge": "medium",
           "week_rank": 3
         }
@@ -2856,7 +2952,7 @@
       "match_context": {
         "rest_days": {
           "home": 8,
-          "away": 8
+          "away": 5
         },
         "h2h_home_winrate": 0.5,
         "promoted": {
@@ -2881,37 +2977,31 @@
             "feature": "away_xga_5",
             "human_name": "Away xG against (last 5)",
             "value": 2.562,
-            "shap": -0.3395
+            "shap": -0.3394
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
             "value": -100.568,
-            "shap": 0.2428
+            "shap": 0.2314
           },
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": -32.9728,
-            "shap": -0.0594
+            "shap": -0.0597
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
             "value": 1.6504,
-            "shap": 0.0379
+            "shap": 0.0386
           },
           {
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
             "value": 2.1898,
             "shap": 0.0258
-          },
-          {
-            "feature": "away_days_rest",
-            "human_name": "Away days since last match",
-            "value": 8.0,
-            "shap": 0.0252
           },
           {
             "feature": "away_inj_count",
@@ -2936,13 +3026,31 @@
             "human_name": "Away Elo rating",
             "value": 1590.3474,
             "shap": -0.0199
+          },
+          {
+            "feature": "xg_elo_away",
+            "human_name": "Away xG-Elo rating",
+            "value": 1553.3454,
+            "shap": 0.0181
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Dean Henderson",
+            "Chris Richards",
+            "Axel Disasi",
+            "Jaydee Canvot",
+            "\u00d3scar Mingueza",
+            "Adam Wharton",
+            "Daichi Kamada",
+            "Ben Chilwell",
+            "Dar\u00edo Osorio",
+            "Y\u00e9remi Pino",
+            "Jean-Philippe Mateta"
+          ],
           "injuries": [
             {
               "name": "Tyrick Mitchell",
@@ -2963,8 +3071,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Senne Lammens",
+            "Noussair Mazraoui",
+            "Matthijs de Ligt",
+            "Ayden Heaven",
+            "Luke Shaw",
+            "Andrey Santos",
+            "Mason Mount",
+            "Bryan Mbeumo",
+            "Joshua Zirkzee",
+            "Bruno Fernandes",
+            "Matheus Cunha"
+          ],
           "injuries": [
             {
               "name": "Carlos Baleba",
@@ -2996,17 +3116,17 @@
         "away": 0.5333
       },
       "betfair_odds": {
-        "home": 4.7,
-        "draw": 4.0,
-        "away": 1.83
+        "home": 4.8,
+        "draw": 3.9,
+        "away": 1.82
       },
       "value_bets": [
         {
           "outcome": "home",
           "p_model": 0.2315,
-          "odds": 4.7,
-          "ev": 1.0881,
-          "kelly_fraction": 0.0129,
+          "odds": 4.8,
+          "ev": 1.1112,
+          "kelly_fraction": 0.0186,
           "edge": "medium",
           "week_rank": 3
         }
@@ -3269,8 +3389,20 @@
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Konstantinos Tzolakis",
+            "Semi Ajayi",
+            "John Egan",
+            "Nobel Mendy",
+            "Brooke Norton-Cuffy",
+            "Ryan Giles",
+            "Matt Crooks",
+            "Lucas Gourna-Douath",
+            "Regan Slater",
+            "Sorba Thomas",
+            "Mohamed-Ali Cho"
+          ],
           "injuries": [
             {
               "name": "Matt Targett",
@@ -3295,8 +3427,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Anton\u00edn Kinsk\u00fd",
+            "Pedro Porro",
+            "Jan Paul van Hecke",
+            "Micky van de Ven",
+            "Andrew Robertson",
+            "Sandro Tonali",
+            "Rodrigo Bentancur",
+            "Mohammed Kudus",
+            "James Maddison",
+            "Luc\u00e1 Williams-Barnett",
+            "Dominic Solanke"
+          ],
           "injuries": [
             {
               "name": "Xavi Simons",
@@ -3656,9 +3800,9 @@
         "away": 0.2482
       },
       "betfair_odds": {
-        "home": 1.92,
-        "draw": 3.5,
-        "away": 4.1
+        "home": 1.97,
+        "draw": 3.6,
+        "away": 4.2
       },
       "value_bets": [],
       "data_quality": {
@@ -3968,7 +4112,7 @@
       "betfair_odds": {
         "home": 1.47,
         "draw": 4.9,
-        "away": 7.0
+        "away": 7.2
       },
       "value_bets": [],
       "data_quality": {
@@ -4283,22 +4427,22 @@
       "away": "Hull",
       "date": "2026-12-19T15:00:00+00:00",
       "model_probs": {
-        "home": 0.7452,
-        "draw": 0.1547,
-        "away": 0.1002
+        "home": 0.7441,
+        "draw": 0.1552,
+        "away": 0.1008
       },
       "betfair_odds": {
-        "home": 1.22,
+        "home": 1.21,
         "draw": 8.2,
         "away": 15.0
       },
       "value_bets": [
         {
           "outcome": "away",
-          "p_model": 0.1002,
+          "p_model": 0.1008,
           "odds": 15.0,
-          "ev": 1.503,
-          "kelly_fraction": 0.0325,
+          "ev": 1.512,
+          "kelly_fraction": 0.0332,
           "edge": "high",
           "week_rank": 1
         }
@@ -4475,7 +4619,7 @@
       },
       "match_context": {
         "rest_days": {
-          "home": 14,
+          "home": 11,
           "away": 14
         },
         "h2h_home_winrate": 0.875,
@@ -4598,14 +4742,14 @@
       "away": "Tottenham",
       "date": "2026-12-19T17:30:00+00:00",
       "model_probs": {
-        "home": 0.4894,
-        "draw": 0.279,
-        "away": 0.2317
+        "home": 0.4834,
+        "draw": 0.2804,
+        "away": 0.2362
       },
       "betfair_odds": {
-        "home": 1.81,
-        "draw": 4.0,
-        "away": 4.2
+        "home": 1.82,
+        "draw": 4.1,
+        "away": 4.3
       },
       "value_bets": [],
       "data_quality": {
@@ -4780,7 +4924,7 @@
       },
       "match_context": {
         "rest_days": {
-          "home": 14,
+          "home": 10,
           "away": 13
         },
         "h2h_home_winrate": 0.9,
@@ -4806,13 +4950,13 @@
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
             "value": 59.2897,
-            "shap": 0.1376
+            "shap": 0.1387
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
             "value": 147.8395,
-            "shap": 0.1042
+            "shap": 0.1072
           },
           {
             "feature": "elo_home",
@@ -4830,7 +4974,7 @@
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
             "value": 1606.5686,
-            "shap": 0.0355
+            "shap": 0.0367
           },
           {
             "feature": "away_inj_count",
@@ -5243,9 +5387,9 @@
         "away": 0.2968
       },
       "betfair_odds": {
-        "home": 2.18,
-        "draw": 3.3,
-        "away": 3.5
+        "home": 2.16,
+        "draw": 3.35,
+        "away": 3.6
       },
       "value_bets": [],
       "data_quality": {
@@ -5577,9 +5721,9 @@
         "away": 0.0886
       },
       "betfair_odds": {
-        "home": 1.4,
-        "draw": 5.2,
-        "away": 8.4
+        "home": 1.41,
+        "draw": 5.3,
+        "away": 8.2
       },
       "value_bets": [],
       "data_quality": {
@@ -5894,13 +6038,13 @@
       "away": "Man United",
       "date": "2026-12-20T16:30:00+00:00",
       "model_probs": {
-        "home": 0.669,
-        "draw": 0.1882,
-        "away": 0.1428
+        "home": 0.6687,
+        "draw": 0.1881,
+        "away": 0.1433
       },
       "betfair_odds": {
         "home": 1.48,
-        "draw": 4.7,
+        "draw": 4.9,
         "away": 6.8
       },
       "value_bets": [],
@@ -6076,8 +6220,8 @@
       },
       "match_context": {
         "rest_days": {
-          "home": 14,
-          "away": 15
+          "home": 11,
+          "away": 12
         },
         "h2h_home_winrate": 0.7,
         "promoted": {
@@ -6204,31 +6348,31 @@
       "away": "Aston Villa",
       "date": "2026-12-21T20:00:00+00:00",
       "model_probs": {
-        "home": 0.4239,
-        "draw": 0.2559,
-        "away": 0.3202
+        "home": 0.4259,
+        "draw": 0.2571,
+        "away": 0.317
       },
       "betfair_odds": {
-        "home": 1.99,
-        "draw": 3.95,
-        "away": 3.55
+        "home": 1.97,
+        "draw": 4.0,
+        "away": 3.6
       },
       "value_bets": [
         {
           "outcome": "away",
-          "p_model": 0.3202,
-          "odds": 3.55,
-          "ev": 1.1367,
-          "kelly_fraction": 0.0396,
+          "p_model": 0.317,
+          "odds": 3.6,
+          "ev": 1.1412,
+          "kelly_fraction": 0.0405,
           "edge": "medium",
           "week_rank": 1
         },
         {
           "outcome": "home",
-          "p_model": 0.4239,
-          "odds": 1.99,
-          "ev": 0.8436,
-          "kelly_fraction": -0.1886,
+          "p_model": 0.4259,
+          "odds": 1.97,
+          "ev": 0.839,
+          "kelly_fraction": -0.1971,
           "edge": "medium",
           "week_rank": 2
         }
@@ -6406,7 +6550,7 @@
       "match_context": {
         "rest_days": {
           "home": 16,
-          "away": 16
+          "away": 13
         },
         "h2h_home_winrate": 0.5,
         "promoted": {
