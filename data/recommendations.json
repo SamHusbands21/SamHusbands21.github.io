@@ -1,385 +1,45 @@
 {
   "schema_version": 5,
-  "updated_at": "2026-12-14T09:01:59.280804+00:00",
+  "updated_at": "2026-12-16T09:02:18.407889+00:00",
   "betting_enabled": true,
   "data_health": {
     "xg_coverage": 1.0,
-    "xg_matches": 140,
-    "played_matches": 140,
-    "xg_last_date": "2026-12-06",
-    "last_result_date": "2026-12-06",
+    "xg_matches": 150,
+    "played_matches": 150,
+    "xg_last_date": "2026-12-14",
+    "last_result_date": "2026-12-14",
     "xg_sources": {
       "understat": 88,
-      "fotmob": 52
+      "fotmob": 62
     },
     "understat_ok": false
   },
   "fixtures": [
     {
-      "home": "Hull",
-      "away": "Tottenham",
-      "date": "2026-12-14T20:00:00+00:00",
-      "model_probs": {
-        "home": 0.2315,
-        "draw": 0.2351,
-        "away": 0.5333
-      },
-      "betfair_odds": {
-        "home": 4.7,
-        "draw": 3.7,
-        "away": 1.91
-      },
-      "value_bets": [],
-      "data_quality": {
-        "xg_missing_last5": {
-          "home": 0,
-          "away": 0
-        },
-        "xg_stale": false
-      },
-      "xg_poisson": {
-        "lambda_home": 0.75,
-        "lambda_away": 1.55,
-        "probs": {
-          "home": 0.1793,
-          "draw": 0.2627,
-          "away": 0.558
-        },
-        "scorelines": [
-          {
-            "home": 0,
-            "away": 1,
-            "p": 0.1481
-          },
-          {
-            "home": 0,
-            "away": 2,
-            "p": 0.1205
-          },
-          {
-            "home": 1,
-            "away": 1,
-            "p": 0.1203
-          },
-          {
-            "home": 0,
-            "away": 0,
-            "p": 0.1036
-          },
-          {
-            "home": 1,
-            "away": 2,
-            "p": 0.0906
-          },
-          {
-            "home": 1,
-            "away": 0,
-            "p": 0.0736
-          }
-        ],
-        "btts": 0.4209,
-        "over_25": 0.4057
-      },
-      "form": {
-        "home": {
-          "elo": 1475.6,
-          "xg_elo": 1434.7,
-          "ppg_5": 2.0,
-          "ppg_10": 1.3,
-          "xgf_5": 1.25,
-          "xga_5": 1.44,
-          "gf_5": 1.6,
-          "ga_5": 0.8,
-          "last5": [
-            "W",
-            "D",
-            "W",
-            "W",
-            "L"
-          ],
-          "recent_matches": [
-            {
-              "result": "W",
-              "date": "2026-12-05",
-              "opponent": "Bournemouth",
-              "venue": "away",
-              "goals_for": 2,
-              "goals_against": 0
-            },
-            {
-              "result": "D",
-              "date": "2026-12-02",
-              "opponent": "Nott'm Forest",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 1
-            },
-            {
-              "result": "W",
-              "date": "2026-11-29",
-              "opponent": "Crystal Palace",
-              "venue": "away",
-              "goals_for": 3,
-              "goals_against": 2
-            },
-            {
-              "result": "W",
-              "date": "2026-11-22",
-              "opponent": "Brighton",
-              "venue": "home",
-              "goals_for": 2,
-              "goals_against": 0
-            },
-            {
-              "result": "L",
-              "date": "2026-11-07",
-              "opponent": "Arsenal",
-              "venue": "away",
-              "goals_for": 0,
-              "goals_against": 1
-            }
-          ]
-        },
-        "away": {
-          "elo": 1532.1,
-          "xg_elo": 1547.3,
-          "ppg_5": 1.6,
-          "ppg_10": 1.8,
-          "xgf_5": 1.35,
-          "xga_5": 0.98,
-          "gf_5": 1.2,
-          "ga_5": 0.6,
-          "last5": [
-            "D",
-            "D",
-            "W",
-            "W",
-            "L"
-          ],
-          "recent_matches": [
-            {
-              "result": "D",
-              "date": "2026-12-06",
-              "opponent": "Arsenal",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 1
-            },
-            {
-              "result": "D",
-              "date": "2026-12-03",
-              "opponent": "Fulham",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 1
-            },
-            {
-              "result": "W",
-              "date": "2026-11-29",
-              "opponent": "Sunderland",
-              "venue": "away",
-              "goals_for": 2,
-              "goals_against": 0
-            },
-            {
-              "result": "W",
-              "date": "2026-11-21",
-              "opponent": "Ipswich",
-              "venue": "home",
-              "goals_for": 2,
-              "goals_against": 0
-            },
-            {
-              "result": "L",
-              "date": "2026-11-07",
-              "opponent": "Leeds",
-              "venue": "away",
-              "goals_for": 0,
-              "goals_against": 1
-            }
-          ]
-        }
-      },
-      "match_context": {
-        "rest_days": {
-          "home": 9,
-          "away": 8
-        },
-        "h2h_home_winrate": 0.0,
-        "promoted": {
-          "home": 1,
-          "away": 0
-        },
-        "euro_hangover": {
-          "home": 0,
-          "away": 0
-        },
-        "key_out": {
-          "home": 1,
-          "away": 1
-        }
-      },
-      "explanation": {
-        "method": "shap_xgb",
-        "predicted_outcome": "away",
-        "base_value": 0.4459,
-        "contributions": [
-          {
-            "feature": "elo_diff",
-            "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -56.5238,
-            "shap": 0.2089
-          },
-          {
-            "feature": "xg_elo_diff",
-            "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": -112.5292,
-            "shap": 0.1954
-          },
-          {
-            "feature": "xg_elo_home",
-            "human_name": "Home xG-Elo rating",
-            "value": 1434.7497,
-            "shap": 0.0485
-          },
-          {
-            "feature": "xg_elo_away",
-            "human_name": "Away xG-Elo rating",
-            "value": 1547.2789,
-            "shap": 0.0265
-          },
-          {
-            "feature": "home_days_rest",
-            "human_name": "Home days since last match",
-            "value": 9.0,
-            "shap": 0.0259
-          },
-          {
-            "feature": "away_xgf_5",
-            "human_name": "Away xG for (last 5)",
-            "value": 1.354,
-            "shap": 0.0253
-          },
-          {
-            "feature": "away_days_rest",
-            "human_name": "Away days since last match",
-            "value": 8.0,
-            "shap": 0.0253
-          },
-          {
-            "feature": "home_promoted",
-            "human_name": "Home promoted this season",
-            "value": 1.0,
-            "shap": 0.0184
-          },
-          {
-            "feature": "home_xgf_10",
-            "human_name": "Home xG for (last 10)",
-            "value": 1.1616,
-            "shap": 0.0179
-          },
-          {
-            "feature": "away_xgf_10",
-            "human_name": "Away xG for (last 10)",
-            "value": 1.6197,
-            "shap": -0.0152
-          }
-        ]
-      },
-      "squad": {
-        "home": {
-          "lineup_status": "expected",
-          "lineup": [
-            "Konstantinos Tzolakis",
-            "Semi Ajayi",
-            "John Egan",
-            "Nobel Mendy",
-            "Brooke Norton-Cuffy",
-            "Ryan Giles",
-            "Mohamed Belloumi",
-            "Lucas Gourna-Douath",
-            "Regan Slater",
-            "Sorba Thomas",
-            "Oli McBurnie"
-          ],
-          "injuries": [
-            {
-              "name": "Matt Targett",
-              "reason": "Mid December 2026"
-            },
-            {
-              "name": "Hidemasa Morita",
-              "reason": "Mid December 2026"
-            },
-            {
-              "name": "Joe Gelhardt",
-              "reason": "Mid December 2026"
-            },
-            {
-              "name": "Tim Iroegbunam",
-              "reason": "Late February 2027"
-            },
-            {
-              "name": "Oli McBurnie",
-              "reason": "Early December 2026"
-            }
-          ]
-        },
-        "away": {
-          "lineup_status": "expected",
-          "lineup": [
-            "Anton\u00edn Kinsk\u00fd",
-            "Pedro Porro",
-            "Jan Paul van Hecke",
-            "Micky van de Ven",
-            "Andrew Robertson",
-            "Sandro Tonali",
-            "Rodrigo Bentancur",
-            "Mohammed Kudus",
-            "James Maddison",
-            "Luc\u00e1 Williams-Barnett",
-            "Dominic Solanke"
-          ],
-          "injuries": [
-            {
-              "name": "Xavi Simons",
-              "reason": "Mid January 2027"
-            },
-            {
-              "name": "Mathys Tel",
-              "reason": "Mid December 2026"
-            },
-            {
-              "name": "Mykhaylo Mudryk",
-              "reason": "Mid December 2026"
-            },
-            {
-              "name": "S\u00e1vio",
-              "reason": "Late January 2027"
-            },
-            {
-              "name": "Wilson Odobert",
-              "reason": "Mid January 2027"
-            }
-          ]
-        }
-      }
-    },
-    {
       "home": "Brentford",
       "away": "Newcastle",
       "date": "2026-12-19T12:30:00+00:00",
       "model_probs": {
-        "home": 0.4717,
-        "draw": 0.2478,
-        "away": 0.2805
+        "home": 0.4633,
+        "draw": 0.2405,
+        "away": 0.2962
       },
       "betfair_odds": {
-        "home": 1.99,
-        "draw": 4.0,
-        "away": 3.9
+        "home": 2.04,
+        "draw": 3.95,
+        "away": 3.85
       },
-      "value_bets": [],
+      "value_bets": [
+        {
+          "outcome": "away",
+          "p_model": 0.2962,
+          "odds": 3.85,
+          "ev": 1.1404,
+          "kelly_fraction": 0.0363,
+          "edge": "medium",
+          "week_rank": 2
+        }
+      ],
       "data_quality": {
         "xg_missing_last5": {
           "home": 0,
@@ -388,66 +48,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.79,
-        "lambda_away": 1.37,
+        "lambda_home": 1.64,
+        "lambda_away": 1.43,
         "probs": {
-          "home": 0.4702,
-          "draw": 0.2365,
-          "away": 0.2932
+          "home": 0.4225,
+          "draw": 0.2448,
+          "away": 0.3328
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.1069
+            "p": 0.112
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.0931
-          },
-          {
-            "home": 1,
-            "away": 0,
-            "p": 0.0714
+            "p": 0.0892
           },
           {
             "home": 1,
             "away": 2,
-            "p": 0.0713
+            "p": 0.0779
           },
           {
-            "home": 2,
+            "home": 1,
             "away": 0,
-            "p": 0.0677
+            "p": 0.0721
           },
           {
             "home": 2,
             "away": 2,
-            "p": 0.064
+            "p": 0.0639
+          },
+          {
+            "home": 0,
+            "away": 1,
+            "p": 0.0634
           }
         ],
-        "btts": 0.6261,
-        "over_25": 0.6137
+        "btts": 0.6173,
+        "over_25": 0.5935
       },
       "form": {
         "home": {
-          "elo": 1614.4,
-          "xg_elo": 1550.9,
-          "ppg_5": 1.6,
+          "elo": 1624.6,
+          "xg_elo": 1551.2,
+          "ppg_5": 2.2,
           "ppg_10": 1.6,
-          "xgf_5": 1.84,
-          "xga_5": 2.0,
-          "gf_5": 2.0,
-          "ga_5": 0.8,
+          "xgf_5": 2.03,
+          "xga_5": 1.98,
+          "gf_5": 2.4,
+          "ga_5": 0.4,
           "last5": [
+            "W",
             "D",
             "D",
             "W",
-            "W",
-            "L"
+            "W"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-12",
+              "opponent": "Fulham",
+              "venue": "away",
+              "goals_for": 2,
+              "goals_against": 0
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -479,34 +147,34 @@
               "venue": "home",
               "goals_for": 4,
               "goals_against": 0
-            },
-            {
-              "result": "L",
-              "date": "2026-11-08",
-              "opponent": "Brighton",
-              "venue": "away",
-              "goals_for": 0,
-              "goals_against": 2
             }
           ]
         },
         "away": {
-          "elo": 1575.3,
-          "xg_elo": 1536.0,
-          "ppg_5": 1.6,
+          "elo": 1582.9,
+          "xg_elo": 1537.6,
+          "ppg_5": 2.0,
           "ppg_10": 1.4,
           "xgf_5": 1.42,
-          "xga_5": 1.27,
-          "gf_5": 1.2,
-          "ga_5": 1.0,
+          "xga_5": 1.28,
+          "gf_5": 1.6,
+          "ga_5": 0.8,
           "last5": [
+            "W",
             "L",
             "W",
             "W",
-            "D",
             "D"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-12",
+              "opponent": "Ipswich",
+              "venue": "away",
+              "goals_for": 3,
+              "goals_against": 0
+            },
             {
               "result": "L",
               "date": "2026-12-06",
@@ -538,22 +206,14 @@
               "venue": "home",
               "goals_for": 2,
               "goals_against": 2
-            },
-            {
-              "result": "D",
-              "date": "2026-11-07",
-              "opponent": "Fulham",
-              "venue": "away",
-              "goals_for": 1,
-              "goals_against": 1
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 14,
-          "away": 13
+          "home": 7,
+          "away": 7
         },
         "h2h_home_winrate": 0.6,
         "promoted": {
@@ -575,71 +235,83 @@
         "base_value": 0.7992,
         "contributions": [
           {
+            "feature": "home_xgf_5",
+            "human_name": "Home xG for (last 5)",
+            "value": 2.034,
+            "shap": 0.0875
+          },
+          {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": 14.9138,
-            "shap": 0.0774
+            "value": 13.5388,
+            "shap": 0.0785
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
-            "value": 1614.3853,
-            "shap": 0.051
+            "value": 1624.6367,
+            "shap": 0.0496
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 39.1113,
-            "shap": 0.0361
+            "value": 41.7199,
+            "shap": 0.0416
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1550.9041,
+            "value": 1551.1555,
             "shap": 0.0278
           },
           {
             "feature": "home_xga_5",
             "human_name": "Home xG against (last 5)",
-            "value": 2.0,
-            "shap": -0.0274
+            "value": 1.982,
+            "shap": -0.0268
+          },
+          {
+            "feature": "away_xgf_5",
+            "human_name": "Away xG for (last 5)",
+            "value": 1.418,
+            "shap": -0.0239
           },
           {
             "feature": "away_promoted",
             "human_name": "Away promoted this season",
             "value": 0.0,
-            "shap": -0.0238
-          },
-          {
-            "feature": "away_xgf_5",
-            "human_name": "Away xG for (last 5)",
-            "value": 1.42,
-            "shap": -0.0234
+            "shap": -0.0239
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1535.9903,
+            "value": 1537.6167,
             "shap": -0.023
-          },
-          {
-            "feature": "home_xga_10",
-            "human_name": "Home xG against (last 10)",
-            "value": 1.7169,
-            "shap": -0.0222
           },
           {
             "feature": "away_inj_count",
             "human_name": "Away first-team injuries",
             "value": 0.0,
-            "shap": 0.0204
+            "shap": 0.0225
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Caoimh\u00edn Kelleher",
+            "Michael Kayode",
+            "Sepp van den Berg",
+            "Vitaly Janelt",
+            "Keane Lewis-Potter",
+            "Yehor Yarmoliuk",
+            "Mamadou Sangar\u00e9",
+            "Dango Ouattara",
+            "Mikkel Damsgaard",
+            "Jaidon Anthony",
+            "Igor Thiago"
+          ],
           "injuries": [
             {
               "name": "Aaron Hickey",
@@ -664,8 +336,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Luk\u00e1s Horn\u00edcek",
+            "Lewis Miley",
+            "Malick Thiaw",
+            "Daniel Burn",
+            "Lewis Hall",
+            "Joelinton",
+            "Nico Gonz\u00e1lez",
+            "Jacob Ramsey",
+            "Jacob Murphy",
+            "Matias Fernandez-Pardo",
+            "Harvey Barnes"
+          ],
           "injuries": [
             {
               "name": "Ewen Jaouen",
@@ -688,24 +372,24 @@
       "away": "Fulham",
       "date": "2026-12-19T15:00:00+00:00",
       "model_probs": {
-        "home": 0.4852,
-        "draw": 0.2668,
-        "away": 0.2479
+        "home": 0.4409,
+        "draw": 0.2724,
+        "away": 0.2867
       },
       "betfair_odds": {
-        "home": 1.85,
+        "home": 1.86,
         "draw": 3.85,
-        "away": 4.7
+        "away": 4.8
       },
       "value_bets": [
         {
           "outcome": "away",
-          "p_model": 0.2479,
-          "odds": 4.7,
-          "ev": 1.1651,
-          "kelly_fraction": 0.0339,
-          "edge": "medium",
-          "week_rank": 3
+          "p_model": 0.2867,
+          "odds": 4.8,
+          "ev": 1.3762,
+          "kelly_fraction": 0.0891,
+          "edge": "high",
+          "week_rank": 1
         }
       ],
       "data_quality": {
@@ -716,66 +400,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.48,
-        "lambda_away": 0.86,
+        "lambda_home": 1.41,
+        "lambda_away": 0.98,
         "probs": {
-          "home": 0.5106,
-          "draw": 0.2721,
-          "away": 0.2173
+          "home": 0.465,
+          "draw": 0.2766,
+          "away": 0.2584
         },
         "scorelines": [
           {
             "home": 1,
-            "away": 0,
-            "p": 0.1366
+            "away": 1,
+            "p": 0.1303
           },
           {
             "home": 1,
-            "away": 1,
-            "p": 0.1266
-          },
-          {
-            "home": 2,
             "away": 0,
-            "p": 0.1055
+            "p": 0.1237
           },
           {
             "home": 0,
             "away": 0,
-            "p": 0.1006
+            "p": 0.0951
+          },
+          {
+            "home": 2,
+            "away": 0,
+            "p": 0.0913
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.0907
+            "p": 0.0895
           },
           {
             "home": 0,
             "away": 1,
-            "p": 0.0811
+            "p": 0.0868
           }
         ],
-        "btts": 0.4491,
-        "over_25": 0.4138
+        "btts": 0.4768,
+        "over_25": 0.429
       },
       "form": {
         "home": {
-          "elo": 1571.5,
+          "elo": 1576.3,
           "xg_elo": 1556.5,
-          "ppg_5": 2.4,
+          "ppg_5": 2.0,
           "ppg_10": 1.5,
-          "xgf_5": 1.84,
-          "xga_5": 0.68,
-          "gf_5": 2.0,
+          "xgf_5": 1.68,
+          "xga_5": 1.02,
+          "gf_5": 1.8,
           "ga_5": 0.8,
           "last5": [
+            "D",
             "W",
             "L",
-            "W",
             "W",
             "W"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-12",
+              "opponent": "Liverpool",
+              "venue": "away",
+              "goals_for": 0,
+              "goals_against": 0
+            },
             {
               "result": "W",
               "date": "2026-12-05",
@@ -807,34 +499,34 @@
               "venue": "away",
               "goals_for": 4,
               "goals_against": 1
-            },
-            {
-              "result": "W",
-              "date": "2026-11-07",
-              "opponent": "Tottenham",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 0
             }
           ]
         },
         "away": {
-          "elo": 1548.1,
-          "xg_elo": 1532.0,
-          "ppg_5": 0.8,
-          "ppg_10": 1.2,
-          "xgf_5": 1.1,
-          "xga_5": 1.58,
-          "gf_5": 1.2,
-          "ga_5": 1.4,
+          "elo": 1537.9,
+          "xg_elo": 1531.7,
+          "ppg_5": 0.6,
+          "ppg_10": 1.1,
+          "xgf_5": 1.37,
+          "xga_5": 1.66,
+          "gf_5": 1.0,
+          "ga_5": 1.6,
           "last5": [
+            "L",
             "D",
             "D",
             "L",
-            "D",
             "D"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-12",
+              "opponent": "Brentford",
+              "venue": "home",
+              "goals_for": 0,
+              "goals_against": 2
+            },
             {
               "result": "D",
               "date": "2026-12-06",
@@ -866,22 +558,14 @@
               "venue": "away",
               "goals_for": 1,
               "goals_against": 1
-            },
-            {
-              "result": "D",
-              "date": "2026-11-07",
-              "opponent": "Newcastle",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 1
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 14,
-          "away": 13
+          "home": 7,
+          "away": 7
         },
         "h2h_home_winrate": 0.4,
         "promoted": {
@@ -905,69 +589,81 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": 24.57,
-            "shap": 0.0845
-          },
-          {
-            "feature": "home_xga_5",
-            "human_name": "Home xG against (last 5)",
-            "value": 0.682,
-            "shap": 0.0469
-          },
-          {
-            "feature": "elo_diff",
-            "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 23.3753,
-            "shap": -0.0338
-          },
-          {
-            "feature": "xg_elo_home",
-            "human_name": "Home xG-Elo rating",
-            "value": 1556.5357,
-            "shap": 0.0253
-          },
-          {
-            "feature": "elo_home",
-            "human_name": "Home Elo rating",
-            "value": 1571.4978,
-            "shap": -0.0249
-          },
-          {
-            "feature": "away_promoted",
-            "human_name": "Away promoted this season",
-            "value": 0.0,
-            "shap": -0.0229
-          },
-          {
-            "feature": "home_xgf_5",
-            "human_name": "Home xG for (last 5)",
-            "value": 1.838,
-            "shap": 0.0229
+            "value": 24.7893,
+            "shap": 0.0991
           },
           {
             "feature": "away_inj_count",
             "human_name": "Away first-team injuries",
             "value": 4.0,
-            "shap": -0.0209
+            "shap": -0.0428
+          },
+          {
+            "feature": "elo_diff",
+            "human_name": "Elo difference (Home \u2212 Away)",
+            "value": 38.4654,
+            "shap": 0.0359
+          },
+          {
+            "feature": "elo_home",
+            "human_name": "Home Elo rating",
+            "value": 1576.3365,
+            "shap": -0.0275
+          },
+          {
+            "feature": "xg_elo_home",
+            "human_name": "Home xG-Elo rating",
+            "value": 1556.5035,
+            "shap": 0.0253
+          },
+          {
+            "feature": "away_xgf_5",
+            "human_name": "Away xG for (last 5)",
+            "value": 1.368,
+            "shap": -0.0238
           },
           {
             "feature": "away_xga_5",
             "human_name": "Away xG against (last 5)",
-            "value": 1.584,
-            "shap": 0.0192
+            "value": 1.664,
+            "shap": 0.0237
           },
           {
-            "feature": "xg_elo_away",
-            "human_name": "Away xG-Elo rating",
-            "value": 1531.9656,
-            "shap": -0.0138
+            "feature": "away_promoted",
+            "human_name": "Away promoted this season",
+            "value": 0.0,
+            "shap": -0.0209
+          },
+          {
+            "feature": "home_xga_10",
+            "human_name": "Home xG against (last 10)",
+            "value": 1.1692,
+            "shap": -0.0203
+          },
+          {
+            "feature": "home_xga_5",
+            "human_name": "Home xG against (last 5)",
+            "value": 1.018,
+            "shap": 0.0148
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "James Trafford",
+            "James Justin",
+            "Nico Elvedi",
+            "Tarik Muharemovi\u0107",
+            "Jayden Bogle",
+            "Ethan Ampadu",
+            "Ao Tanaka",
+            "Gabriel Gudmundsson",
+            "Sean Longstaff",
+            "Harry Wilson",
+            "Dominic Calvert-Lewin"
+          ],
           "injuries": [
             {
               "name": "Brenden Aaronson",
@@ -984,8 +680,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Bernd Leno",
+            "Kenny Tete",
+            "David Affengruber",
+            "Jorge Cuenca",
+            "Antonee Robinson",
+            "Sander Berge",
+            "Shea Charles",
+            "Alex Iwobi",
+            "C\u00e9sar Palacios",
+            "Kevin",
+            "Rodrigo Muniz"
+          ],
           "injuries": [
             {
               "name": "Benjamin Lecomte",
@@ -1024,16 +732,26 @@
       "away": "Coventry",
       "date": "2026-12-19T15:00:00+00:00",
       "model_probs": {
-        "home": 0.7048,
-        "draw": 0.1788,
-        "away": 0.1163
+        "home": 0.6922,
+        "draw": 0.1809,
+        "away": 0.1269
       },
       "betfair_odds": {
-        "home": 1.41,
+        "home": 1.42,
         "draw": 5.3,
-        "away": 8.4
+        "away": 8.8
       },
-      "value_bets": [],
+      "value_bets": [
+        {
+          "outcome": "away",
+          "p_model": 0.1269,
+          "odds": 8.8,
+          "ev": 1.1167,
+          "kelly_fraction": 0.0091,
+          "edge": "medium",
+          "week_rank": 3
+        }
+      ],
       "data_quality": {
         "xg_missing_last5": {
           "home": 0,
@@ -1042,66 +760,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 2.34,
-        "lambda_away": 0.78,
+        "lambda_home": 2.72,
+        "lambda_away": 0.95,
         "probs": {
-          "home": 0.7185,
-          "draw": 0.1751,
-          "away": 0.1063
+          "home": 0.7408,
+          "draw": 0.1532,
+          "away": 0.106
         },
         "scorelines": [
           {
             "home": 2,
             "away": 0,
-            "p": 0.1217
-          },
-          {
-            "home": 1,
-            "away": 0,
-            "p": 0.0966
-          },
-          {
-            "home": 3,
-            "away": 0,
-            "p": 0.095
+            "p": 0.0947
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.0946
+            "p": 0.09
           },
           {
-            "home": 1,
-            "away": 1,
-            "p": 0.0832
+            "home": 3,
+            "away": 0,
+            "p": 0.0858
           },
           {
             "home": 3,
             "away": 1,
-            "p": 0.0738
+            "p": 0.0815
+          },
+          {
+            "home": 1,
+            "away": 1,
+            "p": 0.0683
+          },
+          {
+            "home": 1,
+            "away": 0,
+            "p": 0.0641
           }
         ],
-        "btts": 0.4923,
-        "over_25": 0.6046
+        "btts": 0.5761,
+        "over_25": 0.71
       },
       "form": {
         "home": {
-          "elo": 1625.9,
-          "xg_elo": 1590.5,
-          "ppg_5": 2.0,
+          "elo": 1621.9,
+          "xg_elo": 1590.9,
+          "ppg_5": 1.4,
           "ppg_10": 1.9,
-          "xgf_5": 1.98,
-          "xga_5": 1.37,
-          "gf_5": 1.2,
-          "ga_5": 0.8,
+          "xgf_5": 1.88,
+          "xga_5": 1.86,
+          "gf_5": 1.0,
+          "ga_5": 1.4,
           "last5": [
             "L",
+            "L",
             "D",
-            "W",
             "W",
             "W"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-13",
+              "opponent": "Arsenal",
+              "venue": "away",
+              "goals_for": 1,
+              "goals_against": 4
+            },
             {
               "result": "L",
               "date": "2026-12-05",
@@ -1133,34 +859,34 @@
               "venue": "home",
               "goals_for": 2,
               "goals_against": 0
-            },
-            {
-              "result": "W",
-              "date": "2026-11-08",
-              "opponent": "Ipswich",
-              "venue": "away",
-              "goals_for": 2,
-              "goals_against": 1
             }
           ]
         },
         "away": {
-          "elo": 1484.7,
-          "xg_elo": 1492.8,
+          "elo": 1476.8,
+          "xg_elo": 1486.3,
           "ppg_5": 1.2,
-          "ppg_10": 1.5,
-          "xgf_5": 1.43,
-          "xga_5": 1.86,
-          "gf_5": 1.4,
-          "ga_5": 2.2,
+          "ppg_10": 1.2,
+          "xgf_5": 1.36,
+          "xga_5": 2.23,
+          "gf_5": 1.2,
+          "ga_5": 2.8,
           "last5": [
             "L",
-            "W",
             "L",
             "W",
-            "L"
+            "L",
+            "W"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-13",
+              "opponent": "Aston Villa",
+              "venue": "home",
+              "goals_for": 0,
+              "goals_against": 6
+            },
             {
               "result": "L",
               "date": "2026-12-05",
@@ -1192,22 +918,14 @@
               "venue": "home",
               "goals_for": 3,
               "goals_against": 2
-            },
-            {
-              "result": "L",
-              "date": "2026-11-06",
-              "opponent": "Everton",
-              "venue": "away",
-              "goals_for": 1,
-              "goals_against": 3
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 9,
-          "away": 14
+          "home": 6,
+          "away": 6
         },
         "h2h_home_winrate": 0.5,
         "promoted": {
@@ -1231,14 +949,14 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": 97.6533,
-            "shap": 0.228
+            "value": 104.578,
+            "shap": 0.2072
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 141.2203,
-            "shap": 0.1022
+            "value": 145.1421,
+            "shap": 0.1019
           },
           {
             "feature": "away_inj_count",
@@ -1247,53 +965,65 @@
             "shap": -0.0625
           },
           {
-            "feature": "elo_home",
-            "human_name": "Home Elo rating",
-            "value": 1625.9136,
-            "shap": 0.0603
+            "feature": "away_promoted",
+            "human_name": "Away promoted this season",
+            "value": 1.0,
+            "shap": 0.0588
           },
           {
             "feature": "home_xgf_10",
             "human_name": "Home xG for (last 10)",
-            "value": 2.0915,
-            "shap": 0.0589
-          },
-          {
-            "feature": "away_promoted",
-            "human_name": "Away promoted this season",
-            "value": 1.0,
-            "shap": 0.0576
+            "value": 2.169,
+            "shap": 0.0579
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1492.8328,
-            "shap": 0.0519
+            "value": 1486.3146,
+            "shap": 0.0539
+          },
+          {
+            "feature": "elo_home",
+            "human_name": "Home Elo rating",
+            "value": 1621.8995,
+            "shap": 0.0512
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1590.4861,
+            "value": 1590.8926,
             "shap": 0.0399
-          },
-          {
-            "feature": "away_gf_5",
-            "human_name": "Away goals for (last 5)",
-            "value": 1.4,
-            "shap": 0.0292
           },
           {
             "feature": "away_xga_5",
             "human_name": "Away xG against (last 5)",
-            "value": 1.856,
-            "shap": 0.0276
+            "value": 2.23,
+            "shap": 0.0341
+          },
+          {
+            "feature": "away_gf_5",
+            "human_name": "Away goals for (last 5)",
+            "value": 1.2,
+            "shap": 0.0292
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Djordje Petrovi\u0107",
+            "Adam Smith",
+            "James Hill",
+            "Ant\u00f3nio Silva",
+            "Adrien Truffert",
+            "Tyler Adams",
+            "Alex Scott",
+            "Rayan",
+            "Justin Kluivert",
+            "Marcus Tavernier",
+            "Evanilson"
+          ],
           "injuries": [
             {
               "name": "Juli\u00e1n Araujo",
@@ -1310,8 +1040,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Carl Rushworth",
+            "Milan van Ewijk",
+            "Bobby Thomas",
+            "Ethan Pinnock",
+            "Stephen Mfuni",
+            "Victor Torp",
+            "Gustavo Hamer",
+            "Tatsuhiro Sakamoto",
+            "Jack Rudoni",
+            "Jay Dasilva",
+            "Brandon Thomas-Asante"
+          ],
           "injuries": [
             {
               "name": "Josh Eccles",
@@ -1334,26 +1076,16 @@
       "away": "Hull",
       "date": "2026-12-19T15:00:00+00:00",
       "model_probs": {
-        "home": 0.7441,
-        "draw": 0.1552,
-        "away": 0.1008
+        "home": 0.7551,
+        "draw": 0.1591,
+        "away": 0.0858
       },
       "betfair_odds": {
-        "home": 1.24,
-        "draw": 8.0,
-        "away": 13.0
+        "home": 1.27,
+        "draw": 7.6,
+        "away": 11.5
       },
-      "value_bets": [
-        {
-          "outcome": "away",
-          "p_model": 0.1008,
-          "odds": 13.0,
-          "ev": 1.3104,
-          "kelly_fraction": 0.0219,
-          "edge": "high",
-          "week_rank": 1
-        }
-      ],
+      "value_bets": [],
       "data_quality": {
         "xg_missing_last5": {
           "home": 0,
@@ -1362,66 +1094,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 2.54,
-        "lambda_away": 0.91,
+        "lambda_home": 2.62,
+        "lambda_away": 0.82,
         "probs": {
-          "home": 0.7209,
-          "draw": 0.1656,
-          "away": 0.1134
+          "home": 0.7535,
+          "draw": 0.1532,
+          "away": 0.0933
         },
         "scorelines": [
           {
             "home": 2,
             "away": 0,
-            "p": 0.1027
+            "p": 0.1109
+          },
+          {
+            "home": 3,
+            "away": 0,
+            "p": 0.0967
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.0936
-          },
-          {
-            "home": 3,
-            "away": 0,
-            "p": 0.0868
+            "p": 0.0907
           },
           {
             "home": 3,
             "away": 1,
-            "p": 0.0792
-          },
-          {
-            "home": 1,
-            "away": 1,
-            "p": 0.0761
+            "p": 0.0791
           },
           {
             "home": 1,
             "away": 0,
-            "p": 0.0748
+            "p": 0.0782
+          },
+          {
+            "home": 1,
+            "away": 1,
+            "p": 0.0715
           }
         ],
-        "btts": 0.5544,
-        "over_25": 0.6706
+        "btts": 0.5214,
+        "over_25": 0.6682
       },
       "form": {
         "home": {
-          "elo": 1751.0,
-          "xg_elo": 1644.5,
-          "ppg_5": 1.2,
-          "ppg_10": 1.5,
-          "xgf_5": 1.61,
-          "xga_5": 1.29,
-          "gf_5": 1.4,
+          "elo": 1745.1,
+          "xg_elo": 1643.6,
+          "ppg_5": 1.4,
+          "ppg_10": 1.3,
+          "xgf_5": 1.89,
+          "xga_5": 1.38,
+          "gf_5": 1.8,
           "ga_5": 1.4,
           "last5": [
             "D",
+            "D",
             "W",
             "D",
-            "D",
-            "L"
+            "D"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-12",
+              "opponent": "Chelsea",
+              "venue": "home",
+              "goals_for": 3,
+              "goals_against": 3
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -1453,34 +1193,34 @@
               "venue": "home",
               "goals_for": 1,
               "goals_against": 1
-            },
-            {
-              "result": "L",
-              "date": "2026-11-07",
-              "opponent": "Nott'm Forest",
-              "venue": "away",
-              "goals_for": 1,
-              "goals_against": 3
             }
           ]
         },
         "away": {
-          "elo": 1475.6,
-          "xg_elo": 1434.7,
-          "ppg_5": 2.0,
-          "ppg_10": 1.3,
-          "xgf_5": 1.25,
-          "xga_5": 1.44,
-          "gf_5": 1.6,
-          "ga_5": 0.8,
+          "elo": 1485.1,
+          "xg_elo": 1435.0,
+          "ppg_5": 2.6,
+          "ppg_10": 1.6,
+          "xgf_5": 1.45,
+          "xga_5": 1.51,
+          "gf_5": 2.0,
+          "ga_5": 0.6,
           "last5": [
+            "W",
             "W",
             "D",
             "W",
-            "W",
-            "L"
+            "W"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-14",
+              "opponent": "Tottenham",
+              "venue": "home",
+              "goals_for": 2,
+              "goals_against": 0
+            },
             {
               "result": "W",
               "date": "2026-12-05",
@@ -1512,22 +1252,14 @@
               "venue": "home",
               "goals_for": 2,
               "goals_against": 0
-            },
-            {
-              "result": "L",
-              "date": "2026-11-07",
-              "opponent": "Arsenal",
-              "venue": "away",
-              "goals_for": 0,
-              "goals_against": 1
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 11,
-          "away": 14
+          "home": 4,
+          "away": 5
         },
         "h2h_home_winrate": 0.875,
         "promoted": {
@@ -1551,26 +1283,26 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": 209.7817,
-            "shap": 0.5781
+            "value": 208.623,
+            "shap": 0.5787
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 275.3808,
-            "shap": 0.165
+            "value": 260.0228,
+            "shap": 0.1604
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
-            "value": 1750.9694,
-            "shap": 0.0763
+            "value": 1745.0801,
+            "shap": 0.0753
           },
           {
             "feature": "home_xgf_10",
             "human_name": "Home xG for (last 10)",
-            "value": 2.1276,
-            "shap": 0.067
+            "value": 2.1727,
+            "shap": 0.0636
           },
           {
             "feature": "away_inj_count",
@@ -1581,39 +1313,51 @@
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1644.5314,
-            "shap": 0.046
+            "value": 1643.582,
+            "shap": 0.0464
           },
           {
             "feature": "away_promoted",
             "human_name": "Away promoted this season",
             "value": 1.0,
-            "shap": 0.0424
+            "shap": 0.0412
           },
           {
-            "feature": "away_gf_5",
-            "human_name": "Away goals for (last 5)",
-            "value": 1.6,
-            "shap": 0.0289
+            "feature": "away_xgf_5",
+            "human_name": "Away xG for (last 5)",
+            "value": 1.452,
+            "shap": -0.0245
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1434.7497,
-            "shap": 0.0257
+            "value": 1434.959,
+            "shap": 0.0165
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
-            "value": 1.1616,
-            "shap": 0.0136
+            "value": 1.1827,
+            "shap": 0.015
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Ger\u00f3nimo Rulli",
+            "Rico Lewis",
+            "Vitor Reis",
+            "R\u00faben Dias",
+            "Matheus Nunes",
+            "Ayyoub Bouaddi",
+            "Nico O'Reilly",
+            "Allan",
+            "Rayan Cherki",
+            "Antoine Semenyo",
+            "Phil Foden"
+          ],
           "injuries": [
             {
               "name": "Mateo Kova\u010di\u0107",
@@ -1622,28 +1366,40 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Konstantinos Tzolakis",
+            "Semi Ajayi",
+            "John Egan",
+            "Nobel Mendy",
+            "Lewie Coyle",
+            "Ryan Giles",
+            "Matt Crooks",
+            "Lucas Gourna-Douath",
+            "Regan Slater",
+            "Oli McBurnie",
+            "Sorba Thomas"
+          ],
           "injuries": [
             {
               "name": "Matt Targett",
               "reason": "Mid December 2026"
             },
             {
-              "name": "Hidemasa Morita",
-              "reason": "Mid December 2026"
+              "name": "Eliot Matazo",
+              "reason": "Late February 2027"
             },
             {
-              "name": "Joe Gelhardt",
+              "name": "Elliot Stroud",
+              "reason": "Mid January 2027"
+            },
+            {
+              "name": "Hidemasa Morita",
               "reason": "Mid December 2026"
             },
             {
               "name": "Tim Iroegbunam",
               "reason": "Late February 2027"
-            },
-            {
-              "name": "Oli McBurnie",
-              "reason": "Early December 2026"
             }
           ]
         }
@@ -1654,14 +1410,14 @@
       "away": "Tottenham",
       "date": "2026-12-19T17:30:00+00:00",
       "model_probs": {
-        "home": 0.4821,
-        "draw": 0.2819,
-        "away": 0.236
+        "home": 0.4784,
+        "draw": 0.2871,
+        "away": 0.2345
       },
       "betfair_odds": {
-        "home": 2.02,
-        "draw": 3.95,
-        "away": 3.8
+        "home": 1.95,
+        "draw": 4.0,
+        "away": 4.1
       },
       "value_bets": [],
       "data_quality": {
@@ -1672,66 +1428,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.16,
-        "lambda_away": 1.2,
+        "lambda_home": 1.18,
+        "lambda_away": 1.21,
         "probs": {
-          "home": 0.3458,
-          "draw": 0.2876,
-          "away": 0.3666
+          "home": 0.3502,
+          "draw": 0.2857,
+          "away": 0.3641
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.1355
+            "p": 0.1349
           },
           {
             "home": 0,
             "away": 1,
-            "p": 0.1097
+            "p": 0.1073
           },
           {
             "home": 1,
             "away": 0,
-            "p": 0.1059
+            "p": 0.1048
           },
           {
             "home": 0,
             "away": 0,
-            "p": 0.0989
+            "p": 0.0963
           },
           {
             "home": 1,
             "away": 2,
-            "p": 0.0788
+            "p": 0.079
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.076
+            "p": 0.0771
           }
         ],
-        "btts": 0.4825,
-        "over_25": 0.4183
+        "btts": 0.4884,
+        "over_25": 0.4255
       },
       "form": {
         "home": {
-          "elo": 1680.0,
+          "elo": 1675.1,
           "xg_elo": 1606.6,
-          "ppg_5": 2.0,
-          "ppg_10": 1.9,
-          "xgf_5": 2.38,
-          "xga_5": 1.49,
-          "gf_5": 2.0,
-          "ga_5": 1.2,
+          "ppg_5": 1.6,
+          "ppg_10": 1.7,
+          "xgf_5": 2.33,
+          "xga_5": 1.2,
+          "gf_5": 1.4,
+          "ga_5": 1.0,
           "last5": [
+            "D",
             "L",
             "W",
             "D",
-            "W",
             "W"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-12",
+              "opponent": "Leeds",
+              "venue": "home",
+              "goals_for": 0,
+              "goals_against": 0
+            },
             {
               "result": "L",
               "date": "2026-12-05",
@@ -1763,34 +1527,34 @@
               "venue": "home",
               "goals_for": 4,
               "goals_against": 0
-            },
-            {
-              "result": "W",
-              "date": "2026-11-08",
-              "opponent": "Crystal Palace",
-              "venue": "away",
-              "goals_for": 3,
-              "goals_against": 1
             }
           ]
         },
         "away": {
-          "elo": 1532.1,
-          "xg_elo": 1547.3,
+          "elo": 1522.6,
+          "xg_elo": 1547.1,
           "ppg_5": 1.6,
           "ppg_10": 1.8,
-          "xgf_5": 1.35,
-          "xga_5": 0.98,
+          "xgf_5": 1.54,
+          "xga_5": 0.86,
           "gf_5": 1.2,
-          "ga_5": 0.6,
+          "ga_5": 0.8,
           "last5": [
+            "L",
             "D",
             "D",
             "W",
-            "W",
-            "L"
+            "W"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-14",
+              "opponent": "Hull",
+              "venue": "away",
+              "goals_for": 0,
+              "goals_against": 2
+            },
             {
               "result": "D",
               "date": "2026-12-06",
@@ -1822,22 +1586,14 @@
               "venue": "home",
               "goals_for": 2,
               "goals_against": 0
-            },
-            {
-              "result": "L",
-              "date": "2026-11-07",
-              "opponent": "Leeds",
-              "venue": "away",
-              "goals_for": 0,
-              "goals_against": 1
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 10,
-          "away": 13
+          "home": 7,
+          "away": 5
         },
         "h2h_home_winrate": 0.9,
         "promoted": {
@@ -1861,32 +1617,32 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": 59.2897,
-            "shap": 0.1387
+            "value": 59.5312,
+            "shap": 0.1376
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 147.8395,
-            "shap": 0.1072
+            "value": 152.4695,
+            "shap": 0.1058
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
-            "value": 1679.9519,
-            "shap": 0.0934
+            "value": 1675.1132,
+            "shap": 0.0777
           },
           {
             "feature": "home_xgf_5",
             "human_name": "Home xG for (last 5)",
-            "value": 2.384,
-            "shap": 0.0586
+            "value": 2.334,
+            "shap": 0.0589
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1606.5686,
-            "shap": 0.0367
+            "value": 1606.6008,
+            "shap": 0.0353
           },
           {
             "feature": "away_inj_count",
@@ -1895,35 +1651,47 @@
             "shap": -0.0339
           },
           {
-            "feature": "xg_elo_away",
-            "human_name": "Away xG-Elo rating",
-            "value": 1547.2789,
-            "shap": -0.0274
-          },
-          {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
-            "value": 1.354,
-            "shap": -0.0215
+            "value": 1.536,
+            "shap": -0.0317
           },
           {
-            "feature": "away_xgf_10",
-            "human_name": "Away xG for (last 10)",
-            "value": 1.6197,
-            "shap": -0.0214
+            "feature": "xg_elo_away",
+            "human_name": "Away xG-Elo rating",
+            "value": 1547.0696,
+            "shap": -0.0301
           },
           {
-            "feature": "away_promoted",
-            "human_name": "Away promoted this season",
-            "value": 0.0,
-            "shap": -0.016
+            "feature": "away_xga_5",
+            "human_name": "Away xG against (last 5)",
+            "value": 0.864,
+            "shap": -0.0199
+          },
+          {
+            "feature": "home_xga_10",
+            "human_name": "Home xG against (last 10)",
+            "value": 1.3339,
+            "shap": -0.0157
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Alisson Becker",
+            "Joseph Gomez",
+            "Ronald Araujo",
+            "J\u00e9r\u00e9my Jacquet",
+            "Milo\u0161 Kerkez",
+            "Dominik Szoboszlai",
+            "Trey Nyoni",
+            "V\u00edctor Mu\u00f1oz",
+            "Florian Wirtz",
+            "Cody Gakpo",
+            "Alexander Isak"
+          ],
           "injuries": [
             {
               "name": "Virgil van Dijk",
@@ -1956,20 +1724,28 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Anton\u00edn Kinsk\u00fd",
+            "Pedro Porro",
+            "Tosin Adarabioyo",
+            "Micky van de Ven",
+            "Andrew Robertson",
+            "Archie Gray",
+            "Rodrigo Bentancur",
+            "Mohammed Kudus",
+            "James Maddison",
+            "Luc\u00e1 Williams-Barnett",
+            "Dominic Solanke"
+          ],
           "injuries": [
-            {
-              "name": "Xavi Simons",
-              "reason": "Mid January 2027"
-            },
-            {
-              "name": "Mathys Tel",
-              "reason": "Mid December 2026"
-            },
             {
               "name": "Mykhaylo Mudryk",
               "reason": "Mid December 2026"
+            },
+            {
+              "name": "Xavi Simons",
+              "reason": "Mid January 2027"
             },
             {
               "name": "S\u00e1vio",
@@ -1988,14 +1764,14 @@
       "away": "Everton",
       "date": "2026-12-20T14:00:00+00:00",
       "model_probs": {
-        "home": 0.4648,
-        "draw": 0.2526,
-        "away": 0.2826
+        "home": 0.4888,
+        "draw": 0.2509,
+        "away": 0.2603
       },
       "betfair_odds": {
-        "home": 2.2,
+        "home": 2.22,
         "draw": 3.45,
-        "away": 3.65
+        "away": 3.75
       },
       "value_bets": [],
       "data_quality": {
@@ -2006,66 +1782,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.93,
-        "lambda_away": 1.35,
+        "lambda_home": 2.12,
+        "lambda_away": 1.31,
         "probs": {
-          "home": 0.5072,
-          "draw": 0.2274,
-          "away": 0.2654
+          "home": 0.5567,
+          "draw": 0.2131,
+          "away": 0.2302
         },
         "scorelines": [
           {
-            "home": 1,
-            "away": 1,
-            "p": 0.1011
-          },
-          {
             "home": 2,
             "away": 1,
-            "p": 0.0948
+            "p": 0.0954
+          },
+          {
+            "home": 1,
+            "away": 1,
+            "p": 0.0926
           },
           {
             "home": 2,
             "away": 0,
-            "p": 0.0704
+            "p": 0.0729
+          },
+          {
+            "home": 3,
+            "away": 1,
+            "p": 0.0676
           },
           {
             "home": 1,
             "away": 0,
-            "p": 0.0687
-          },
-          {
-            "home": 1,
-            "away": 2,
-            "p": 0.0661
+            "p": 0.0643
           },
           {
             "home": 2,
             "away": 2,
-            "p": 0.0638
+            "p": 0.0625
           }
         ],
-        "btts": 0.6355,
-        "over_25": 0.6359
+        "btts": 0.6458,
+        "over_25": 0.6669
       },
       "form": {
         "home": {
-          "elo": 1545.6,
-          "xg_elo": 1532.2,
-          "ppg_5": 1.6,
-          "ppg_10": 0.9,
-          "xgf_5": 1.43,
-          "xga_5": 1.87,
-          "gf_5": 1.4,
-          "ga_5": 1.2,
+          "elo": 1546.5,
+          "xg_elo": 1532.8,
+          "ppg_5": 1.2,
+          "ppg_10": 1.0,
+          "xgf_5": 1.64,
+          "xga_5": 1.97,
+          "gf_5": 1.2,
+          "ga_5": 1.4,
           "last5": [
             "D",
             "D",
+            "D",
             "W",
-            "L",
-            "W"
+            "L"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-13",
+              "opponent": "Sunderland",
+              "venue": "away",
+              "goals_for": 2,
+              "goals_against": 2
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -2097,34 +1881,34 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 2
-            },
-            {
-              "result": "W",
-              "date": "2026-11-07",
-              "opponent": "Man City",
-              "venue": "home",
-              "goals_for": 3,
-              "goals_against": 1
             }
           ]
         },
         "away": {
-          "elo": 1559.4,
-          "xg_elo": 1522.9,
-          "ppg_5": 1.0,
-          "ppg_10": 1.2,
-          "xgf_5": 1.4,
-          "xga_5": 1.73,
-          "gf_5": 1.4,
-          "ga_5": 2.0,
+          "elo": 1553.2,
+          "xg_elo": 1522.1,
+          "ppg_5": 0.4,
+          "ppg_10": 0.9,
+          "xgf_5": 1.26,
+          "xga_5": 1.9,
+          "gf_5": 1.0,
+          "ga_5": 2.2,
           "last5": [
-            "D",
             "L",
             "D",
             "L",
-            "W"
+            "D",
+            "L"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-13",
+              "opponent": "Brighton",
+              "venue": "away",
+              "goals_for": 1,
+              "goals_against": 2
+            },
             {
               "result": "D",
               "date": "2026-12-06",
@@ -2156,22 +1940,14 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 4
-            },
-            {
-              "result": "W",
-              "date": "2026-11-06",
-              "opponent": "Coventry",
-              "venue": "home",
-              "goals_for": 3,
-              "goals_against": 1
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 15,
-          "away": 14
+          "home": 7,
+          "away": 7
         },
         "h2h_home_winrate": 0.2,
         "promoted": {
@@ -2195,69 +1971,81 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": 9.2964,
-            "shap": 0.0922
+            "value": 10.7244,
+            "shap": 0.09
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -13.8361,
-            "shap": -0.0612
-          },
-          {
-            "feature": "away_xgf_5",
-            "human_name": "Away xG for (last 5)",
-            "value": 1.4,
-            "shap": -0.03
-          },
-          {
-            "feature": "elo_home",
-            "human_name": "Home Elo rating",
-            "value": 1545.5677,
-            "shap": -0.0265
+            "value": -6.6622,
+            "shap": -0.0537
           },
           {
             "feature": "away_xga_5",
             "human_name": "Away xG against (last 5)",
-            "value": 1.732,
-            "shap": 0.0263
+            "value": 1.9,
+            "shap": 0.039
           },
           {
             "feature": "away_promoted",
             "human_name": "Away promoted this season",
             "value": 0.0,
-            "shap": -0.0259
+            "shap": -0.0244
+          },
+          {
+            "feature": "elo_home",
+            "human_name": "Home Elo rating",
+            "value": 1546.4995,
+            "shap": -0.0241
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1532.2052,
-            "shap": 0.0207
+            "value": 1532.7885,
+            "shap": 0.0192
+          },
+          {
+            "feature": "home_xga_5",
+            "human_name": "Home xG against (last 5)",
+            "value": 1.974,
+            "shap": -0.0189
           },
           {
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
-            "value": 1.4906,
-            "shap": -0.0151
+            "value": 1.6482,
+            "shap": -0.0176
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1522.9089,
-            "shap": -0.0145
+            "value": 1522.064,
+            "shap": -0.0141
           },
           {
-            "feature": "away_inj_count",
-            "human_name": "Away first-team injuries",
-            "value": 0.0,
-            "shap": 0.0121
+            "feature": "away_xgf_5",
+            "human_name": "Away xG for (last 5)",
+            "value": 1.26,
+            "shap": 0.0135
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Matz Sels",
+            "Jair Cunha",
+            "Ousmane Diomande",
+            "Murillo",
+            "Daniel Mu\u00f1oz",
+            "Xaver Schlager",
+            "Ryan Yates",
+            "Neco Williams",
+            "Dan Ndoye",
+            "Morgan Gibbs-White",
+            "Liam Delap"
+          ],
           "injuries": [
             {
               "name": "Nicol\u00f2 Savona",
@@ -2274,8 +2062,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Jordan Pickford",
+            "Merlin R\u00f6hl",
+            "James Tarkowski",
+            "Jarrad Branthwaite",
+            "Vitaliy Mykolenko",
+            "Hayden Hackney",
+            "James Garner",
+            "Tyler Dibling",
+            "Kiernan Dewsbury-Hall",
+            "Jack Grealish",
+            "Thierno Barry"
+          ],
           "injuries": [
             {
               "name": "Christian N\u00f8rgaard",
@@ -2290,14 +2090,14 @@
       "away": "Crystal Palace",
       "date": "2026-12-20T14:00:00+00:00",
       "model_probs": {
-        "home": 0.4349,
-        "draw": 0.2625,
-        "away": 0.3026
+        "home": 0.4384,
+        "draw": 0.254,
+        "away": 0.3076
       },
       "betfair_odds": {
-        "home": 2.44,
-        "draw": 3.45,
-        "away": 3.2
+        "home": 2.4,
+        "draw": 3.4,
+        "away": 3.3
       },
       "value_bets": [],
       "data_quality": {
@@ -2308,66 +2108,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.81,
-        "lambda_away": 1.35,
+        "lambda_home": 1.8,
+        "lambda_away": 1.37,
         "probs": {
-          "home": 0.4792,
-          "draw": 0.236,
-          "away": 0.2848
+          "home": 0.4734,
+          "draw": 0.2362,
+          "away": 0.2904
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.107
+            "p": 0.1068
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.0939
+            "p": 0.0933
           },
           {
             "home": 1,
             "away": 0,
-            "p": 0.0729
+            "p": 0.0717
           },
           {
             "home": 1,
             "away": 2,
-            "p": 0.07
+            "p": 0.0709
           },
           {
             "home": 2,
             "away": 0,
-            "p": 0.0697
+            "p": 0.0683
           },
           {
             "home": 2,
             "away": 2,
-            "p": 0.0633
+            "p": 0.0638
           }
         ],
-        "btts": 0.6221,
-        "over_25": 0.611
+        "btts": 0.6254,
+        "over_25": 0.6135
       },
       "form": {
         "home": {
-          "elo": 1503.0,
-          "xg_elo": 1492.8,
-          "ppg_5": 1.4,
-          "ppg_10": 0.8,
-          "xgf_5": 1.02,
-          "xga_5": 1.41,
-          "gf_5": 0.6,
-          "ga_5": 0.8,
+          "elo": 1502.1,
+          "xg_elo": 1492.2,
+          "ppg_5": 1.0,
+          "ppg_10": 0.9,
+          "xgf_5": 0.99,
+          "xga_5": 1.69,
+          "gf_5": 0.8,
+          "ga_5": 1.2,
           "last5": [
+            "D",
             "W",
             "L",
             "L",
-            "D",
-            "W"
+            "D"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-13",
+              "opponent": "Nott'm Forest",
+              "venue": "home",
+              "goals_for": 2,
+              "goals_against": 2
+            },
             {
               "result": "W",
               "date": "2026-12-06",
@@ -2399,34 +2207,34 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 0
-            },
-            {
-              "result": "W",
-              "date": "2026-11-08",
-              "opponent": "Chelsea",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 0
             }
           ]
         },
         "away": {
-          "elo": 1489.8,
-          "xg_elo": 1520.4,
-          "ppg_5": 0.2,
-          "ppg_10": 0.5,
-          "xgf_5": 1.45,
-          "xga_5": 1.96,
-          "gf_5": 1.8,
-          "ga_5": 2.8,
+          "elo": 1500.5,
+          "xg_elo": 1517.2,
+          "ppg_5": 0.8,
+          "ppg_10": 0.7,
+          "xgf_5": 1.31,
+          "xga_5": 1.98,
+          "gf_5": 2.0,
+          "ga_5": 2.4,
           "last5": [
+            "W",
             "D",
-            "L",
             "L",
             "L",
             "L"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-13",
+              "opponent": "Man United",
+              "venue": "home",
+              "goals_for": 2,
+              "goals_against": 1
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -2458,22 +2266,14 @@
               "venue": "away",
               "goals_for": 2,
               "goals_against": 3
-            },
-            {
-              "result": "L",
-              "date": "2026-11-08",
-              "opponent": "Liverpool",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 3
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 10,
-          "away": 10
+          "home": 7,
+          "away": 7
         },
         "h2h_home_winrate": 0.6,
         "promoted": {
@@ -2497,69 +2297,81 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": -27.6049,
-            "shap": -0.13
-          },
-          {
-            "feature": "away_ga_5",
-            "human_name": "Away goals against (last 5)",
-            "value": 2.8,
-            "shap": 0.0822
+            "value": -25.0016,
+            "shap": -0.1549
           },
           {
             "feature": "away_xga_5",
             "human_name": "Away xG against (last 5)",
-            "value": 1.956,
-            "shap": 0.0582
-          },
-          {
-            "feature": "elo_home",
-            "human_name": "Home Elo rating",
-            "value": 1503.0361,
-            "shap": -0.0353
-          },
-          {
-            "feature": "elo_diff",
-            "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 13.2568,
-            "shap": -0.0289
+            "value": 1.982,
+            "shap": 0.0426
           },
           {
             "feature": "away_xga_10",
             "human_name": "Away xG against (last 10)",
-            "value": 2.1898,
-            "shap": 0.0278
+            "value": 2.3593,
+            "shap": 0.0338
           },
           {
-            "feature": "away_xgf_5",
-            "human_name": "Away xG for (last 5)",
-            "value": 1.454,
-            "shap": -0.0249
+            "feature": "elo_home",
+            "human_name": "Home Elo rating",
+            "value": 1502.1043,
+            "shap": -0.0312
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1492.7676,
-            "shap": -0.0237
+            "value": 1492.1844,
+            "shap": -0.0291
           },
           {
-            "feature": "elo_away",
-            "human_name": "Away Elo rating",
-            "value": 1489.7794,
-            "shap": -0.0205
+            "feature": "elo_diff",
+            "human_name": "Elo difference (Home \u2212 Away)",
+            "value": 1.5904,
+            "shap": -0.0283
           },
           {
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
-            "value": 1.7785,
-            "shap": -0.0159
+            "value": 1.7196,
+            "shap": -0.0148
+          },
+          {
+            "feature": "home_xga_5",
+            "human_name": "Home xG against (last 5)",
+            "value": 1.694,
+            "shap": -0.0136
+          },
+          {
+            "feature": "home_xgf_5",
+            "human_name": "Home xG for (last 5)",
+            "value": 0.994,
+            "shap": -0.0111
+          },
+          {
+            "feature": "away_promoted",
+            "human_name": "Away promoted this season",
+            "value": 0.0,
+            "shap": -0.0108
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Robin Roefs",
+            "Nordi Mukiele",
+            "Kevin Danso",
+            "Luke O'Nien",
+            "Trai Hume",
+            "Jules Ahoka",
+            "Chris Rigg",
+            "Reinildo",
+            "Nilson Angulo",
+            "Chemsdine Talbi",
+            "Wilson Isidor"
+          ],
           "injuries": [
             {
               "name": "Noah Sadiki",
@@ -2592,8 +2404,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Dean Henderson",
+            "Chris Richards",
+            "Axel Disasi",
+            "Jaydee Canvot",
+            "\u00d3scar Mingueza",
+            "Adam Wharton",
+            "Daichi Kamada",
+            "Ben Chilwell",
+            "Dar\u00edo Osorio",
+            "Y\u00e9remi Pino",
+            "Jean-Philippe Mateta"
+          ],
           "injuries": [
             {
               "name": "Chadi Riad",
@@ -2616,14 +2440,14 @@
       "away": "Ipswich",
       "date": "2026-12-20T14:00:00+00:00",
       "model_probs": {
-        "home": 0.7402,
-        "draw": 0.1767,
-        "away": 0.0831
+        "home": 0.7364,
+        "draw": 0.1829,
+        "away": 0.0806
       },
       "betfair_odds": {
         "home": 1.34,
         "draw": 6.0,
-        "away": 10.0
+        "away": 10.5
       },
       "value_bets": [],
       "data_quality": {
@@ -2634,66 +2458,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 2.74,
-        "lambda_away": 0.77,
+        "lambda_home": 2.54,
+        "lambda_away": 0.71,
         "probs": {
-          "home": 0.7818,
-          "draw": 0.1394,
-          "away": 0.0788
+          "home": 0.7649,
+          "draw": 0.1524,
+          "away": 0.0827
         },
         "scorelines": [
           {
             "home": 2,
             "away": 0,
-            "p": 0.1127
+            "p": 0.1252
           },
           {
             "home": 3,
             "away": 0,
-            "p": 0.1031
-          },
-          {
-            "home": 2,
-            "away": 1,
-            "p": 0.0868
-          },
-          {
-            "home": 3,
-            "away": 1,
-            "p": 0.0794
+            "p": 0.1061
           },
           {
             "home": 1,
             "away": 0,
-            "p": 0.0754
+            "p": 0.091
           },
           {
-            "home": 4,
-            "away": 0,
-            "p": 0.0707
+            "home": 2,
+            "away": 1,
+            "p": 0.0894
+          },
+          {
+            "home": 3,
+            "away": 1,
+            "p": 0.0757
+          },
+          {
+            "home": 1,
+            "away": 1,
+            "p": 0.0724
           }
         ],
-        "btts": 0.5062,
-        "over_25": 0.6836
+        "btts": 0.474,
+        "over_25": 0.6336
       },
       "form": {
         "home": {
-          "elo": 1621.7,
-          "xg_elo": 1591.1,
+          "elo": 1627.9,
+          "xg_elo": 1592.0,
           "ppg_5": 1.0,
           "ppg_10": 1.7,
-          "xgf_5": 1.77,
-          "xga_5": 1.31,
+          "xgf_5": 1.75,
+          "xga_5": 1.34,
           "gf_5": 0.4,
-          "ga_5": 0.6,
+          "ga_5": 0.8,
           "last5": [
+            "W",
             "D",
             "D",
             "L",
-            "L",
-            "W"
+            "L"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-13",
+              "opponent": "Everton",
+              "venue": "home",
+              "goals_for": 2,
+              "goals_against": 1
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -2725,34 +2557,34 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 2
-            },
-            {
-              "result": "W",
-              "date": "2026-11-08",
-              "opponent": "Brentford",
-              "venue": "home",
-              "goals_for": 2,
-              "goals_against": 0
             }
           ]
         },
         "away": {
-          "elo": 1416.8,
-          "xg_elo": 1453.8,
+          "elo": 1409.2,
+          "xg_elo": 1452.2,
           "ppg_5": 0.2,
           "ppg_10": 0.6,
-          "xgf_5": 0.82,
-          "xga_5": 2.07,
-          "gf_5": 0.8,
-          "ga_5": 2.0,
+          "xgf_5": 0.72,
+          "xga_5": 1.85,
+          "gf_5": 0.6,
+          "ga_5": 2.2,
           "last5": [
             "L",
             "L",
-            "D",
             "L",
+            "D",
             "L"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-12",
+              "opponent": "Newcastle",
+              "venue": "home",
+              "goals_for": 0,
+              "goals_against": 3
+            },
             {
               "result": "L",
               "date": "2026-12-05",
@@ -2784,22 +2616,14 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 2
-            },
-            {
-              "result": "L",
-              "date": "2026-11-08",
-              "opponent": "Bournemouth",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 2
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 10,
-          "away": 15
+          "home": 7,
+          "away": 8
         },
         "h2h_home_winrate": 0.75,
         "promoted": {
@@ -2823,69 +2647,81 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": 137.2906,
+            "value": 139.7619,
             "shap": 0.1965
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 204.8851,
-            "shap": 0.1644
+            "value": 218.77,
+            "shap": 0.1667
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
-            "value": 0.818,
-            "shap": 0.0692
+            "value": 0.722,
+            "shap": 0.0737
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
-            "value": 1621.6928,
-            "shap": 0.037
+            "value": 1627.9349,
+            "shap": 0.0631
+          },
+          {
+            "feature": "xg_elo_home",
+            "human_name": "Home xG-Elo rating",
+            "value": 1591.9656,
+            "shap": 0.0342
           },
           {
             "feature": "away_promoted",
             "human_name": "Away promoted this season",
             "value": 1.0,
-            "shap": 0.0351
-          },
-          {
-            "feature": "xg_elo_home",
-            "human_name": "Home xG-Elo rating",
-            "value": 1591.1207,
-            "shap": 0.0341
-          },
-          {
-            "feature": "away_xga_10",
-            "human_name": "Away xG against (last 10)",
-            "value": 2.2081,
-            "shap": 0.0307
+            "shap": 0.0295
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1453.8301,
-            "shap": 0.0239
+            "value": 1452.2037,
+            "shap": 0.0277
+          },
+          {
+            "feature": "away_xga_5",
+            "human_name": "Away xG against (last 5)",
+            "value": 1.85,
+            "shap": 0.0207
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
-            "value": 1.0337,
+            "value": 1.0015,
             "shap": 0.0183
           },
           {
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
-            "value": 1.3216,
+            "value": 1.2706,
             "shap": -0.0172
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Bart Verbruggen",
+            "Ferdi Kad\u0131o\u011flu",
+            "Luka Vu\u0161kovi\u0107",
+            "Pascal Struijk",
+            "Olivier Boscagli",
+            "Mats Wieffer",
+            "Pascal Gro\u00df",
+            "Diego G\u00f3mez",
+            "Jack Hinshelwood",
+            "Maxim De Cuyper",
+            "Charalampos Kostoulas"
+          ],
           "injuries": [
             {
               "name": "Lewis Dunk",
@@ -2918,8 +2754,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Christian Walton",
+            "Dara O'Shea",
+            "Issa Diop",
+            "Jacob Greaves",
+            "Abdoul Ouattara",
+            "Florentino",
+            "Sa\u0161a Luki\u0107",
+            "Leif Davis",
+            "Abdul Fatawu",
+            "Julio Enciso",
+            "Emersonn"
+          ],
           "injuries": [
             {
               "name": "Darnell Furlong",
@@ -2938,26 +2786,16 @@
       "away": "Man United",
       "date": "2026-12-20T16:30:00+00:00",
       "model_probs": {
-        "home": 0.6687,
-        "draw": 0.1881,
-        "away": 0.1433
+        "home": 0.7104,
+        "draw": 0.1707,
+        "away": 0.119
       },
       "betfair_odds": {
-        "home": 1.39,
-        "draw": 5.8,
-        "away": 8.4
+        "home": 1.4,
+        "draw": 5.9,
+        "away": 8.2
       },
-      "value_bets": [
-        {
-          "outcome": "away",
-          "p_model": 0.1433,
-          "odds": 8.4,
-          "ev": 1.2037,
-          "kelly_fraction": 0.0214,
-          "edge": "medium",
-          "week_rank": 2
-        }
-      ],
+      "value_bets": [],
       "data_quality": {
         "xg_missing_last5": {
           "home": 0,
@@ -2966,66 +2804,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 2.66,
+        "lambda_home": 3.07,
         "lambda_away": 1.1,
         "probs": {
-          "home": 0.7004,
-          "draw": 0.1656,
-          "away": 0.134
+          "home": 0.7603,
+          "draw": 0.1366,
+          "away": 0.1032
         },
         "scorelines": [
           {
-            "home": 2,
-            "away": 1,
-            "p": 0.0909
-          },
-          {
-            "home": 2,
-            "away": 0,
-            "p": 0.0823
-          },
-          {
             "home": 3,
+            "away": 1,
+            "p": 0.0825
+          },
+          {
+            "home": 2,
             "away": 1,
             "p": 0.0806
           },
           {
             "home": 3,
             "away": 0,
+            "p": 0.0747
+          },
+          {
+            "home": 2,
+            "away": 0,
             "p": 0.073
           },
           {
-            "home": 1,
+            "home": 4,
             "away": 1,
-            "p": 0.0704
+            "p": 0.0632
           },
           {
-            "home": 1,
+            "home": 4,
             "away": 0,
-            "p": 0.057
+            "p": 0.0573
           }
         ],
-        "btts": 0.6247,
-        "over_25": 0.726
+        "btts": 0.64,
+        "over_25": 0.7865
       },
       "form": {
         "home": {
-          "elo": 1791.0,
-          "xg_elo": 1665.6,
+          "elo": 1795.0,
+          "xg_elo": 1665.2,
           "ppg_5": 1.4,
-          "ppg_10": 1.9,
-          "xgf_5": 1.7,
-          "xga_5": 1.21,
-          "gf_5": 1.4,
-          "ga_5": 1.2,
+          "ppg_10": 2.2,
+          "xgf_5": 2.19,
+          "xga_5": 1.48,
+          "gf_5": 2.0,
+          "ga_5": 1.4,
           "last5": [
+            "W",
             "D",
             "D",
             "D",
-            "D",
-            "W"
+            "D"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-13",
+              "opponent": "Bournemouth",
+              "venue": "home",
+              "goals_for": 4,
+              "goals_against": 1
+            },
             {
               "result": "D",
               "date": "2026-12-06",
@@ -3057,34 +2903,34 @@
               "venue": "away",
               "goals_for": 2,
               "goals_against": 2
-            },
-            {
-              "result": "W",
-              "date": "2026-11-07",
-              "opponent": "Hull",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 0
             }
           ]
         },
         "away": {
-          "elo": 1590.3,
-          "xg_elo": 1553.3,
-          "ppg_5": 0.8,
-          "ppg_10": 0.7,
-          "xgf_5": 2.04,
-          "xga_5": 2.56,
-          "gf_5": 1.6,
-          "ga_5": 3.0,
+          "elo": 1579.6,
+          "xg_elo": 1556.5,
+          "ppg_5": 0.6,
+          "ppg_10": 0.6,
+          "xgf_5": 1.89,
+          "xga_5": 2.36,
+          "gf_5": 1.0,
+          "ga_5": 2.6,
           "last5": [
+            "L",
             "W",
             "L",
             "L",
-            "L",
-            "D"
+            "L"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-13",
+              "opponent": "Crystal Palace",
+              "venue": "away",
+              "goals_for": 1,
+              "goals_against": 2
+            },
             {
               "result": "W",
               "date": "2026-12-05",
@@ -3116,22 +2962,14 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 4
-            },
-            {
-              "result": "D",
-              "date": "2026-11-08",
-              "opponent": "Aston Villa",
-              "venue": "home",
-              "goals_for": 4,
-              "goals_against": 4
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 11,
-          "away": 12
+          "home": 7,
+          "away": 7
         },
         "h2h_home_winrate": 0.7,
         "promoted": {
@@ -3155,69 +2993,81 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": 112.2919,
-            "shap": 0.1983
+            "value": 108.6989,
+            "shap": 0.1792
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 200.6264,
-            "shap": 0.1417
+            "value": 215.375,
+            "shap": 0.1175
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
-            "value": 1790.9738,
-            "shap": 0.1006
-          },
-          {
-            "feature": "xg_elo_home",
-            "human_name": "Home xG-Elo rating",
-            "value": 1665.6373,
-            "shap": 0.0573
+            "value": 1794.9879,
+            "shap": 0.0992
           },
           {
             "feature": "away_xga_10",
             "human_name": "Away xG against (last 10)",
-            "value": 2.3322,
-            "shap": 0.0562
+            "value": 2.3464,
+            "shap": 0.072
+          },
+          {
+            "feature": "xg_elo_home",
+            "human_name": "Home xG-Elo rating",
+            "value": 1665.2308,
+            "shap": 0.0573
+          },
+          {
+            "feature": "home_xgf_5",
+            "human_name": "Home xG for (last 5)",
+            "value": 2.194,
+            "shap": 0.0557
           },
           {
             "feature": "away_inj_count",
             "human_name": "Away first-team injuries",
             "value": 3.0,
-            "shap": -0.0452
-          },
-          {
-            "feature": "away_xga_5",
-            "human_name": "Away xG against (last 5)",
-            "value": 2.562,
-            "shap": 0.031
+            "shap": -0.0516
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
-            "value": 2.04,
-            "shap": -0.024
+            "value": 1.886,
+            "shap": -0.0277
+          },
+          {
+            "feature": "away_xga_5",
+            "human_name": "Away xG against (last 5)",
+            "value": 2.358,
+            "shap": 0.026
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
-            "value": 1.6504,
-            "shap": -0.023
-          },
-          {
-            "feature": "away_ga_5",
-            "human_name": "Away goals against (last 5)",
-            "value": 3.0,
-            "shap": 0.0219
+            "value": 1.7159,
+            "shap": -0.0223
           }
         ]
       },
       "squad": {
         "home": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "David Raya",
+            "Ben White",
+            "William Saliba",
+            "Gabriel",
+            "Riccardo Calafiori",
+            "Declan Rice",
+            "Bruno Guimar\u00e3es",
+            "Noni Madueke",
+            "Martin \u00d8degaard",
+            "Christos Tzolis",
+            "Kai Havertz"
+          ],
           "injuries": [
             {
               "name": "Bukayo Saka",
@@ -3226,8 +3076,20 @@
           ]
         },
         "away": {
-          "lineup_status": "unavailable",
-          "lineup": [],
+          "lineup_status": "expected",
+          "lineup": [
+            "Senne Lammens",
+            "Diogo Dalot",
+            "Harry Maguire",
+            "Ayden Heaven",
+            "Luke Shaw",
+            "Youri Tielemans",
+            "Andrey Santos",
+            "Bryan Mbeumo",
+            "Bruno Fernandes",
+            "Mason Mount",
+            "Joshua Zirkzee"
+          ],
           "injuries": [
             {
               "name": "Leny Yoro",
@@ -3258,22 +3120,22 @@
       "away": "Aston Villa",
       "date": "2026-12-21T20:00:00+00:00",
       "model_probs": {
-        "home": 0.4288,
-        "draw": 0.2538,
-        "away": 0.3174
+        "home": 0.3792,
+        "draw": 0.2633,
+        "away": 0.3575
       },
       "betfair_odds": {
-        "home": 2.04,
+        "home": 2.12,
         "draw": 3.95,
-        "away": 3.65
+        "away": 3.55
       },
       "value_bets": [
         {
           "outcome": "away",
-          "p_model": 0.3174,
-          "odds": 3.65,
-          "ev": 1.1585,
-          "kelly_fraction": 0.0463,
+          "p_model": 0.3575,
+          "odds": 3.55,
+          "ev": 1.2691,
+          "kelly_fraction": 0.0923,
           "edge": "medium",
           "week_rank": 2
         }
@@ -3286,66 +3148,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.62,
-        "lambda_away": 1.59,
+        "lambda_home": 1.6,
+        "lambda_away": 1.79,
         "probs": {
-          "home": 0.3867,
-          "draw": 0.2401,
-          "away": 0.3732
+          "home": 0.3441,
+          "draw": 0.2317,
+          "away": 0.4242
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.1071
+            "p": 0.0996
+          },
+          {
+            "home": 1,
+            "away": 2,
+            "p": 0.0866
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.0843
-          },
-          {
-            "home": 1,
-            "away": 2,
-            "p": 0.0826
+            "p": 0.0772
           },
           {
             "home": 2,
             "away": 2,
-            "p": 0.0669
-          },
-          {
-            "home": 1,
-            "away": 0,
-            "p": 0.0622
+            "p": 0.0691
           },
           {
             "home": 0,
             "away": 1,
-            "p": 0.0611
+            "p": 0.0573
+          },
+          {
+            "home": 0,
+            "away": 2,
+            "p": 0.0542
           }
         ],
-        "btts": 0.6416,
-        "over_25": 0.6222
+        "btts": 0.6671,
+        "over_25": 0.6575
       },
       "form": {
         "home": {
-          "elo": 1591.1,
-          "xg_elo": 1554.3,
-          "ppg_5": 1.2,
-          "ppg_10": 1.5,
-          "xgf_5": 1.42,
-          "xga_5": 1.67,
-          "gf_5": 1.6,
-          "ga_5": 1.8,
+          "elo": 1597.0,
+          "xg_elo": 1555.3,
+          "ppg_5": 1.4,
+          "ppg_10": 1.6,
+          "xgf_5": 1.59,
+          "xga_5": 1.82,
+          "gf_5": 2.2,
+          "ga_5": 2.2,
           "last5": [
+            "D",
             "W",
             "W",
-            "L",
             "L",
             "L"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-12",
+              "opponent": "Man City",
+              "venue": "away",
+              "goals_for": 3,
+              "goals_against": 3
+            },
             {
               "result": "W",
               "date": "2026-12-05",
@@ -3377,34 +3247,34 @@
               "venue": "home",
               "goals_for": 1,
               "goals_against": 4
-            },
-            {
-              "result": "L",
-              "date": "2026-11-08",
-              "opponent": "Sunderland",
-              "venue": "away",
-              "goals_for": 0,
-              "goals_against": 1
             }
           ]
         },
         "away": {
-          "elo": 1632.5,
-          "xg_elo": 1543.8,
-          "ppg_5": 1.4,
+          "elo": 1640.4,
+          "xg_elo": 1550.3,
+          "ppg_5": 1.8,
           "ppg_10": 1.8,
-          "xgf_5": 1.95,
-          "xga_5": 1.46,
-          "gf_5": 2.2,
-          "ga_5": 2.0,
+          "xgf_5": 2.03,
+          "xga_5": 0.93,
+          "gf_5": 2.6,
+          "ga_5": 1.2,
           "last5": [
-            "D",
             "W",
             "D",
+            "W",
             "D",
             "D"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-13",
+              "opponent": "Coventry",
+              "venue": "away",
+              "goals_for": 6,
+              "goals_against": 0
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -3436,22 +3306,14 @@
               "venue": "home",
               "goals_for": 0,
               "goals_against": 0
-            },
-            {
-              "result": "D",
-              "date": "2026-11-08",
-              "opponent": "Man United",
-              "venue": "away",
-              "goals_for": 4,
-              "goals_against": 4
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 16,
-          "away": 13
+          "home": 9,
+          "away": 8
         },
         "h2h_home_winrate": 0.5,
         "promoted": {
@@ -3475,61 +3337,61 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": 10.5168,
-            "shap": 0.0825
+            "value": 4.948,
+            "shap": 0.079
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -41.36,
-            "shap": -0.0629
-          },
-          {
-            "feature": "away_xgf_5",
-            "human_name": "Away xG for (last 5)",
-            "value": 1.948,
-            "shap": -0.0357
-          },
-          {
-            "feature": "xg_elo_home",
-            "human_name": "Home xG-Elo rating",
-            "value": 1554.309,
-            "shap": 0.0356
+            "value": -43.4065,
+            "shap": -0.065
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
-            "value": 1591.0949,
-            "shap": 0.0309
+            "value": 1596.9842,
+            "shap": 0.0421
+          },
+          {
+            "feature": "away_xgf_5",
+            "human_name": "Away xG for (last 5)",
+            "value": 2.032,
+            "shap": -0.0366
+          },
+          {
+            "feature": "xg_elo_home",
+            "human_name": "Home xG-Elo rating",
+            "value": 1555.2584,
+            "shap": 0.0352
+          },
+          {
+            "feature": "away_xga_5",
+            "human_name": "Away xG against (last 5)",
+            "value": 0.926,
+            "shap": -0.035
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
-            "value": 1.8261,
-            "shap": -0.0202
+            "value": 1.9852,
+            "shap": -0.0203
+          },
+          {
+            "feature": "home_xga_10",
+            "human_name": "Home xG against (last 10)",
+            "value": 1.6072,
+            "shap": -0.0189
           },
           {
             "feature": "away_promoted",
             "human_name": "Away promoted this season",
             "value": 0.0,
-            "shap": -0.019
-          },
-          {
-            "feature": "home_xga_10",
-            "human_name": "Home xG against (last 10)",
-            "value": 1.5431,
-            "shap": -0.019
-          },
-          {
-            "feature": "away_xga_5",
-            "human_name": "Away xG against (last 5)",
-            "value": 1.462,
-            "shap": 0.0151
+            "shap": -0.0184
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1543.7922,
+            "value": 1550.3104,
             "shap": -0.013
           }
         ]
@@ -3574,13 +3436,13 @@
       "away": "Leeds",
       "date": "2026-12-26T12:30:00+00:00",
       "model_probs": {
-        "home": 0.3978,
-        "draw": 0.2912,
-        "away": 0.311
+        "home": 0.4834,
+        "draw": 0.2569,
+        "away": 0.2597
       },
       "betfair_odds": {
-        "home": 2.26,
-        "draw": 3.1,
+        "home": 2.32,
+        "draw": 3.45,
         "away": 3.1
       },
       "value_bets": [],
@@ -3592,66 +3454,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.34,
-        "lambda_away": 1.37,
+        "lambda_home": 1.62,
+        "lambda_away": 1.3,
         "probs": {
-          "home": 0.3591,
-          "draw": 0.2651,
-          "away": 0.3758
+          "home": 0.4451,
+          "draw": 0.2502,
+          "away": 0.3047
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.1259
-          },
-          {
-            "home": 0,
-            "away": 1,
-            "p": 0.0878
-          },
-          {
-            "home": 1,
-            "away": 0,
-            "p": 0.0855
-          },
-          {
-            "home": 1,
-            "away": 2,
-            "p": 0.0838
+            "p": 0.117
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.0816
+            "p": 0.092
+          },
+          {
+            "home": 1,
+            "away": 0,
+            "p": 0.0831
+          },
+          {
+            "home": 1,
+            "away": 2,
+            "p": 0.0738
+          },
+          {
+            "home": 2,
+            "away": 0,
+            "p": 0.0708
           },
           {
             "home": 0,
-            "away": 0,
-            "p": 0.0704
+            "away": 1,
+            "p": 0.0674
           }
         ],
-        "btts": 0.5536,
-        "over_25": 0.508
+        "btts": 0.587,
+        "over_25": 0.5588
       },
       "form": {
         "home": {
-          "elo": 1632.5,
-          "xg_elo": 1543.8,
-          "ppg_5": 1.4,
+          "elo": 1640.4,
+          "xg_elo": 1550.3,
+          "ppg_5": 1.8,
           "ppg_10": 1.8,
-          "xgf_5": 1.95,
-          "xga_5": 1.46,
-          "gf_5": 2.2,
-          "ga_5": 2.0,
+          "xgf_5": 2.03,
+          "xga_5": 0.93,
+          "gf_5": 2.6,
+          "ga_5": 1.2,
           "last5": [
-            "D",
             "W",
             "D",
+            "W",
             "D",
             "D"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-13",
+              "opponent": "Coventry",
+              "venue": "away",
+              "goals_for": 6,
+              "goals_against": 0
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -3683,34 +3553,34 @@
               "venue": "home",
               "goals_for": 0,
               "goals_against": 0
-            },
-            {
-              "result": "D",
-              "date": "2026-11-08",
-              "opponent": "Man United",
-              "venue": "away",
-              "goals_for": 4,
-              "goals_against": 4
             }
           ]
         },
         "away": {
-          "elo": 1571.5,
+          "elo": 1576.3,
           "xg_elo": 1556.5,
-          "ppg_5": 2.4,
+          "ppg_5": 2.0,
           "ppg_10": 1.5,
-          "xgf_5": 1.84,
-          "xga_5": 0.68,
-          "gf_5": 2.0,
+          "xgf_5": 1.68,
+          "xga_5": 1.02,
+          "gf_5": 1.8,
           "ga_5": 0.8,
           "last5": [
+            "D",
             "W",
             "L",
-            "W",
             "W",
             "W"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-12",
+              "opponent": "Liverpool",
+              "venue": "away",
+              "goals_for": 0,
+              "goals_against": 0
+            },
             {
               "result": "W",
               "date": "2026-12-05",
@@ -3742,22 +3612,14 @@
               "venue": "away",
               "goals_for": 4,
               "goals_against": 1
-            },
-            {
-              "result": "W",
-              "date": "2026-11-07",
-              "opponent": "Tottenham",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 0
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 18,
-          "away": 21
+          "home": 13,
+          "away": 14
         },
         "h2h_home_winrate": 0.8,
         "promoted": {
@@ -3781,62 +3643,62 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": -12.7434,
-            "shap": -0.1775
+            "value": -6.1931,
+            "shap": -0.1271
+          },
+          {
+            "feature": "home_xgf_5",
+            "human_name": "Home xG for (last 5)",
+            "value": 2.032,
+            "shap": 0.1168
+          },
+          {
+            "feature": "home_xga_5",
+            "human_name": "Home xG against (last 5)",
+            "value": 0.926,
+            "shap": 0.1102
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 60.9571,
-            "shap": 0.0908
-          },
-          {
-            "feature": "away_xga_5",
-            "human_name": "Away xG against (last 5)",
-            "value": 0.682,
-            "shap": -0.0757
+            "value": 64.0543,
+            "shap": 0.0788
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
-            "value": 1632.4549,
-            "shap": 0.0657
-          },
-          {
-            "feature": "away_xgf_5",
-            "human_name": "Away xG for (last 5)",
-            "value": 1.838,
-            "shap": -0.0505
+            "value": 1640.3908,
+            "shap": 0.0699
           },
           {
             "feature": "away_inj_count",
             "human_name": "Away first-team injuries",
             "value": 2.0,
-            "shap": -0.0413
+            "shap": -0.0402
+          },
+          {
+            "feature": "away_xgf_5",
+            "human_name": "Away xG for (last 5)",
+            "value": 1.678,
+            "shap": -0.0364
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1543.7922,
-            "shap": 0.0265
-          },
-          {
-            "feature": "xg_elo_away",
-            "human_name": "Away xG-Elo rating",
-            "value": 1556.5357,
-            "shap": -0.0234
+            "value": 1550.3104,
+            "shap": 0.0283
           },
           {
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
-            "value": 1.6286,
-            "shap": -0.0199
+            "value": 1.5434,
+            "shap": -0.0256
           },
           {
-            "feature": "away_xgf_10",
-            "human_name": "Away xG for (last 10)",
-            "value": 1.4937,
-            "shap": -0.0115
+            "feature": "xg_elo_away",
+            "human_name": "Away xG-Elo rating",
+            "value": 1556.5035,
+            "shap": -0.0249
           }
         ]
       },
@@ -3876,14 +3738,14 @@
       "away": "Brentford",
       "date": "2026-12-26T15:00:00+00:00",
       "model_probs": {
-        "home": 0.1985,
-        "draw": 0.2013,
-        "away": 0.6002
+        "home": 0.2198,
+        "draw": 0.2341,
+        "away": 0.5461
       },
       "betfair_odds": {
-        "home": 3.75,
-        "draw": 3.75,
-        "away": 1.82
+        "home": 4.0,
+        "draw": 4.0,
+        "away": 1.87
       },
       "value_bets": [],
       "data_quality": {
@@ -3894,66 +3756,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.25,
-        "lambda_away": 2.04,
+        "lambda_home": 1.28,
+        "lambda_away": 1.79,
         "probs": {
-          "home": 0.2281,
-          "draw": 0.2189,
-          "away": 0.553
+          "home": 0.2725,
+          "draw": 0.2384,
+          "away": 0.4891
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.0981
+            "p": 0.1098
           },
           {
             "home": 1,
             "away": 2,
-            "p": 0.0971
-          },
-          {
-            "home": 0,
-            "away": 2,
-            "p": 0.078
+            "p": 0.0952
           },
           {
             "home": 0,
             "away": 1,
-            "p": 0.0718
+            "p": 0.0788
           },
           {
-            "home": 1,
-            "away": 3,
-            "p": 0.066
+            "home": 0,
+            "away": 2,
+            "p": 0.0744
+          },
+          {
+            "home": 2,
+            "away": 1,
+            "p": 0.0682
           },
           {
             "home": 2,
             "away": 2,
-            "p": 0.0604
+            "p": 0.0609
           }
         ],
-        "btts": 0.6227,
-        "over_25": 0.6378
+        "btts": 0.6044,
+        "over_25": 0.5917
       },
       "form": {
         "home": {
-          "elo": 1416.8,
-          "xg_elo": 1453.8,
+          "elo": 1409.2,
+          "xg_elo": 1452.2,
           "ppg_5": 0.2,
           "ppg_10": 0.6,
-          "xgf_5": 0.82,
-          "xga_5": 2.07,
-          "gf_5": 0.8,
-          "ga_5": 2.0,
+          "xgf_5": 0.72,
+          "xga_5": 1.85,
+          "gf_5": 0.6,
+          "ga_5": 2.2,
           "last5": [
             "L",
             "L",
-            "D",
             "L",
+            "D",
             "L"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-12",
+              "opponent": "Newcastle",
+              "venue": "home",
+              "goals_for": 0,
+              "goals_against": 3
+            },
             {
               "result": "L",
               "date": "2026-12-05",
@@ -3985,34 +3855,34 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 2
-            },
-            {
-              "result": "L",
-              "date": "2026-11-08",
-              "opponent": "Bournemouth",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 2
             }
           ]
         },
         "away": {
-          "elo": 1614.4,
-          "xg_elo": 1550.9,
-          "ppg_5": 1.6,
+          "elo": 1624.6,
+          "xg_elo": 1551.2,
+          "ppg_5": 2.2,
           "ppg_10": 1.6,
-          "xgf_5": 1.84,
-          "xga_5": 2.0,
-          "gf_5": 2.0,
-          "ga_5": 0.8,
+          "xgf_5": 2.03,
+          "xga_5": 1.98,
+          "gf_5": 2.4,
+          "ga_5": 0.4,
           "last5": [
+            "W",
             "D",
             "D",
             "W",
-            "W",
-            "L"
+            "W"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-12",
+              "opponent": "Fulham",
+              "venue": "away",
+              "goals_for": 2,
+              "goals_against": 0
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -4044,22 +3914,14 @@
               "venue": "home",
               "goals_for": 4,
               "goals_against": 0
-            },
-            {
-              "result": "L",
-              "date": "2026-11-08",
-              "opponent": "Brighton",
-              "venue": "away",
-              "goals_for": 0,
-              "goals_against": 2
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 21,
-          "away": 21
+          "home": 14,
+          "away": 14
         },
         "h2h_home_winrate": 0.0,
         "promoted": {
@@ -4083,62 +3945,62 @@
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -197.5776,
-            "shap": 0.3152
+            "value": -215.4718,
+            "shap": 0.3147
           },
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": -97.074,
-            "shap": 0.1938
-          },
-          {
-            "feature": "away_days_rest",
-            "human_name": "Away days since last match",
-            "value": 21.0,
-            "shap": 0.0706
-          },
-          {
-            "feature": "xg_elo_home",
-            "human_name": "Home xG-Elo rating",
-            "value": 1453.8301,
-            "shap": 0.0539
-          },
-          {
-            "feature": "away_xgf_10",
-            "human_name": "Away xG for (last 10)",
-            "value": 1.6378,
-            "shap": 0.0482
+            "value": -98.9518,
+            "shap": 0.1579
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
-            "value": 1416.8077,
-            "shap": 0.0468
+            "value": 1409.1649,
+            "shap": 0.0466
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
-            "value": 1.844,
-            "shap": 0.0438
+            "value": 2.034,
+            "shap": 0.0434
+          },
+          {
+            "feature": "xg_elo_home",
+            "human_name": "Home xG-Elo rating",
+            "value": 1452.2037,
+            "shap": 0.0394
+          },
+          {
+            "feature": "away_days_rest",
+            "human_name": "Away days since last match",
+            "value": 14.0,
+            "shap": 0.0335
           },
           {
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
-            "value": 2.2081,
-            "shap": 0.0335
+            "value": 2.0628,
+            "shap": 0.0332
+          },
+          {
+            "feature": "away_xgf_10",
+            "human_name": "Away xG for (last 10)",
+            "value": 1.5439,
+            "shap": -0.0321
           },
           {
             "feature": "home_days_rest",
             "human_name": "Home days since last match",
-            "value": 21.0,
-            "shap": 0.0305
+            "value": 14.0,
+            "shap": 0.0303
           },
           {
-            "feature": "away_xga_10",
-            "human_name": "Away xG against (last 10)",
-            "value": 1.7169,
-            "shap": -0.0181
+            "feature": "away_xga_5",
+            "human_name": "Away xG against (last 5)",
+            "value": 1.982,
+            "shap": -0.0291
           }
         ]
       },
@@ -4190,14 +4052,14 @@
       "away": "Brighton",
       "date": "2026-12-26T15:00:00+00:00",
       "model_probs": {
-        "home": 0.3217,
-        "draw": 0.2525,
-        "away": 0.4258
+        "home": 0.3191,
+        "draw": 0.2652,
+        "away": 0.4157
       },
       "betfair_odds": {
-        "home": 3.4,
+        "home": 3.8,
         "draw": 3.65,
-        "away": 2.1
+        "away": 2.06
       },
       "value_bets": [],
       "data_quality": {
@@ -4208,66 +4070,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.36,
-        "lambda_away": 1.41,
+        "lambda_home": 1.32,
+        "lambda_away": 1.34,
         "probs": {
-          "home": 0.3577,
-          "draw": 0.2619,
-          "away": 0.3804
+          "home": 0.3633,
+          "draw": 0.2678,
+          "away": 0.369
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.124
+            "p": 0.1274
           },
           {
             "home": 0,
             "away": 1,
-            "p": 0.085
+            "p": 0.0896
+          },
+          {
+            "home": 1,
+            "away": 0,
+            "p": 0.0888
           },
           {
             "home": 1,
             "away": 2,
-            "p": 0.0847
-          },
-          {
-            "home": 1,
-            "away": 0,
-            "p": 0.0821
+            "p": 0.0827
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.0817
+            "p": 0.0819
           },
           {
             "home": 0,
             "away": 0,
-            "p": 0.0667
+            "p": 0.0736
           }
         ],
-        "btts": 0.5642,
-        "over_25": 0.5217
+        "btts": 0.545,
+        "over_25": 0.4969
       },
       "form": {
         "home": {
-          "elo": 1548.1,
-          "xg_elo": 1532.0,
-          "ppg_5": 0.8,
-          "ppg_10": 1.2,
-          "xgf_5": 1.1,
-          "xga_5": 1.58,
-          "gf_5": 1.2,
-          "ga_5": 1.4,
+          "elo": 1537.9,
+          "xg_elo": 1531.7,
+          "ppg_5": 0.6,
+          "ppg_10": 1.1,
+          "xgf_5": 1.37,
+          "xga_5": 1.66,
+          "gf_5": 1.0,
+          "ga_5": 1.6,
           "last5": [
+            "L",
             "D",
             "D",
             "L",
-            "D",
             "D"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-12",
+              "opponent": "Brentford",
+              "venue": "home",
+              "goals_for": 0,
+              "goals_against": 2
+            },
             {
               "result": "D",
               "date": "2026-12-06",
@@ -4299,34 +4169,34 @@
               "venue": "away",
               "goals_for": 1,
               "goals_against": 1
-            },
-            {
-              "result": "D",
-              "date": "2026-11-07",
-              "opponent": "Newcastle",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 1
             }
           ]
         },
         "away": {
-          "elo": 1621.7,
-          "xg_elo": 1591.1,
+          "elo": 1627.9,
+          "xg_elo": 1592.0,
           "ppg_5": 1.0,
           "ppg_10": 1.7,
-          "xgf_5": 1.77,
-          "xga_5": 1.31,
+          "xgf_5": 1.75,
+          "xga_5": 1.34,
           "gf_5": 0.4,
-          "ga_5": 0.6,
+          "ga_5": 0.8,
           "last5": [
+            "W",
             "D",
             "D",
             "L",
-            "L",
-            "W"
+            "L"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-13",
+              "opponent": "Everton",
+              "venue": "home",
+              "goals_for": 2,
+              "goals_against": 1
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -4358,22 +4228,14 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 2
-            },
-            {
-              "result": "W",
-              "date": "2026-11-08",
-              "opponent": "Brentford",
-              "venue": "home",
-              "goals_for": 2,
-              "goals_against": 0
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 20,
-          "away": 16
+          "home": 14,
+          "away": 13
         },
         "h2h_home_winrate": 0.7,
         "promoted": {
@@ -4397,61 +4259,61 @@
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -73.5704,
-            "shap": 0.217
+            "value": -90.0639,
+            "shap": 0.2165
           },
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": -59.1551,
-            "shap": 0.0967
+            "value": -60.2513,
+            "shap": 0.1061
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
-            "value": 1.7716,
-            "shap": 0.0379
+            "value": 1.7653,
+            "shap": 0.0391
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
-            "value": 1.766,
+            "value": 1.754,
             "shap": 0.0344
           },
           {
             "feature": "away_days_rest",
             "human_name": "Away days since last match",
-            "value": 16.0,
+            "value": 13.0,
             "shap": 0.0324
           },
           {
             "feature": "home_days_rest",
             "human_name": "Home days since last match",
-            "value": 20.0,
-            "shap": 0.0294
-          },
-          {
-            "feature": "xg_elo_home",
-            "human_name": "Home xG-Elo rating",
-            "value": 1531.9656,
-            "shap": 0.0255
+            "value": 14.0,
+            "shap": 0.0287
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1591.1207,
-            "shap": 0.0246
+            "value": 1591.9656,
+            "shap": 0.0259
+          },
+          {
+            "feature": "xg_elo_home",
+            "human_name": "Home xG-Elo rating",
+            "value": 1531.7142,
+            "shap": 0.0255
           },
           {
             "feature": "away_inj_count",
             "human_name": "Away first-team injuries",
             "value": 2.0,
-            "shap": 0.0228
+            "shap": 0.0225
           },
           {
             "feature": "home_xgf_10",
             "human_name": "Home xG for (last 10)",
-            "value": 1.463,
+            "value": 1.4933,
             "shap": 0.0154
           }
         ]
@@ -4532,14 +4394,14 @@
       "away": "Sunderland",
       "date": "2026-12-26T15:00:00+00:00",
       "model_probs": {
-        "home": 0.5285,
-        "draw": 0.2356,
-        "away": 0.2359
+        "home": 0.5076,
+        "draw": 0.242,
+        "away": 0.2504
       },
       "betfair_odds": {
-        "home": 1.93,
-        "draw": 3.1,
-        "away": 3.8
+        "home": 1.96,
+        "draw": 3.45,
+        "away": 4.5
       },
       "value_bets": [],
       "data_quality": {
@@ -4550,66 +4412,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 2.0,
-        "lambda_away": 1.09,
+        "lambda_home": 1.7,
+        "lambda_away": 1.07,
         "probs": {
-          "home": 0.5783,
-          "draw": 0.2203,
-          "away": 0.2014
+          "home": 0.5162,
+          "draw": 0.2473,
+          "away": 0.2365
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.1024
-          },
-          {
-            "home": 2,
-            "away": 1,
-            "p": 0.0993
-          },
-          {
-            "home": 2,
-            "away": 0,
-            "p": 0.0908
+            "p": 0.1175
           },
           {
             "home": 1,
             "away": 0,
-            "p": 0.0855
+            "p": 0.1013
           },
           {
-            "home": 3,
+            "home": 2,
             "away": 1,
-            "p": 0.0661
+            "p": 0.097
           },
           {
-            "home": 3,
+            "home": 2,
             "away": 0,
-            "p": 0.0605
+            "p": 0.0907
+          },
+          {
+            "home": 0,
+            "away": 0,
+            "p": 0.0662
+          },
+          {
+            "home": 0,
+            "away": 1,
+            "p": 0.065
           }
         ],
-        "btts": 0.5783,
-        "over_25": 0.5975
+        "btts": 0.5404,
+        "over_25": 0.5233
       },
       "form": {
         "home": {
-          "elo": 1559.4,
-          "xg_elo": 1522.9,
-          "ppg_5": 1.0,
-          "ppg_10": 1.2,
-          "xgf_5": 1.4,
-          "xga_5": 1.73,
-          "gf_5": 1.4,
-          "ga_5": 2.0,
+          "elo": 1553.2,
+          "xg_elo": 1522.1,
+          "ppg_5": 0.4,
+          "ppg_10": 0.9,
+          "xgf_5": 1.26,
+          "xga_5": 1.9,
+          "gf_5": 1.0,
+          "ga_5": 2.2,
           "last5": [
-            "D",
             "L",
             "D",
             "L",
-            "W"
+            "D",
+            "L"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-13",
+              "opponent": "Brighton",
+              "venue": "away",
+              "goals_for": 1,
+              "goals_against": 2
+            },
             {
               "result": "D",
               "date": "2026-12-06",
@@ -4641,34 +4511,34 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 4
-            },
-            {
-              "result": "W",
-              "date": "2026-11-06",
-              "opponent": "Coventry",
-              "venue": "home",
-              "goals_for": 3,
-              "goals_against": 1
             }
           ]
         },
         "away": {
-          "elo": 1503.0,
-          "xg_elo": 1492.8,
-          "ppg_5": 1.4,
-          "ppg_10": 0.8,
-          "xgf_5": 1.02,
-          "xga_5": 1.41,
-          "gf_5": 0.6,
-          "ga_5": 0.8,
+          "elo": 1502.1,
+          "xg_elo": 1492.2,
+          "ppg_5": 1.0,
+          "ppg_10": 0.9,
+          "xgf_5": 0.99,
+          "xga_5": 1.69,
+          "gf_5": 0.8,
+          "ga_5": 1.2,
           "last5": [
+            "D",
             "W",
             "L",
             "L",
-            "D",
-            "W"
+            "D"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-13",
+              "opponent": "Nott'm Forest",
+              "venue": "home",
+              "goals_for": 2,
+              "goals_against": 2
+            },
             {
               "result": "W",
               "date": "2026-12-06",
@@ -4700,22 +4570,14 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 0
-            },
-            {
-              "result": "W",
-              "date": "2026-11-08",
-              "opponent": "Chelsea",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 0
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 20,
-          "away": 16
+          "home": 13,
+          "away": 13
         },
         "h2h_home_winrate": 0.5,
         "promoted": {
@@ -4739,32 +4601,38 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": 30.1412,
-            "shap": 0.109
-          },
-          {
-            "feature": "elo_diff",
-            "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 56.3677,
-            "shap": 0.0767
+            "value": 29.8796,
+            "shap": 0.1018
           },
           {
             "feature": "away_inj_count",
             "human_name": "Away first-team injuries",
             "value": 2.0,
-            "shap": -0.0519
+            "shap": -0.0478
+          },
+          {
+            "feature": "elo_diff",
+            "human_name": "Elo difference (Home \u2212 Away)",
+            "value": 51.0574,
+            "shap": 0.0435
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
-            "value": 1559.4039,
-            "shap": -0.0389
+            "value": 1553.1618,
+            "shap": -0.0374
           },
           {
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
-            "value": 1.6472,
-            "shap": -0.0314
+            "value": 1.7421,
+            "shap": -0.0283
+          },
+          {
+            "feature": "away_xga_5",
+            "human_name": "Away xG against (last 5)",
+            "value": 1.694,
+            "shap": 0.0259
           },
           {
             "feature": "away_promoted",
@@ -4775,26 +4643,20 @@
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1522.9089,
+            "value": 1522.064,
             "shap": -0.0152
-          },
-          {
-            "feature": "away_xga_5",
-            "human_name": "Away xG against (last 5)",
-            "value": 1.41,
-            "shap": 0.0149
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
-            "value": 1.1771,
-            "shap": 0.0115
+            "value": 1.0934,
+            "shap": 0.0143
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1492.7676,
-            "shap": 0.0107
+            "value": 1492.1844,
+            "shap": 0.0106
           }
         ]
       },
@@ -4850,26 +4712,16 @@
       "away": "Bournemouth",
       "date": "2026-12-26T15:00:00+00:00",
       "model_probs": {
-        "home": 0.3884,
-        "draw": 0.2595,
-        "away": 0.352
+        "home": 0.4202,
+        "draw": 0.2523,
+        "away": 0.3276
       },
       "betfair_odds": {
-        "home": 2.16,
-        "draw": 3.45,
-        "away": 3.25
+        "home": 2.2,
+        "draw": 3.5,
+        "away": 3.4
       },
-      "value_bets": [
-        {
-          "outcome": "away",
-          "p_model": 0.352,
-          "odds": 3.25,
-          "ev": 1.144,
-          "kelly_fraction": 0.0488,
-          "edge": "medium",
-          "week_rank": 3
-        }
-      ],
+      "value_bets": [],
       "data_quality": {
         "xg_missing_last5": {
           "home": 0,
@@ -4878,66 +4730,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.3,
-        "lambda_away": 1.09,
+        "lambda_home": 1.56,
+        "lambda_away": 1.08,
         "probs": {
-          "home": 0.4096,
-          "draw": 0.2831,
-          "away": 0.3073
+          "home": 0.4789,
+          "draw": 0.2601,
+          "away": 0.261
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.1337
+            "p": 0.1239
           },
           {
             "home": 1,
             "away": 0,
-            "p": 0.1146
-          },
-          {
-            "home": 0,
-            "away": 1,
-            "p": 0.0964
-          },
-          {
-            "home": 0,
-            "away": 0,
-            "p": 0.0955
+            "p": 0.106
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.0845
+            "p": 0.0938
           },
           {
             "home": 2,
             "away": 0,
-            "p": 0.0777
+            "p": 0.0867
+          },
+          {
+            "home": 0,
+            "away": 0,
+            "p": 0.0749
+          },
+          {
+            "home": 0,
+            "away": 1,
+            "p": 0.0746
           }
         ],
-        "btts": 0.4868,
-        "over_25": 0.4279
+        "btts": 0.526,
+        "over_25": 0.4923
       },
       "form": {
         "home": {
-          "elo": 1532.1,
-          "xg_elo": 1547.3,
+          "elo": 1522.6,
+          "xg_elo": 1547.1,
           "ppg_5": 1.6,
           "ppg_10": 1.8,
-          "xgf_5": 1.35,
-          "xga_5": 0.98,
+          "xgf_5": 1.54,
+          "xga_5": 0.86,
           "gf_5": 1.2,
-          "ga_5": 0.6,
+          "ga_5": 0.8,
           "last5": [
+            "L",
             "D",
             "D",
             "W",
-            "W",
-            "L"
+            "W"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-14",
+              "opponent": "Hull",
+              "venue": "away",
+              "goals_for": 0,
+              "goals_against": 2
+            },
             {
               "result": "D",
               "date": "2026-12-06",
@@ -4969,34 +4829,34 @@
               "venue": "home",
               "goals_for": 2,
               "goals_against": 0
-            },
-            {
-              "result": "L",
-              "date": "2026-11-07",
-              "opponent": "Leeds",
-              "venue": "away",
-              "goals_for": 0,
-              "goals_against": 1
             }
           ]
         },
         "away": {
-          "elo": 1625.9,
-          "xg_elo": 1590.5,
-          "ppg_5": 2.0,
+          "elo": 1621.9,
+          "xg_elo": 1590.9,
+          "ppg_5": 1.4,
           "ppg_10": 1.9,
-          "xgf_5": 1.98,
-          "xga_5": 1.37,
-          "gf_5": 1.2,
-          "ga_5": 0.8,
+          "xgf_5": 1.88,
+          "xga_5": 1.86,
+          "gf_5": 1.0,
+          "ga_5": 1.4,
           "last5": [
             "L",
+            "L",
             "D",
-            "W",
             "W",
             "W"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-13",
+              "opponent": "Arsenal",
+              "venue": "away",
+              "goals_for": 1,
+              "goals_against": 4
+            },
             {
               "result": "L",
               "date": "2026-12-05",
@@ -5028,22 +4888,14 @@
               "venue": "home",
               "goals_for": 2,
               "goals_against": 0
-            },
-            {
-              "result": "W",
-              "date": "2026-11-08",
-              "opponent": "Ipswich",
-              "venue": "away",
-              "goals_for": 2,
-              "goals_against": 1
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 20,
-          "away": 16
+          "home": 12,
+          "away": 13
         },
         "h2h_home_winrate": 0.3,
         "promoted": {
@@ -5067,62 +4919,62 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": -43.2072,
-            "shap": -0.1575
+            "value": -43.823,
+            "shap": -0.1744
           },
           {
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
-            "value": 0.9228,
-            "shap": 0.108
+            "value": 0.8889,
+            "shap": 0.1138
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -93.8012,
-            "shap": -0.1073
+            "value": -99.2558,
+            "shap": -0.1046
           },
           {
             "feature": "home_xga_5",
             "human_name": "Home xG against (last 5)",
-            "value": 0.982,
-            "shap": 0.0743
+            "value": 0.864,
+            "shap": 0.0943
+          },
+          {
+            "feature": "away_xga_5",
+            "human_name": "Away xG against (last 5)",
+            "value": 1.864,
+            "shap": 0.0456
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
-            "value": 2.0915,
-            "shap": -0.037
+            "value": 2.169,
+            "shap": -0.0363
           },
           {
             "feature": "elo_home",
             "human_name": "Home Elo rating",
-            "value": 1532.1124,
+            "value": 1522.6437,
             "shap": -0.0357
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1547.2789,
-            "shap": 0.0344
+            "value": 1547.0696,
+            "shap": 0.0325
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
-            "value": 1.978,
-            "shap": -0.0295
+            "value": 1.876,
+            "shap": -0.0303
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1590.4861,
-            "shap": -0.0135
-          },
-          {
-            "feature": "away_promoted",
-            "human_name": "Away promoted this season",
-            "value": 0.0,
-            "shap": -0.0128
+            "value": 1590.8926,
+            "shap": -0.013
           }
         ]
       },
@@ -5132,16 +4984,12 @@
           "lineup": [],
           "injuries": [
             {
-              "name": "Xavi Simons",
-              "reason": "Mid January 2027"
-            },
-            {
-              "name": "Mathys Tel",
-              "reason": "Mid December 2026"
-            },
-            {
               "name": "Mykhaylo Mudryk",
               "reason": "Mid December 2026"
+            },
+            {
+              "name": "Xavi Simons",
+              "reason": "Mid January 2027"
             },
             {
               "name": "S\u00e1vio",
@@ -5178,14 +5026,14 @@
       "away": "Liverpool",
       "date": "2026-12-26T17:30:00+00:00",
       "model_probs": {
-        "home": 0.1857,
-        "draw": 0.1917,
-        "away": 0.6226
+        "home": 0.1881,
+        "draw": 0.1915,
+        "away": 0.6204
       },
       "betfair_odds": {
-        "home": 6.0,
-        "draw": 4.6,
-        "away": 1.58
+        "home": 5.4,
+        "draw": 4.4,
+        "away": 1.65
       },
       "value_bets": [],
       "data_quality": {
@@ -5196,66 +5044,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.07,
-        "lambda_away": 1.71,
+        "lambda_home": 1.1,
+        "lambda_away": 1.83,
         "probs": {
-          "home": 0.2351,
-          "draw": 0.2463,
-          "away": 0.5186
+          "home": 0.2247,
+          "draw": 0.235,
+          "away": 0.5403
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.117
+            "p": 0.1106
+          },
+          {
+            "home": 1,
+            "away": 2,
+            "p": 0.0985
           },
           {
             "home": 0,
             "away": 1,
-            "p": 0.1008
-          },
-          {
-            "home": 1,
-            "away": 2,
-            "p": 0.0971
+            "p": 0.0921
           },
           {
             "home": 0,
             "away": 2,
-            "p": 0.0908
-          },
-          {
-            "home": 0,
-            "away": 0,
-            "p": 0.0655
+            "p": 0.0894
           },
           {
             "home": 1,
-            "away": 0,
-            "p": 0.0643
+            "away": 3,
+            "p": 0.0602
+          },
+          {
+            "home": 2,
+            "away": 1,
+            "p": 0.0591
           }
         ],
-        "btts": 0.5419,
-        "over_25": 0.5261
+        "btts": 0.5646,
+        "over_25": 0.5627
       },
       "form": {
         "home": {
-          "elo": 1475.6,
-          "xg_elo": 1434.7,
-          "ppg_5": 2.0,
-          "ppg_10": 1.3,
-          "xgf_5": 1.25,
-          "xga_5": 1.44,
-          "gf_5": 1.6,
-          "ga_5": 0.8,
+          "elo": 1485.1,
+          "xg_elo": 1435.0,
+          "ppg_5": 2.6,
+          "ppg_10": 1.6,
+          "xgf_5": 1.45,
+          "xga_5": 1.51,
+          "gf_5": 2.0,
+          "ga_5": 0.6,
           "last5": [
+            "W",
             "W",
             "D",
             "W",
-            "W",
-            "L"
+            "W"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-14",
+              "opponent": "Tottenham",
+              "venue": "home",
+              "goals_for": 2,
+              "goals_against": 0
+            },
             {
               "result": "W",
               "date": "2026-12-05",
@@ -5287,34 +5143,34 @@
               "venue": "home",
               "goals_for": 2,
               "goals_against": 0
-            },
-            {
-              "result": "L",
-              "date": "2026-11-07",
-              "opponent": "Arsenal",
-              "venue": "away",
-              "goals_for": 0,
-              "goals_against": 1
             }
           ]
         },
         "away": {
-          "elo": 1680.0,
+          "elo": 1675.1,
           "xg_elo": 1606.6,
-          "ppg_5": 2.0,
-          "ppg_10": 1.9,
-          "xgf_5": 2.38,
-          "xga_5": 1.49,
-          "gf_5": 2.0,
-          "ga_5": 1.2,
+          "ppg_5": 1.6,
+          "ppg_10": 1.7,
+          "xgf_5": 2.33,
+          "xga_5": 1.2,
+          "gf_5": 1.4,
+          "ga_5": 1.0,
           "last5": [
+            "D",
             "L",
             "W",
             "D",
-            "W",
             "W"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-12",
+              "opponent": "Leeds",
+              "venue": "home",
+              "goals_for": 0,
+              "goals_against": 0
+            },
             {
               "result": "L",
               "date": "2026-12-05",
@@ -5346,22 +5202,14 @@
               "venue": "home",
               "goals_for": 4,
               "goals_against": 0
-            },
-            {
-              "result": "W",
-              "date": "2026-11-08",
-              "opponent": "Crystal Palace",
-              "venue": "away",
-              "goals_for": 3,
-              "goals_against": 1
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 21,
-          "away": 17
+          "home": 12,
+          "away": 14
         },
         "h2h_home_winrate": 0.625,
         "promoted": {
@@ -5385,56 +5233,56 @@
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": -171.8189,
-            "shap": 0.3646
+            "value": -171.6417,
+            "shap": 0.3417
           },
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -204.3633,
-            "shap": 0.3289
-          },
-          {
-            "feature": "away_days_rest",
-            "human_name": "Away days since last match",
-            "value": 17.0,
-            "shap": 0.0875
+            "value": -190.0559,
+            "shap": 0.3302
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1434.7497,
-            "shap": 0.073
+            "value": 1434.959,
+            "shap": 0.0738
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1606.5686,
+            "value": 1606.6008,
             "shap": 0.0516
+          },
+          {
+            "feature": "away_days_rest",
+            "human_name": "Away days since last match",
+            "value": 14.0,
+            "shap": 0.0503
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
-            "value": 1.7851,
-            "shap": 0.0396
+            "value": 1.896,
+            "shap": 0.0398
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
-            "value": 2.384,
+            "value": 2.334,
             "shap": 0.0345
           },
           {
             "feature": "home_days_rest",
             "human_name": "Home days since last match",
-            "value": 21.0,
+            "value": 12.0,
             "shap": 0.0243
           },
           {
             "feature": "away_xga_10",
             "human_name": "Away xG against (last 10)",
-            "value": 1.3124,
-            "shap": -0.0189
+            "value": 1.3339,
+            "shap": -0.0192
           },
           {
             "feature": "home_promoted",
@@ -5454,20 +5302,20 @@
               "reason": "Mid December 2026"
             },
             {
-              "name": "Hidemasa Morita",
-              "reason": "Mid December 2026"
+              "name": "Eliot Matazo",
+              "reason": "Late February 2027"
             },
             {
-              "name": "Joe Gelhardt",
+              "name": "Elliot Stroud",
+              "reason": "Mid January 2027"
+            },
+            {
+              "name": "Hidemasa Morita",
               "reason": "Mid December 2026"
             },
             {
               "name": "Tim Iroegbunam",
               "reason": "Late February 2027"
-            },
-            {
-              "name": "Oli McBurnie",
-              "reason": "Early December 2026"
             }
           ]
         },
@@ -5512,14 +5360,14 @@
       "away": "Man City",
       "date": "2026-12-26T20:00:00+00:00",
       "model_probs": {
-        "home": 0.2634,
-        "draw": 0.2088,
-        "away": 0.5278
+        "home": 0.2616,
+        "draw": 0.2209,
+        "away": 0.5174
       },
       "betfair_odds": {
-        "home": 3.45,
-        "draw": 3.1,
-        "away": 1.8
+        "home": 3.95,
+        "draw": 4.1,
+        "away": 1.84
       },
       "value_bets": [],
       "data_quality": {
@@ -5530,66 +5378,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.39,
-        "lambda_away": 1.87,
+        "lambda_home": 1.2,
+        "lambda_away": 1.86,
         "probs": {
-          "home": 0.2833,
-          "draw": 0.231,
-          "away": 0.4857
+          "home": 0.2439,
+          "draw": 0.2333,
+          "away": 0.5228
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.1028
+            "p": 0.108
           },
           {
             "home": 1,
             "away": 2,
-            "p": 0.0934
-          },
-          {
-            "home": 2,
-            "away": 1,
-            "p": 0.0692
+            "p": 0.0974
           },
           {
             "home": 0,
             "away": 1,
-            "p": 0.0679
+            "p": 0.0825
           },
           {
             "home": 0,
             "away": 2,
-            "p": 0.0674
+            "p": 0.0811
           },
           {
             "home": 2,
-            "away": 2,
-            "p": 0.0648
+            "away": 1,
+            "p": 0.0629
+          },
+          {
+            "home": 1,
+            "away": 3,
+            "p": 0.0603
           }
         ],
-        "btts": 0.638,
-        "over_25": 0.6326
+        "btts": 0.5933,
+        "over_25": 0.5899
       },
       "form": {
         "home": {
-          "elo": 1575.3,
-          "xg_elo": 1536.0,
-          "ppg_5": 1.6,
+          "elo": 1582.9,
+          "xg_elo": 1537.6,
+          "ppg_5": 2.0,
           "ppg_10": 1.4,
           "xgf_5": 1.42,
-          "xga_5": 1.27,
-          "gf_5": 1.2,
-          "ga_5": 1.0,
+          "xga_5": 1.28,
+          "gf_5": 1.6,
+          "ga_5": 0.8,
           "last5": [
+            "W",
             "L",
             "W",
             "W",
-            "D",
             "D"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-12",
+              "opponent": "Ipswich",
+              "venue": "away",
+              "goals_for": 3,
+              "goals_against": 0
+            },
             {
               "result": "L",
               "date": "2026-12-06",
@@ -5621,34 +5477,34 @@
               "venue": "home",
               "goals_for": 2,
               "goals_against": 2
-            },
-            {
-              "result": "D",
-              "date": "2026-11-07",
-              "opponent": "Fulham",
-              "venue": "away",
-              "goals_for": 1,
-              "goals_against": 1
             }
           ]
         },
         "away": {
-          "elo": 1751.0,
-          "xg_elo": 1644.5,
-          "ppg_5": 1.2,
-          "ppg_10": 1.5,
-          "xgf_5": 1.61,
-          "xga_5": 1.29,
-          "gf_5": 1.4,
+          "elo": 1745.1,
+          "xg_elo": 1643.6,
+          "ppg_5": 1.4,
+          "ppg_10": 1.3,
+          "xgf_5": 1.89,
+          "xga_5": 1.38,
+          "gf_5": 1.8,
           "ga_5": 1.4,
           "last5": [
             "D",
+            "D",
             "W",
             "D",
-            "D",
-            "L"
+            "D"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-12",
+              "opponent": "Chelsea",
+              "venue": "home",
+              "goals_for": 3,
+              "goals_against": 3
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -5680,22 +5536,14 @@
               "venue": "home",
               "goals_for": 1,
               "goals_against": 1
-            },
-            {
-              "result": "L",
-              "date": "2026-11-07",
-              "opponent": "Nott'm Forest",
-              "venue": "away",
-              "goals_for": 1,
-              "goals_against": 3
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 20,
-          "away": 18
+          "home": 14,
+          "away": 11
         },
         "h2h_home_winrate": 0.3,
         "promoted": {
@@ -5717,64 +5565,64 @@
         "base_value": 0.4459,
         "contributions": [
           {
-            "feature": "elo_diff",
-            "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -175.6954,
-            "shap": 0.276
-          },
-          {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": -108.5411,
-            "shap": 0.2548
+            "value": -105.9653,
+            "shap": 0.2339
           },
           {
-            "feature": "away_days_rest",
-            "human_name": "Away days since last match",
-            "value": 18.0,
-            "shap": 0.0736
+            "feature": "elo_diff",
+            "human_name": "Elo difference (Home \u2212 Away)",
+            "value": -162.1633,
+            "shap": 0.2065
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1644.5314,
+            "value": 1643.582,
             "shap": 0.0471
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
-            "value": 2.1276,
-            "shap": 0.0424
+            "value": 2.1727,
+            "shap": 0.0416
           },
           {
-            "feature": "elo_home",
-            "human_name": "Home Elo rating",
-            "value": 1575.274,
-            "shap": -0.0416
+            "feature": "away_days_rest",
+            "human_name": "Away days since last match",
+            "value": 11.0,
+            "shap": 0.0363
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
-            "value": 1.614,
-            "shap": 0.0342
+            "value": 1.886,
+            "shap": 0.0346
           },
           {
             "feature": "home_days_rest",
             "human_name": "Home days since last match",
-            "value": 20.0,
-            "shap": 0.0287
+            "value": 14.0,
+            "shap": 0.0272
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1535.9903,
-            "shap": 0.0274
+            "value": 1537.6167,
+            "shap": 0.0211
           },
           {
-            "feature": "away_xga_10",
-            "human_name": "Away xG against (last 10)",
-            "value": 1.3919,
-            "shap": -0.0193
+            "feature": "elo_home",
+            "human_name": "Home Elo rating",
+            "value": 1582.9168,
+            "shap": -0.0194
+          },
+          {
+            "feature": "home_xgf_10",
+            "human_name": "Home xG for (last 10)",
+            "value": 1.3956,
+            "shap": 0.0189
           }
         ]
       },
@@ -5814,16 +5662,26 @@
       "away": "Chelsea",
       "date": "2026-12-27T14:00:00+00:00",
       "model_probs": {
-        "home": 0.3103,
-        "draw": 0.254,
-        "away": 0.4357
+        "home": 0.2848,
+        "draw": 0.2505,
+        "away": 0.4647
       },
       "betfair_odds": {
-        "home": null,
-        "draw": null,
-        "away": null
+        "home": 4.5,
+        "draw": 4.3,
+        "away": 1.75
       },
-      "value_bets": [],
+      "value_bets": [
+        {
+          "outcome": "home",
+          "p_model": 0.2848,
+          "odds": 4.5,
+          "ev": 1.2816,
+          "kelly_fraction": 0.0697,
+          "edge": "high",
+          "week_rank": 1
+        }
+      ],
       "data_quality": {
         "xg_missing_last5": {
           "home": 0,
@@ -5832,66 +5690,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.3,
-        "lambda_away": 1.28,
+        "lambda_home": 1.37,
+        "lambda_away": 1.49,
         "probs": {
-          "home": 0.3695,
-          "draw": 0.2727,
-          "away": 0.3578
+          "home": 0.3448,
+          "draw": 0.2562,
+          "away": 0.3989
         },
         "scorelines": [
           {
             "home": 1,
             "away": 1,
-            "p": 0.1299
-          },
-          {
-            "home": 1,
-            "away": 0,
-            "p": 0.0949
-          },
-          {
-            "home": 0,
-            "away": 1,
-            "p": 0.0932
-          },
-          {
-            "home": 2,
-            "away": 1,
-            "p": 0.0821
+            "p": 0.1204
           },
           {
             "home": 1,
             "away": 2,
-            "p": 0.0805
+            "p": 0.0871
           },
           {
             "home": 0,
+            "away": 1,
+            "p": 0.0816
+          },
+          {
+            "home": 2,
+            "away": 1,
+            "p": 0.08
+          },
+          {
+            "home": 1,
             "away": 0,
-            "p": 0.0797
+            "p": 0.0752
+          },
+          {
+            "home": 0,
+            "away": 2,
+            "p": 0.0637
           }
         ],
-        "btts": 0.5287,
-        "over_25": 0.4762
+        "btts": 0.5813,
+        "over_25": 0.5447
       },
       "form": {
         "home": {
-          "elo": 1484.7,
-          "xg_elo": 1492.8,
+          "elo": 1476.8,
+          "xg_elo": 1486.3,
           "ppg_5": 1.2,
-          "ppg_10": 1.5,
-          "xgf_5": 1.43,
-          "xga_5": 1.86,
-          "gf_5": 1.4,
-          "ga_5": 2.2,
+          "ppg_10": 1.2,
+          "xgf_5": 1.36,
+          "xga_5": 2.23,
+          "gf_5": 1.2,
+          "ga_5": 2.8,
           "last5": [
             "L",
-            "W",
             "L",
             "W",
-            "L"
+            "L",
+            "W"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-13",
+              "opponent": "Aston Villa",
+              "venue": "home",
+              "goals_for": 0,
+              "goals_against": 6
+            },
             {
               "result": "L",
               "date": "2026-12-05",
@@ -5923,34 +5789,34 @@
               "venue": "home",
               "goals_for": 3,
               "goals_against": 2
-            },
-            {
-              "result": "L",
-              "date": "2026-11-06",
-              "opponent": "Everton",
-              "venue": "away",
-              "goals_for": 1,
-              "goals_against": 3
             }
           ]
         },
         "away": {
-          "elo": 1591.1,
-          "xg_elo": 1554.3,
-          "ppg_5": 1.2,
-          "ppg_10": 1.5,
-          "xgf_5": 1.42,
-          "xga_5": 1.67,
-          "gf_5": 1.6,
-          "ga_5": 1.8,
+          "elo": 1597.0,
+          "xg_elo": 1555.3,
+          "ppg_5": 1.4,
+          "ppg_10": 1.6,
+          "xgf_5": 1.59,
+          "xga_5": 1.82,
+          "gf_5": 2.2,
+          "ga_5": 2.2,
           "last5": [
+            "D",
             "W",
             "W",
-            "L",
             "L",
             "L"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-12",
+              "opponent": "Man City",
+              "venue": "away",
+              "goals_for": 3,
+              "goals_against": 3
+            },
             {
               "result": "W",
               "date": "2026-12-05",
@@ -5982,22 +5848,14 @@
               "venue": "home",
               "goals_for": 1,
               "goals_against": 4
-            },
-            {
-              "result": "L",
-              "date": "2026-11-08",
-              "opponent": "Sunderland",
-              "venue": "away",
-              "goals_for": 0,
-              "goals_against": 1
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 22,
-          "away": 22
+          "home": 14,
+          "away": 15
         },
         "h2h_home_winrate": 0.5,
         "promoted": {
@@ -6021,62 +5879,62 @@
           {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -106.4017,
-            "shap": 0.2346
+            "value": -120.2268,
+            "shap": 0.2408
           },
           {
             "feature": "xg_elo_diff",
             "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": -61.4763,
-            "shap": 0.0909
+            "value": -68.9438,
+            "shap": 0.0985
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1492.8328,
-            "shap": 0.0426
-          },
-          {
-            "feature": "away_days_rest",
-            "human_name": "Away days since last match",
-            "value": 22.0,
-            "shap": 0.0384
-          },
-          {
-            "feature": "away_xgf_10",
-            "human_name": "Away xG for (last 10)",
-            "value": 1.4188,
-            "shap": -0.0332
-          },
-          {
-            "feature": "home_days_rest",
-            "human_name": "Home days since last match",
-            "value": 22.0,
-            "shap": 0.0325
-          },
-          {
-            "feature": "xg_elo_away",
-            "human_name": "Away xG-Elo rating",
-            "value": 1554.309,
-            "shap": 0.0259
+            "value": 1486.3146,
+            "shap": 0.0436
           },
           {
             "feature": "away_xgf_5",
             "human_name": "Away xG for (last 5)",
-            "value": 1.416,
-            "shap": 0.0257
+            "value": 1.586,
+            "shap": 0.038
+          },
+          {
+            "feature": "home_days_rest",
+            "human_name": "Home days since last match",
+            "value": 14.0,
+            "shap": 0.0371
+          },
+          {
+            "feature": "away_xgf_10",
+            "human_name": "Away xG for (last 10)",
+            "value": 1.4813,
+            "shap": -0.033
+          },
+          {
+            "feature": "away_days_rest",
+            "human_name": "Away days since last match",
+            "value": 15.0,
+            "shap": 0.0314
+          },
+          {
+            "feature": "away_xga_5",
+            "human_name": "Away xG against (last 5)",
+            "value": 1.816,
+            "shap": -0.0303
           },
           {
             "feature": "away_inj_count",
             "human_name": "Away first-team injuries",
             "value": 2.0,
-            "shap": 0.0232
+            "shap": 0.0214
           },
           {
             "feature": "home_promoted",
             "human_name": "Home promoted this season",
             "value": 1.0,
-            "shap": 0.0189
+            "shap": 0.0176
           }
         ]
       },
@@ -6128,24 +5986,24 @@
       "away": "Nott'm Forest",
       "date": "2026-12-27T16:30:00+00:00",
       "model_probs": {
-        "home": 0.3675,
-        "draw": 0.2526,
-        "away": 0.3799
+        "home": 0.3823,
+        "draw": 0.2458,
+        "away": 0.3719
       },
       "betfair_odds": {
-        "home": 2.08,
-        "draw": 3.05,
-        "away": 3.3
+        "home": 2.12,
+        "draw": 3.6,
+        "away": 3.4
       },
       "value_bets": [
         {
           "outcome": "away",
-          "p_model": 0.3799,
-          "odds": 3.3,
-          "ev": 1.2537,
-          "kelly_fraction": 0.0961,
-          "edge": "high",
-          "week_rank": 1
+          "p_model": 0.3719,
+          "odds": 3.4,
+          "ev": 1.2645,
+          "kelly_fraction": 0.0964,
+          "edge": "medium",
+          "week_rank": 3
         }
       ],
       "data_quality": {
@@ -6156,66 +6014,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.73,
-        "lambda_away": 2.2,
+        "lambda_home": 1.97,
+        "lambda_away": 2.3,
         "probs": {
-          "home": 0.3053,
-          "draw": 0.2088,
-          "away": 0.4859
+          "home": 0.3391,
+          "draw": 0.2015,
+          "away": 0.4594
         },
         "scorelines": [
           {
             "home": 1,
             "away": 2,
-            "p": 0.0825
-          },
-          {
-            "home": 1,
-            "away": 1,
-            "p": 0.0773
+            "p": 0.0728
           },
           {
             "home": 2,
             "away": 2,
-            "p": 0.0712
+            "p": 0.0718
+          },
+          {
+            "home": 1,
+            "away": 1,
+            "p": 0.0652
           },
           {
             "home": 2,
             "away": 1,
-            "p": 0.0648
+            "p": 0.0625
           },
           {
             "home": 1,
             "away": 3,
-            "p": 0.0604
+            "p": 0.0558
           },
           {
             "home": 2,
             "away": 3,
-            "p": 0.0521
+            "p": 0.0551
           }
         ],
-        "btts": 0.7329,
-        "over_25": 0.7503
+        "btts": 0.7766,
+        "over_25": 0.7992
       },
       "form": {
         "home": {
-          "elo": 1590.3,
-          "xg_elo": 1553.3,
-          "ppg_5": 0.8,
-          "ppg_10": 0.7,
-          "xgf_5": 2.04,
-          "xga_5": 2.56,
-          "gf_5": 1.6,
-          "ga_5": 3.0,
+          "elo": 1579.6,
+          "xg_elo": 1556.5,
+          "ppg_5": 0.6,
+          "ppg_10": 0.6,
+          "xgf_5": 1.89,
+          "xga_5": 2.36,
+          "gf_5": 1.0,
+          "ga_5": 2.6,
           "last5": [
+            "L",
             "W",
             "L",
             "L",
-            "L",
-            "D"
+            "L"
           ],
           "recent_matches": [
+            {
+              "result": "L",
+              "date": "2026-12-13",
+              "opponent": "Crystal Palace",
+              "venue": "away",
+              "goals_for": 1,
+              "goals_against": 2
+            },
             {
               "result": "W",
               "date": "2026-12-05",
@@ -6247,34 +6113,34 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 4
-            },
-            {
-              "result": "D",
-              "date": "2026-11-08",
-              "opponent": "Aston Villa",
-              "venue": "home",
-              "goals_for": 4,
-              "goals_against": 4
             }
           ]
         },
         "away": {
-          "elo": 1545.6,
-          "xg_elo": 1532.2,
-          "ppg_5": 1.6,
-          "ppg_10": 0.9,
-          "xgf_5": 1.43,
-          "xga_5": 1.87,
-          "gf_5": 1.4,
-          "ga_5": 1.2,
+          "elo": 1546.5,
+          "xg_elo": 1532.8,
+          "ppg_5": 1.2,
+          "ppg_10": 1.0,
+          "xgf_5": 1.64,
+          "xga_5": 1.97,
+          "gf_5": 1.2,
+          "ga_5": 1.4,
           "last5": [
             "D",
             "D",
+            "D",
             "W",
-            "L",
-            "W"
+            "L"
           ],
           "recent_matches": [
+            {
+              "result": "D",
+              "date": "2026-12-13",
+              "opponent": "Sunderland",
+              "venue": "away",
+              "goals_for": 2,
+              "goals_against": 2
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -6306,22 +6172,14 @@
               "venue": "away",
               "goals_for": 0,
               "goals_against": 2
-            },
-            {
-              "result": "W",
-              "date": "2026-11-07",
-              "opponent": "Man City",
-              "venue": "home",
-              "goals_for": 3,
-              "goals_against": 1
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 19,
-          "away": 22
+          "home": 14,
+          "away": 14
         },
         "h2h_home_winrate": 0.3,
         "promoted": {
@@ -6339,68 +6197,68 @@
       },
       "explanation": {
         "method": "shap_xgb",
-        "predicted_outcome": "away",
-        "base_value": 0.4459,
+        "predicted_outcome": "home",
+        "base_value": 0.7992,
         "contributions": [
-          {
-            "feature": "xg_elo_home",
-            "human_name": "Home xG-Elo rating",
-            "value": 1553.3454,
-            "shap": -0.0923
-          },
-          {
-            "feature": "elo_diff",
-            "human_name": "Elo difference (Home \u2212 Away)",
-            "value": 44.7797,
-            "shap": -0.0874
-          },
           {
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
-            "value": 2.3322,
-            "shap": 0.0458
+            "value": 2.3464,
+            "shap": -0.1957
           },
           {
-            "feature": "away_xgf_5",
-            "human_name": "Away xG for (last 5)",
-            "value": 1.432,
-            "shap": 0.0351
-          },
-          {
-            "feature": "home_days_rest",
-            "human_name": "Home days since last match",
-            "value": 19.0,
-            "shap": 0.0319
-          },
-          {
-            "feature": "home_xgf_10",
-            "human_name": "Home xG for (last 10)",
-            "value": 1.6504,
-            "shap": 0.0308
-          },
-          {
-            "feature": "home_xgf_5",
-            "human_name": "Home xG for (last 5)",
-            "value": 2.04,
-            "shap": 0.0266
-          },
-          {
-            "feature": "xg_elo_away",
-            "human_name": "Away xG-Elo rating",
-            "value": 1532.2052,
-            "shap": 0.0241
+            "feature": "xg_elo_diff",
+            "human_name": "xG-Elo difference (Home \u2212 Away)",
+            "value": 23.7435,
+            "shap": 0.0971
           },
           {
             "feature": "away_xga_5",
             "human_name": "Away xG against (last 5)",
-            "value": 1.872,
-            "shap": -0.024
+            "value": 1.974,
+            "shap": 0.0407
           },
           {
-            "feature": "away_days_rest",
-            "human_name": "Away days since last match",
-            "value": 22.0,
-            "shap": 0.0236
+            "feature": "away_xgf_5",
+            "human_name": "Away xG for (last 5)",
+            "value": 1.636,
+            "shap": -0.0384
+          },
+          {
+            "feature": "away_xgf_10",
+            "human_name": "Away xG for (last 10)",
+            "value": 1.7465,
+            "shap": -0.0378
+          },
+          {
+            "feature": "xg_elo_home",
+            "human_name": "Home xG-Elo rating",
+            "value": 1556.5319,
+            "shap": 0.031
+          },
+          {
+            "feature": "elo_home",
+            "human_name": "Home Elo rating",
+            "value": 1579.6128,
+            "shap": -0.0306
+          },
+          {
+            "feature": "away_promoted",
+            "human_name": "Away promoted this season",
+            "value": 0.0,
+            "shap": -0.0204
+          },
+          {
+            "feature": "home_xga_5",
+            "human_name": "Home xG against (last 5)",
+            "value": 2.358,
+            "shap": -0.0155
+          },
+          {
+            "feature": "home_ppg_10",
+            "human_name": "Home pts/game (last 10)",
+            "value": 0.6,
+            "shap": 0.0131
           }
         ]
       },
@@ -6456,14 +6314,14 @@
       "away": "Arsenal",
       "date": "2026-12-27T19:00:00+00:00",
       "model_probs": {
-        "home": 0.1575,
-        "draw": 0.193,
-        "away": 0.6495
+        "home": 0.1332,
+        "draw": 0.1753,
+        "away": 0.6915
       },
       "betfair_odds": {
-        "home": null,
-        "draw": null,
-        "away": null
+        "home": 7.0,
+        "draw": 4.8,
+        "away": 1.46
       },
       "value_bets": [],
       "data_quality": {
@@ -6474,66 +6332,74 @@
         "xg_stale": false
       },
       "xg_poisson": {
-        "lambda_home": 1.12,
-        "lambda_away": 2.01,
+        "lambda_home": 1.13,
+        "lambda_away": 2.48,
         "probs": {
-          "home": 0.2054,
-          "draw": 0.2198,
-          "away": 0.5748
+          "home": 0.1557,
+          "draw": 0.181,
+          "away": 0.6633
         },
         "scorelines": [
           {
             "home": 1,
-            "away": 1,
-            "p": 0.1016
-          },
-          {
-            "home": 1,
             "away": 2,
-            "p": 0.0991
+            "p": 0.0942
           },
           {
             "home": 0,
             "away": 2,
-            "p": 0.0886
+            "p": 0.083
           },
           {
-            "home": 0,
+            "home": 1,
             "away": 1,
-            "p": 0.0829
+            "p": 0.0783
           },
           {
             "home": 1,
             "away": 3,
-            "p": 0.0663
+            "p": 0.0779
           },
           {
             "home": 0,
             "away": 3,
-            "p": 0.0593
+            "p": 0.0686
+          },
+          {
+            "home": 0,
+            "away": 1,
+            "p": 0.062
           }
         ],
-        "btts": 0.5863,
-        "over_25": 0.605
+        "btts": 0.6247,
+        "over_25": 0.7004
       },
       "form": {
         "home": {
-          "elo": 1489.8,
-          "xg_elo": 1520.4,
-          "ppg_5": 0.2,
-          "ppg_10": 0.5,
-          "xgf_5": 1.45,
-          "xga_5": 1.96,
-          "gf_5": 1.8,
-          "ga_5": 2.8,
+          "elo": 1500.5,
+          "xg_elo": 1517.2,
+          "ppg_5": 0.8,
+          "ppg_10": 0.7,
+          "xgf_5": 1.31,
+          "xga_5": 1.98,
+          "gf_5": 2.0,
+          "ga_5": 2.4,
           "last5": [
+            "W",
             "D",
-            "L",
             "L",
             "L",
             "L"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-13",
+              "opponent": "Man United",
+              "venue": "home",
+              "goals_for": 2,
+              "goals_against": 1
+            },
             {
               "result": "D",
               "date": "2026-12-05",
@@ -6565,34 +6431,34 @@
               "venue": "away",
               "goals_for": 2,
               "goals_against": 3
-            },
-            {
-              "result": "L",
-              "date": "2026-11-08",
-              "opponent": "Liverpool",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 3
             }
           ]
         },
         "away": {
-          "elo": 1791.0,
-          "xg_elo": 1665.6,
+          "elo": 1795.0,
+          "xg_elo": 1665.2,
           "ppg_5": 1.4,
-          "ppg_10": 1.9,
-          "xgf_5": 1.7,
-          "xga_5": 1.21,
-          "gf_5": 1.4,
-          "ga_5": 1.2,
+          "ppg_10": 2.2,
+          "xgf_5": 2.19,
+          "xga_5": 1.48,
+          "gf_5": 2.0,
+          "ga_5": 1.4,
           "last5": [
+            "W",
             "D",
             "D",
             "D",
-            "D",
-            "W"
+            "D"
           ],
           "recent_matches": [
+            {
+              "result": "W",
+              "date": "2026-12-13",
+              "opponent": "Bournemouth",
+              "venue": "home",
+              "goals_for": 4,
+              "goals_against": 1
+            },
             {
               "result": "D",
               "date": "2026-12-06",
@@ -6624,22 +6490,14 @@
               "venue": "away",
               "goals_for": 2,
               "goals_against": 2
-            },
-            {
-              "result": "W",
-              "date": "2026-11-07",
-              "opponent": "Hull",
-              "venue": "home",
-              "goals_for": 1,
-              "goals_against": 0
             }
           ]
         }
       },
       "match_context": {
         "rest_days": {
-          "home": 17,
-          "away": 18
+          "home": 14,
+          "away": 14
         },
         "h2h_home_winrate": 0.1,
         "promoted": {
@@ -6661,64 +6519,64 @@
         "base_value": 0.4459,
         "contributions": [
           {
-            "feature": "xg_elo_diff",
-            "human_name": "xG-Elo difference (Home \u2212 Away)",
-            "value": -145.2647,
-            "shap": 0.3472
-          },
-          {
             "feature": "elo_diff",
             "human_name": "Elo difference (Home \u2212 Away)",
-            "value": -301.1944,
-            "shap": 0.3365
+            "value": -294.4739,
+            "shap": 0.3468
           },
           {
-            "feature": "away_days_rest",
-            "human_name": "Away days since last match",
-            "value": 18.0,
-            "shap": 0.0616
+            "feature": "xg_elo_diff",
+            "human_name": "xG-Elo difference (Home \u2212 Away)",
+            "value": -148.0448,
+            "shap": 0.3418
           },
           {
             "feature": "xg_elo_away",
             "human_name": "Away xG-Elo rating",
-            "value": 1665.6373,
+            "value": 1665.2308,
             "shap": 0.058
-          },
-          {
-            "feature": "away_xgf_5",
-            "human_name": "Away xG for (last 5)",
-            "value": 1.704,
-            "shap": 0.0339
           },
           {
             "feature": "home_xga_10",
             "human_name": "Home xG against (last 10)",
-            "value": 2.1898,
-            "shap": 0.03
+            "value": 2.3593,
+            "shap": 0.0553
+          },
+          {
+            "feature": "away_days_rest",
+            "human_name": "Away days since last match",
+            "value": 14.0,
+            "shap": 0.0504
+          },
+          {
+            "feature": "away_xgf_5",
+            "human_name": "Away xG for (last 5)",
+            "value": 2.194,
+            "shap": 0.0336
           },
           {
             "feature": "away_xgf_10",
             "human_name": "Away xG for (last 10)",
-            "value": 1.6262,
-            "shap": 0.0287
-          },
-          {
-            "feature": "elo_away",
-            "human_name": "Away Elo rating",
-            "value": 1790.9738,
-            "shap": -0.0252
+            "value": 1.8732,
+            "shap": 0.0313
           },
           {
             "feature": "xg_elo_home",
             "human_name": "Home xG-Elo rating",
-            "value": 1520.3725,
-            "shap": 0.0236
+            "value": 1517.186,
+            "shap": 0.0246
+          },
+          {
+            "feature": "home_days_rest",
+            "human_name": "Home days since last match",
+            "value": 14.0,
+            "shap": 0.02
           },
           {
             "feature": "home_xgf_10",
             "human_name": "Home xG for (last 10)",
-            "value": 1.3441,
-            "shap": 0.0185
+            "value": 1.4172,
+            "shap": 0.019
           }
         ]
       },
