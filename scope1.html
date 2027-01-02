@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Climate Policy Checker – Sam Husbands</title>
-  <meta name="description" content="Does a company have a climate change policy? Verdicts from company disclosures, each with quoted evidence and a source link." />
+  <title>Scope 1 Emissions Tracker – Sam Husbands</title>
+  <meta name="description" content="Companies' reported Scope 1 greenhouse gas emissions, each with the quoted source and a link." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <style>
-    .climate-header {
+    .scope-header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
       padding: 4rem 0 3rem;
       color: var(--white);
     }
-    .climate-header h1 { color: var(--white); margin-bottom: 0.5rem; }
-    .climate-header p  { color: #94a3b8; font-size: 1.05rem; max-width: 70ch; }
-    .climate-body { padding: 3rem 0 4rem; }
+    .scope-header h1 { color: var(--white); margin-bottom: 0.5rem; }
+    .scope-header p  { color: #94a3b8; font-size: 1.05rem; max-width: 70ch; }
+    .scope-body { padding: 3rem 0 4rem; }
 
     .meta-line { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1.25rem; }
@@ -37,7 +37,7 @@
     .company-list { background: var(--white); border: 1px solid var(--mid); border-radius: var(--radius); box-shadow: var(--shadow); }
     .company + .company { border-top: 1px solid var(--mid); }
     .company summary {
-      display: grid; grid-template-columns: minmax(0, 1.3fr) 8rem minmax(0, 2fr) 1rem;
+      display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.3fr) minmax(0, 1.2fr) 1rem;
       gap: 1rem; align-items: center; padding: 0.85rem 1.25rem; cursor: pointer; list-style: none;
     }
     .company summary::-webkit-details-marker { display: none; }
@@ -45,11 +45,12 @@
     .company[open] summary::after { content: "\2212"; }
     .company summary:hover { background: var(--light); }
     .company-name { font-weight: 600; color: var(--navy); overflow-wrap: anywhere; }
-    .company-types { font-size: 0.85rem; color: var(--muted); }
+    .figure { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .company-note { font-size: 0.85rem; color: var(--muted); }
     .verdict { font-size: 0.78rem; font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 20px; justify-self: start; white-space: nowrap; }
-    .v-yes          { background: #dcfce7; color: #166534; }
-    .v-weak_signal  { background: #fef3c7; color: #92400e; }
-    .v-no_evidence  { background: #e2e8f0; color: #334155; }
+    .v-partial       { background: #fef3c7; color: #92400e; }
+    .v-not_disclosed { background: #e2e8f0; color: #334155; }
+    .v-unclear,
     .v-not_assessed { background: var(--white); color: #475569; box-shadow: inset 0 0 0 1px #cbd5e1; }
 
     .detail { padding: 0.25rem 1.25rem 1.5rem; max-width: 80ch; font-size: 0.93rem; }
@@ -66,8 +67,8 @@
 
     @media (max-width: 640px) {
       .company summary { grid-template-columns: minmax(0, 1fr) auto 1rem; gap: 0.3rem 0.75rem; }
-      .company-types { grid-column: 1 / -1; grid-row: 2; }
-      .company-types:empty { display: none; }
+      .company-note { grid-column: 1 / -1; grid-row: 2; }
+      .company-note:empty { display: none; }
     }
   </style>
 </head>
@@ -89,36 +90,40 @@
     </div>
   </nav>
 
-  <div class="climate-header">
+  <div class="scope-header">
     <div class="container">
-      <h1>Climate Policy Checker</h1>
-      <p>Does a company have a climate change policy? Each answer comes from the company's own website and reports, with the sentences it rests on.</p>
+      <h1>Scope 1 Emissions Tracker</h1>
+      <p>How much greenhouse gas does a company emit directly? Each figure is the latest in the company's own reports, with the text it came from.</p>
     </div>
   </div>
 
-  <main class="climate-body">
+  <main class="scope-body">
     <div class="container">
       <p class="meta-line" id="meta" role="status">Loading results…</p>
 
       <div class="toolbar" id="toolbar" hidden>
         <input class="search" id="search" type="search" placeholder="Find a company" aria-label="Find a company" />
-        <div id="filters" class="toolbar" style="margin:0;" role="group" aria-label="Filter by verdict"></div>
+        <select class="search" id="sort" aria-label="Sort by" style="flex: 0 1 auto;">
+          <option value="name">Sort by name</option>
+          <option value="tonnes">Largest first</option>
+        </select>
+        <div id="filters" class="toolbar" style="margin:0;" role="group" aria-label="Filter by answer"></div>
       </div>
       <div class="company-list" id="list" hidden></div>
 
       <div class="about">
-        <h2>What counts as a policy</h2>
-        <p>A company gets a yes if its own disclosures contain at least one of these:</p>
+        <h2>What the figures mean</h2>
+        <p>Scope 1 covers greenhouse gases from sources a company owns or controls, such as fuel burned on its sites and in its vehicles. Bought electricity (Scope 2) and the supply chain (Scope 3) aren't included.</p>
         <ul>
-          <li>a formal policy or statement on climate change</li>
-          <li>a quantified target to cut its greenhouse gas emissions</li>
-          <li>a described governance process for climate, such as a responsible board committee</li>
+          <li>“Partial” means only a related figure was found, such as Scope 1 and 2 combined.</li>
+          <li>“Not disclosed” means no figure was found in the pages read, which doesn't prove that none exists.</li>
+          <li>“Unclear” means a figure was found but failed an automatic check, so it isn't shown.</li>
         </ul>
-        <p>“Weak signal” means the company talks about climate or the environment without any of the three. “No evidence” means nothing relevant was found in the pages read, which doesn't prove that no policy exists.</p>
+        <p>Companies use different reporting years and boundaries, so compare them with care. A figure marked “UK only” leaves out operations elsewhere.</p>
 
         <h2>How it works</h2>
-        <p>A crawler reads each company's sustainability pages and reports. The text is split into passages, and a mix of embeddings (Amazon Titan) and keyword search picks the most relevant ones. A language model (Amazon Ergo, on Amazon Bedrock) then judges those passages and must quote its evidence. Any quote that isn't in the source passage is thrown out, and a yes with no surviving quote is downgraded.</p>
-        <p>The verdicts are automated and can be wrong, so check the linked source before relying on one.</p>
+        <p>A crawler reads each company's sustainability pages and reports. A mix of embeddings (Amazon Titan) and keyword search picks the most relevant pages. A language model (Amazon Ergo, on Amazon Bedrock) then finds the latest figure and must quote its source. A figure is only shown if its quote is in the source and contains the number.</p>
+        <p>The figures are extracted automatically and can be wrong, especially from complex tables, so check the linked source before relying on one.</p>
       </div>
     </div>
   </main>
@@ -140,9 +145,9 @@
     const links  = document.getElementById('navLinks');
     toggle.addEventListener('click', () => links.classList.toggle('open'));
 
-    const VERDICTS = { yes: 'Yes', weak_signal: 'Weak signal', no_evidence: 'No evidence', not_assessed: 'Not assessed' };
-    const TYPES = { formal_policy: 'Formal policy', emissions_target: 'Emissions target', governance: 'Governance',
-                    transition_plan: 'Transition plan', general: 'General statement' };
+    const STATUS = { disclosed: 'Disclosed', partial: 'Partial', not_disclosed: 'Not disclosed',
+                     unclear: 'Unclear', not_assessed: 'Not assessed' };
+    const COVERAGE = { uk_only: 'UK only', other_part: 'part of the company' };
     const $ = id => document.getElementById(id);
 
     // Text always goes in as text, never as HTML: it was scraped from other sites.
@@ -165,21 +170,26 @@
       return a;
     }
 
+    const tonnes = t => t.toLocaleString('en-GB', { maximumFractionDigits: t < 100 ? 1 : 0 }) + ' tCO₂e';
+
     function companyRow(c) {
       const row = el('details', 'company');
+      const note = [c.status === 'partial' ? tonnes(c.tonnes) : null, c.reporting_year, COVERAGE[c.coverage]];
       row.append(el('summary', '',
         el('span', 'company-name', c.company),
-        el('span', 'verdict v-' + c.has_climate_policy, VERDICTS[c.has_climate_policy] || c.has_climate_policy),
-        el('span', 'company-types', c.policy_types.map(t => TYPES[t] || t).join(', '))));
+        c.status === 'disclosed' ? el('span', 'figure', tonnes(c.tonnes))
+          : el('span', 'verdict v-' + c.status, STATUS[c.status] || c.status),
+        el('span', 'company-note', note.filter(Boolean).join(', '))));
       const detail = el('div', 'detail', el('p', '', c.reasoning || c.reason || ''));
       if (c.evidence.length) {
         detail.append(el('ul', 'evidence', ...c.evidence.map(e => el('li', '',
           el('blockquote', '', '“' + e.quote + '”'),
-          el('div', 'source', (TYPES[e.supports] || e.supports) + ' · ', sourceLink(e), e.page ? ', page ' + e.page : '')))));
+          el('div', 'source', sourceLink(e), e.page ? ', page ' + e.page : '')))));
       }
       if (c.as_of) {
+        const printed = c.value ? `Printed as ${c.value} ${c.unit}. ` : '';
         detail.append(el('p', 'detail-meta',
-          `${c.documents_read} documents read on ${date(c.as_of)}. Model confidence ${Math.round(c.confidence * 100)}%.`));
+          `${printed}${c.documents_read} documents read on ${date(c.as_of)}. Model confidence ${Math.round(c.confidence * 100)}%.`));
       }
       row.append(detail);
       return row;
@@ -187,34 +197,40 @@
 
     function show(data) {
       const companies = [...data.companies].sort((a, b) => a.company.localeCompare(b.company));
-      let verdict = 'all';
+      let status = 'all';
       function render() {
         const term = $('search').value.trim().toLowerCase();
         const matches = companies.filter(c =>
-          (verdict === 'all' || c.has_climate_policy === verdict) && c.company.toLowerCase().includes(term));
+          (status === 'all' || c.status === status) && c.company.toLowerCase().includes(term));
+        if ($('sort').value === 'tonnes') {
+          // Only full figures are comparable, so everything else goes last.
+          const size = c => c.status === 'disclosed' ? c.tonnes : -1;
+          matches.sort((a, b) => size(b) - size(a));
+        }
         $('list').replaceChildren(...(matches.length ? matches.map(companyRow)
           : [el('p', 'message', 'No companies match. Clear the search or choose All.')]));
       }
-      const count = v => v === 'all' ? companies.length : companies.filter(c => c.has_climate_policy === v).length;
-      for (const [key, label] of [['all', 'All'], ...Object.entries(VERDICTS)]) {
+      const count = v => v === 'all' ? companies.length : companies.filter(c => c.status === v).length;
+      for (const [key, label] of [['all', 'All'], ...Object.entries(STATUS)]) {
         if (!count(key)) continue;
         const button = el('button', 'filter', `${label} ${count(key)}`);
         button.type = 'button';
         button.setAttribute('aria-pressed', key === 'all');
         button.addEventListener('click', () => {
-          verdict = key;
+          status = key;
           for (const b of $('filters').children) b.setAttribute('aria-pressed', b === button);
           render();
         });
         $('filters').append(button);
       }
       $('search').addEventListener('input', render);
-      $('meta').textContent = `${companies.length} companies, updated ${date(data.generated_at)}. Select a company to see the evidence.`;
+      $('sort').addEventListener('change', render);
+      $('meta').textContent = `${companies.length} companies, updated ${date(data.generated_at)}. Select a company to see the source.`;
       $('toolbar').hidden = $('list').hidden = false;
       render();
     }
 
-    fetch('data/climate_policy.json', { cache: 'no-cache' })
+    fetch('data/scope1_emissions.json', { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(show)
       .catch(() => { $('meta').textContent = 'The results could not be loaded. Try refreshing the page.'; });
